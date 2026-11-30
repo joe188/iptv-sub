@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV 订阅中心</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --text:#1f2329; --muted:#646a73;
+    --line:#e5e6eb; --brand:#2563eb; --brand-soft:#eff4ff; --ok:#0f9d58; --warn:#b26a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 20px 60px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .card h2{font-size:16px;margin:0 0 14px}
+  .urlbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .url{flex:1;min-width:260px;background:var(--brand-soft);border:1px solid #d8e4ff;
+    border-radius:9px;padding:11px 13px;word-break:break-all;
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#173a8a}
+  button,a.btn{border:0;border-radius:9px;padding:11px 16px;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:14px;text-decoration:none;white-space:nowrap}
+  button.ghost,a.btn.ghost{background:#fff;color:var(--brand);border:1px solid #cbd8f5}
+  button:hover,a.btn:hover{opacity:.9}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .stat{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font-size:20px;line-height:1.3}
+  .stat span{color:var(--muted);font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .step{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:15px}
+  .step h3{margin:0 0 8px;font-size:14px}
+  .step ol{margin:0;padding-left:20px;color:var(--muted);font-size:13px}
+  code{background:#f2f3f5;border-radius:4px;padding:1px 5px;font-size:12px}
+  .note{color:var(--muted);font-size:13px;margin-top:12px}
+  .warn{color:var(--warn)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IPTV 订阅中心</h1>
+  <p class="sub">把下面的订阅地址复制到播放器，即可直接观看。地址随本站点部署自动生效。</p>
+
+  <section class="card">
+    <h2>订阅地址（推荐 m3u）</h2>
+    <div class="urlbox">
+      <div class="url" id="m3uUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/result.m3u</div>
+      <button id="copyM3u">复制 m3u</button>
+    </div>
+    <div class="urlbox" style="margin-top:10px">
+      <div class="url" id="txtUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/result.txt</div>
+      <button class="ghost" id="copyTxt">复制 txt</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sChannels">—</b><span>频道条目数</span></div>
+      <div class="stat"><b id="sNames">—</b><span>去重频道数</span></div>
+      <div class="stat"><b id="sUpdated">—</b><span>列表更新时间</span></div>
+      <div class="stat"><b id="sSize">—</b><span>文件体积</span></div>
+    </div>
+    <p class="note" id="hint">统计信息在站点部署到线上后自动读取。</p>
+    <div class="urlbox" style="margin-top:14px">
+      <a class="btn ghost" id="dlM3u" href="result.m3u" download>下载 result.m3u</a>
+      <a class="btn ghost" id="dlTxt" href="result.txt" download>下载 result.txt</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>播放器怎么用</h2>
+    <div class="grid">
+      <div class="step">
+        <h3>TVBox / 智能电视</h3>
+        <ol>
+          <li>打开播放器 → 设置 / 直播源管理</li>
+          <li>选择「添加订阅 / 接口」</li>
+          <li>粘贴上面的 m3u 地址，确认</li>
+          <li>回到直播页，按分组选台播放</li>
+        </ol>
+      </div>
+      <div class="step">
+        <h3>VLC（电脑 / 手机）</h3>
+        <ol>
+          <li>媒体 → 打开网络流</li>
+          <li>粘贴 m3u 地址 → 播放</li>
+          <li>左侧播放列表可按分组浏览</li>
+          <li>手机端用 VLC 的「网络流」入口</li>
+        </ol>
+      </div>
+      <div class="step">
+        <h3>PotPlayer（Windows）</h3>
+        <ol>
+          <li>文件 → 打开网络流（Ctrl+U）</li>
+          <li>粘贴 m3u 地址 → 打开</li>
+          <li>播放列表里双击频道</li>
+          <li>若部分台不播，换用 txt 地址</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note warn">注意：m3u 是「频道清单」，不是视频流本身。个别频道失效属正常现象，重跑生成或换线路即可。</p>
+  </section>
+
+  <section class="card">
+    <h2>更新订阅</h2>
+    <p class="note" style="margin-top:0">
+      用 IPTV-API GUI / 命令行重新生成结果后，把新生成的 <code>result.m3u</code>（及 <code>result.txt</code>）
+      上传到本仓库根目录，覆盖同名文件。订阅地址不变，播放器无需改配置。
+    </p>
+    <p class="note">若使用上游仓库的现成结果，则无需自己生成；源由上游维护，地址同样固定。</p>
+  </section>
+
+  <footer>请仅使用合法来源的频道，本页只提供订阅文件的展示与分发能力。</footer>
+</div>
+
+<script>
+(function(){
+  var isFile = location.protocol === 'file:';
+  var m3u = isFile ? 'https://<用户名>.github.io/<仓库名>/result.m3u'
+                   : new URL('result.m3u', location.href).href;
+  var txt = isFile ? 'https://<用户名>.github.io/<仓库名>/result.txt'
+                   : new URL('result.txt', location.href).href;
+
+  document.getElementById('m3uUrl').textContent = m3u;
+  document.getElementById('txtUrl').textContent = txt;
+  document.getElementById('dlM3u').href = m3u;
+  document.getElementById('dlTxt').href = txt;
+
+  function copy(text, btn){
+    function done(){ var old=btn.textContent; btn.textContent='已复制';
+      setTimeout(function(){btn.textContent=old;},1600); }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var t=document.createElement('textarea'); t.value=text;
+      t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ alert('复制失败，请手动选中地址'); }
+      document.body.removeChild(t);
+    }
+  }
+  document.getElementById('copyM3u').onclick = function(){ copy(m3u, this); };
+  document.getElementById('copyTxt').onclick = function(){ copy(txt, this); };
+
+  if(isFile) return;
+  fetch(m3u, {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.text().then(function(t){ return {t:t, r:r}; });
+  }).then(function(o){
+    var lines = o.t.split(/\r?\n/);
+    var infos = lines.filter(function(l){ return l.indexOf('#EXTINF') === 0; });
+    var names = {};
+    var updated = '';
+    infos.forEach(function(l){
+      var m = l.match(/tvg-name="([^"]+)"/);
+      if(m) names[m[1]] = 1;
+      if(l.indexOf('更新时间') !== -1){
+        var p = l.split(','); updated = p[p.length-1].trim();
+      }
+    });
+    document.getElementById('sChannels').textContent = infos.length;
+    document.getElementById('sNames').textContent = Object.keys(names).length;
+    document.getElementById('sUpdated').textContent = updated || '未标注';
+    var size = parseInt(o.r.headers.get('content-length'),10) || new Blob([o.t]).size;
+    document.getElementById('sSize').textContent = (size/1024).toFixed(0)+' KB';
+    document.getElementById('hint').textContent = '数据来自本站点 result.m3u，部署后自动更新。';
+  }).catch(function(e){
+    document.getElementById('hint').textContent = '统计读取失败：'+e.message+'（不影响订阅地址使用）';
+  });
+})();
+</script>
+</body>
+</html>
