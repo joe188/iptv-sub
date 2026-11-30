@@ -33,6 +33,12 @@ AD_NAME_WORDS = [
 ]
 # 规则 3：非直播流后缀（需人工复核，不一定都是广告）
 NON_STREAM_EXT = re.compile(r"\.(php|html?|asp|jsp)([?#]|$)", re.I)
+# 高置信删除规则：只删这两类（实测为虎牙/电商导流转链），其余仅报告不删
+HIGH_CONF = [r"/huya/", r"metshop\.top"]
+
+def is_high_conf(e):
+    blob = e["extinf"] + " " + e["url"]
+    return any(re.search(p, blob, re.I) for p in HIGH_CONF)
 
 def parse(path):
     lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
@@ -78,7 +84,8 @@ for e in entries:
 
 out = []
 out.append(f"扫描文件: {args.m3u}")
-out.append(f"总条目: {len(entries)}  可疑: {len(flagged)}")
+high_count = sum(1 for e, rr in flagged if is_high_conf(e))
+out.append(f"总条目: {len(entries)}  可疑: {len(flagged)}  高置信删除: {high_count}  待复核: {len(flagged)-high_count}")
 out.append("")
 out.append("=== 按规则归类 ===")
 cnt = collections.Counter()
@@ -102,11 +109,12 @@ else:
     print(report)
 
 if args.clean:
+    high = [(e, rr) for e, rr in flagged if is_high_conf(e)]
     bad_lines = set()
-    for e, rr in flagged:
+    for e, rr in high:
         bad_lines.add(e["line"] - 1)  # EXTINF 行
         bad_lines.add(e["line"])      # URL 行
     clean = [ln for i, ln in enumerate(lines) if i not in bad_lines]
     outpath = args.m3u.replace(".m3u", ".clean.m3u")
     open(outpath, "w", encoding="utf-8").write("\n".join(clean) + "\n")
-    print(f"净化版: {outpath} (移除 {len(flagged)} 条)")
+    print(f"净化版: {outpath} (高置信移除 {len(high)} 条 / 总可疑 {len(flagged)} 条)")

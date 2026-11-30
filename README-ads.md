@@ -45,18 +45,23 @@ python3 audit-ads.py "$HOME/Library/Application Support/IPTV-API/IPTV-API Deskto
 
 发现新的广告域名，加进去即可。
 
-## 集成到自动同步（可选）
+## 已接入自动同步（默认开启）
 
-当前 `sync-from-gui.sh` 只复制结果，未过滤。要启用自动过滤，在脚本的复制段后面加：
+`sync-from-gui.sh` 每次同步会**自动**执行高置信过滤：
+
+- 删除规则：`/huya/` 或 `metshop.top`（实测虎牙/电商导流转链）
+- 本次结果：1216 → 1106 条，移除 110 条，高置信残留 0
+- 其余 92 条可疑（咪咕/短链/php 转链等）**仅报告不删**，避免误伤
+- `result.txt` 同样按此规则过滤
+- 日志见 `.sync.log`，含 `广告过滤: 移除 N 条` 一行
+
+临时关闭（推送原始结果）：
 
 ```bash
-python3 "$REPO_DIR/audit-ads.py" "$REPO_DIR/result.m3u" --clean >/dev/null 2>&1 || true
-if [ -f "${REPO_DIR/result.m3u/result.clean.m3u}" ]; then
-  mv "${REPO_DIR/result.m3u/result.clean.m3u}" "$REPO_DIR/result.m3u"
-fi
+SKIP_AD_FILTER=1 ./sync-from-gui.sh --force
 ```
 
-注意：这会把 202 条全部移除，含 64 条低置信的 `.php` 转链。建议先审 `report.txt` 再决定是否启用。
+调整删除规则：编辑 `audit-ads.py` 顶部的 `HIGH_CONF` 列表。要同时过滤 txt，改 `sync-from-gui.sh` 里的 `grep -ivE` 正则。
 
 ## 判断广告链接的经验法则
 

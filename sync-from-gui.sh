@@ -34,7 +34,7 @@ SRC_TIME=$(stat -f '%m' "$SRC_M3U")
 SRC_SIZE=$(stat -f '%z' "$SRC_M3U")
 SIG="${SRC_TIME}:${SRC_SIZE}"
 if [ "$FORCE" -eq 0 ] && [ -f "$STATE_FILE" ] && [ "$(cat "$STATE_FILE")" = "$SIG" ]; then
-  log "GUI 结果未变化（sig=$SIG），跳过。"
+  log "GUI 结果未变化（sig=${SIG}），跳过。"
   exit 0
 fi
 
@@ -49,8 +49,25 @@ fi
 # GUI 的 EPG 地址常为内网（如 192.168.x.x），线上不可达，替换为公网 EPG。
 # 如需保留原始 EPG，把 EPG_URL 设为原文地址即可。
 EPG_URL="${EPG_URL:-https://guovin.github.io/iptv-api/epg.gz}"
-sed -E "s#x-tvg-url=\"[^\"]*\"#x-tvg-url=\"$EPG_URL\"#" "$SRC_M3U" > "$REPO_DIR/result.m3u"
-cp "$SRC_TXT" "$REPO_DIR/result.txt"
+TMP_M3U="$REPO_DIR/.result.raw.m3u"
+sed -E "s#x-tvg-url=\"[^\"]*\"#x-tvg-url=\"$EPG_URL\"#" "$SRC_M3U" > "$TMP_M3U"
+
+# 高置信广告/导流过滤（/huya/ + metshop.top）；其余仅报告不删。
+AUDIT="$REPO_DIR/audit-ads.py"
+if [ -f "$AUDIT" ] && [ "${SKIP_AD_FILTER:-0}" != "1" ]; then
+  AUDIT_OUT=$(python3 "$AUDIT" "$TMP_M3U" --clean 2>&1) || { log "广告筛查失败: $AUDIT_OUT"; rm -f "$TMP_M3U"; exit 1; }
+  CLEAN_M3U="${TMP_M3U/.m3u/.clean.m3u}"
+  if [ -f "$CLEAN_M3U" ]; then
+    REMOVED=$(printf '%s' "$AUDIT_OUT" | grep -oE '高置信移除 [0-9]+ 条' | grep -oE '[0-9]+' | head -1)
+    mv "$CLEAN_M3U" "$TMP_M3U"
+    log "广告过滤: 移除 ${REMOVED:-?} 条高置信导流链接"
+  fi
+else
+  log "广告过滤: 跳过（SKIP_AD_FILTER=1 或未找到 audit-ads.py）"
+fi
+mv "$TMP_M3U" "$REPO_DIR/result.m3u"
+# txt 用同样规则过滤（整行含高置信域名/路径即丢弃）
+grep -ivE '/huya/|metshop\.top' "$SRC_TXT" > "$REPO_DIR/result.txt"
 
 cd "$REPO_DIR"
 git add result.m3u result.txt
@@ -61,7 +78,8 @@ if git diff --cached --quiet; then
 fi
 
 UPDATED=$(grep -m1 '更新时间' result.m3u | sed 's/.*,//' | tr -d '\r' | head -c 40)
-git commit -m "更新直播源列表: $UPDATED · ${CHANNELS} 频道" >> "$LOG_FILE" 2>&1
+FINAL_CHANNELS=$(grep -c '^#EXTINF' result.m3u || true)
+git commit -m "更新直播源列表: $UPDATED · ${FINAL_CHANNELS} 频道（过滤广告 ${CHANNELS}→${FINAL_CHANNELS}）" >> "$LOG_FILE" 2>&1
 git push origin main >> "$LOG_FILE" 2>&1
 echo "$SIG" > "$STATE_FILE"
 log "已推送。订阅地址不变，Pages 1-2 分钟后生效。"
