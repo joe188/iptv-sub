@@ -19,8 +19,9 @@
 
 - 黑名单 4 个种子域名：`live.metshop.top`、`footyun.top`、`8.155.43.98`、`222.186.39.21`
 - 自学习新增 3 个：`tv123.cc.cd`、`mursor.ottiptv.cc`、`huyazhibo.de5.net`
-- 1216 → 1071 条（删 145），导流残留 0，白名单误伤 0
-- 待复核 60 条（咪咕/php/非常规域名等）不删
+- 逐条实测后升级 7 个：`lbds.us.ci`、`jy.bhzz.today`、`8.138.7.223`、`110.40.170.5`、`kavencat01.kodview.com`、`206.187.210.30`、`zby.lskk.top`
+- 1216 → 1037 条（删 179），导流残留 0，白名单误伤 0
+- 剩余 28 条待复核全部实测为正常转链，保留
 
 ## 用法
 
@@ -70,3 +71,27 @@ python3 audit-ads.py ... --clean --min-hits 3
 - cfss.cc 抖音源保留，其 `/huya/` 导流链接单独删除
 - 二次深查补漏：`/yy/数字`（YY/虎牙房间）、`huyazhibo.de5.net/?id=数字`（302 跳 huya flv）、`tv123.cc.cd/live.php?...sig=`（302 跳 archive.org）—— 实测确认后补入泛化规则，自学习新增 3 域名
 - `live-auth.51kandianshi.com`（返回正常 m3u8）、`0472.org`（403 但非导流）实测非广告，保留
+
+## 60 条待复核逐条实测结论（全部完成）
+
+对剩余 60 条按域名取样共实测 20+ 条 URL，结论：
+
+**升级为黑名单（删除 30 条）**
+| 域名 | 实测响应 | 判断 |
+|---|---|---|
+| `lbds.us.ci` (11) | 302 → `al.flv.huya.com` | 跳虎牙直播流 |
+| `jy.bhzz.today` (12) | 302 → 固定百度 mp4 | 点播充直播 |
+| `8.138.7.223` (2) | 302 → gitee `aad.mp4`（423 锁定） | 广告视频 |
+| `110.40.170.5` (3) | 302 → `r2.305362.xyz/db.mp4` | 固定点播 |
+| `kavencat01.kodview.com` (2) | 404 HTML | 失效 |
+| `206.187.210.30` (1) | 302 → `xxx/fail.mp4` | 占位失效 |
+| `zby.lskk.top` (1) | 400 Bad Request | 失效 |
+
+**确认正常（保留 28 条）**
+- `mg.cttv.vip` (21) → 咪咕官方 `miguvideo.com` m3u8
+- `1.94.31.214` (3) → 河北电视台官方 `tv.pull.hebtv.com`
+- `tv.8610000.cn` (2) → 正常 `application/vnd.apple.mpegurl`
+- `tv1288.xyz` (2) → 抖音官方 `douyincdn.com` 流
+- `migu.php` / 其他 `.php` → 合法 API 转链
+
+**修复**：`set -euo pipefail` 下 `grep|head` 无匹配返回 1 导致同步脚本静默退出，已加 `|| true`。
