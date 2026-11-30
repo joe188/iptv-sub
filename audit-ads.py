@@ -40,6 +40,9 @@ WHITELIST = [
 GENERIC_AD = [
     (r"/huya/\d+", "虎牙直播间转链"),
     (r"/douyu/\d+|douyu\.com/\d+", "斗鱼直播间转链"),
+    (r"/yy/\d+", "YY/虎牙数字房间导流"),
+    (r"huyazhibo\.de5\.net/\?id=\d+|/[?&]id=\d{7,}", "虎牙聚合ID导流"),
+    (r"tv123\.cc\.cd/live\.php\?[^\s]*sig=", "短链带签名跳转"),
     (r"metshop\.top", "电商域名挂直播"),
     (r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/", "纯数字短域名导流"),
 ]
@@ -114,7 +117,7 @@ def classify(e):
             reasons.append(desc)
             # /huya/ 这类路径特征可能只是该域名的一条导流链接，不代表整个域名都是广告；
             # 只有域名本身可疑（含导流关键词/非常规TLD）才允许自学习封禁域名。
-            learnable = bool(re.search(r"(huya|douyu|metshop|shop|live-auth|\.top$|\.xyz$|\.cc\.cd$|\.us\.ci$)", host, re.I))
+            learnable = bool(re.search(r"(huya|douyu|ottiptv|metshop|shop|live-auth|\.top$|\.xyz$|\.cc\.cd$|\.us\.ci$|\.de5\.net$)", host, re.I))
             return "high", reasons, (host if learnable else "")
     # 3) 低置信
     for pat, desc in LOW_CONF:

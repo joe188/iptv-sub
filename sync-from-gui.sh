@@ -72,7 +72,9 @@ python3 - "$SRC_TXT" "$REPO_DIR/result.txt" "$REPO_DIR/ad-domains.txt" <<'PY'
 import sys, re
 src, dst, black = sys.argv[1:4]
 pats = [l.strip() for l in open(black, encoding="utf-8") if l.strip() and not l.startswith("#")]
-generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"metshop\.top",
+generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"/yy/\d+",
+           r"huyazhibo\.de5\.net/\?id=\d+|/[?&]id=\d{7,}",
+           r"tv123\.cc\.cd/live\.php\?[^\s]*sig=", r"metshop\.top",
            r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/"]
 white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
          r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]

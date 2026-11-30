@@ -7,3 +7,8 @@ footyun\.top
 8\.155\.43\.98
 222\.186\.39\.21
 # cfss.cc 曾误伤正常抖音源，不整域封禁；其导流链接由 /huya/ 泛化规则命中
+
+# 自动学习新增
+tv123\.cc\.cd
+mursor\.ottiptv\.cc
+huyazhibo\.de5\.net
