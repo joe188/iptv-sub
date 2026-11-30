@@ -18,8 +18,9 @@
 ## 当前结果
 
 - 黑名单 4 个种子域名：`live.metshop.top`、`footyun.top`、`8.155.43.98`、`222.186.39.21`
-- 1216 → 1106 条（删 110），高置信残留 0，白名单误伤 0
-- 待复核 92 条（咪咕/php/短链等）不删
+- 自学习新增 3 个：`tv123.cc.cd`、`mursor.ottiptv.cc`、`huyazhibo.de5.net`
+- 1216 → 1071 条（删 145），导流残留 0，白名单误伤 0
+- 待复核 60 条（咪咕/php/非常规域名等）不删
 
 ## 用法
 
@@ -67,3 +68,5 @@ python3 audit-ads.py ... --clean --min-hits 3
 - CCTV1（`live.cctv.com`）与正常源（`stream.example.com`）均保留
 - IP 域名不再被误截断（`8.155.43.98` 完整保留）
 - cfss.cc 抖音源保留，其 `/huya/` 导流链接单独删除
+- 二次深查补漏：`/yy/数字`（YY/虎牙房间）、`huyazhibo.de5.net/?id=数字`（302 跳 huya flv）、`tv123.cc.cd/live.php?...sig=`（302 跳 archive.org）—— 实测确认后补入泛化规则，自学习新增 3 域名
+- `live-auth.51kandianshi.com`（返回正常 m3u8）、`0472.org`（403 但非导流）实测非广告，保留
