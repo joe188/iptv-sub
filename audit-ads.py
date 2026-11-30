@@ -1,106 +1,143 @@
 #!/usr/bin/env python3
-# 扫描 m3u 中疑似广告/导流/失效链接，输出报告，并可生成净化版。
+# 扫描 m3u 中广告/导流链接，自动扩大黑名单，生成净化版。
+# 三层规则：
+#   1) 域名黑名单 ad-domains.txt（自动累积，命中即删）
+#   2) 泛化导流特征（虎牙/斗鱼直播间 ID、短域名带跳转参数等，命中即删并自动加入黑名单）
+#   3) 低置信可疑（咪咕/php/非常规 TLD 等，仅报告不删）
 # 用法：
-#   python3 audit-ads.py path/to/result.m3u
-#   python3 audit-ads.py path/to/result.m3u --clean   # 生成 result.clean.m3u
-import re, sys, collections, argparse
+#   python3 audit-ads.py result.m3u                 # 报告
+#   python3 audit-ads.py result.m3u --clean          # 生成净化版并更新黑名单
+#   python3 audit-ads.py result.m3u --clean --no-learn  # 不自动加入黑名单
+import re, sys, os, collections, argparse
+from urllib.parse import urlparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BLACKLIST = os.path.join(HERE, "ad-domains.txt")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("m3u")
 ap.add_argument("--clean", action="store_true", help="生成过滤后的 .clean.m3u")
-ap.add_argument("--report", default="", help="报告输出路径，默认 stdout")
+ap.add_argument("--report", default="", help="报告输出路径")
+ap.add_argument("--no-learn", action="store_true", help="不把新发现域名写入黑名单")
+ap.add_argument("--min-hits", type=int, default=2, help="同一域名导流特征出现>=N次才自动封禁(默认2)")
 args = ap.parse_args()
 
-# 规则 1：已知导流/广告/非正规直播域名或路径特征
-SUSPICIOUS_DOMAIN = [
-    r"metshop\.top",          # 电商域名挂直播转链
-    r"tv123\.cc\.cd",         # 短域名聚合
-    r"lbds\.us\.ci",          # 非常规国家域名
-    r"footyun\.top",
-    r"huyazhibo\.de5\.net",
-    r"bhzz\.today",
-    r"migu\.php",             # 咪咕跳转页
-    r"/huya/",                # 虎牙转链（常见于广告导流）
-    r"douyu\.com",
-    r"bilibili\.com",
-    r"\.tk/", r"\.ml/", r"\.ga/", r"\.cf/",
+# ---------- 白名单：正规媒体/广电/教育/政府域名，永不删除 ----------
+WHITELIST = [
+    r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
+    r"(^|\.)cctv\.cn$", r"(^|\.)crtv\.cn$", r"(^|\.)cnr\.cn$",
+    r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$",
+    r"(^|\.)people\.com\.cn$", r"(^|\.)xinhuanet\.com$",
+    r"(^|\.)hrbtv\.net$", r"(^|\.)hljtv\.com$", r"(^|\.)hebyun\.com\.cn$",
+    r"(^|\.)nbs\.cn$", r"(^|\.)xntv\.tv$", r"(^|\.)lytv\.com\.cn$",
+    r"(^|\.)sxmty\.com$", r"(^|\.)liangtv\.cn$", r"(^|\.)jilintv\.cn$",
+    r"(^|\.)kankanlive\.com$", r"(^|\.)quklive\.com$", r"(^|\.)vzan\.com$",
+    r"(^|\.)hugd\.com$", r"(^|\.)homecdn\.com$", r"(^|\.)qingting\.fm$",
+    r"(^|\.)kwimgs\.com$", r"(^|\.)bdstatic\.com$",
 ]
-# 规则 2：频道名/备注中的推广关键词（含在 EXTINF 行）
-AD_NAME_WORDS = [
-    "广告", "推广", "赞助", "二维码", "扫码", "加群", "微信", "QQ群",
-    "客服", "关注", "代[理发]", "博彩", "彩票", "棋牌", "成人", "福利",
-    "免费看", "永久", "http", r"www\.", r"\.com", r"\.top", r"\.xyz",
-]
-# 规则 3：非直播流后缀（需人工复核，不一定都是广告）
-NON_STREAM_EXT = re.compile(r"\.(php|html?|asp|jsp)([?#]|$)", re.I)
-# 高置信删除规则：只删这两类（实测为虎牙/电商导流转链），其余仅报告不删
-HIGH_CONF = [r"/huya/", r"metshop\.top"]
 
-def is_high_conf(e):
-    blob = e["extinf"] + " " + e["url"]
-    return any(re.search(p, blob, re.I) for p in HIGH_CONF)
+# ---------- 泛化导流特征：命中即删并自动学习域名 ----------
+GENERIC_AD = [
+    (r"/huya/\d+", "虎牙直播间转链"),
+    (r"/douyu/\d+|douyu\.com/\d+", "斗鱼直播间转链"),
+    (r"metshop\.top", "电商域名挂直播"),
+    (r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/", "纯数字短域名导流"),
+]
+# ---------- 低置信：仅报告 ----------
+LOW_CONF = [
+    (r"migu\.php", "咪咕跳转页"),
+    (r"\.php([?#]|$)", "php 转链"),
+    (r"tv123\.cc\.cd", "短域名聚合"),
+    (r"lbds\.us\.ci", "非常规国家域名"),
+    (r"huyazhibo\.de5\.net", "虎牙聚合域名"),
+    (r"bhzz\.today", "短域名"),
+]
+
+def load_blacklist():
+    pats = []
+    if not os.path.exists(BLACKLIST):
+        return pats
+    for ln in open(BLACKLIST, encoding="utf-8"):
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        pats.append(s)
+    return pats
+
+def host_of(url):
+    try:
+        h = urlparse(url).hostname or ""
+        # IP 地址（纯数字点分）不做去前缀处理
+        if re.fullmatch(r"[\d.]+", h):
+            return h
+        return re.sub(r"^\d+\.", "", h)  # 去掉数字子域前缀
+    except Exception:
+        return ""
+
+def in_whitelist(host):
+    return any(re.search(p, host, re.I) for p in WHITELIST)
 
 def parse(path):
     lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-    entries = []
-    cur = None
+    entries, cur = [], None
     for i, ln in enumerate(lines):
         if ln.startswith("#EXTINF"):
-            m = re.search(r',([^,]*)$', ln)
-            name = m.group(1) if m else ""
+            m = re.search(r",([^,]*)$", ln)
             gt = re.search(r'group-title="([^"]*)"', ln)
-            group = gt.group(1) if gt else ""
-            cur = {"line": i+1, "extinf": ln, "name": name, "group": group, "url": ""}
+            cur = {"line": i+1, "extinf": ln,
+                   "name": m.group(1) if m else "",
+                   "group": gt.group(1) if gt else "", "url": ""}
         elif ln.startswith("http") and cur is not None:
             cur["url"] = ln
             entries.append(cur)
             cur = None
-        elif ln.startswith("#EXTM3U"):
-            continue
     return lines, entries
 
-def reasons(e):
-    r = []
+blacklist = load_blacklist()
+
+def classify(e):
+    """返回 (level, reasons, host)。level: 'high' 删除 / 'low' 仅报告 / '' 正常"""
     u = e["url"]
+    host = host_of(u)
+    reasons = []
+    if not host or in_whitelist(host):
+        return "", [], host
     blob = e["extinf"] + " " + u
-    for pat in SUSPICIOUS_DOMAIN:
+    # 1) 黑名单
+    for p in blacklist:
+        if re.search(p, host, re.I) or re.search(p, u, re.I):
+            reasons.append(f"黑名单域名: {p}")
+            return "high", reasons, host
+    # 2) 泛化导流特征
+    for pat, desc in GENERIC_AD:
         if re.search(pat, blob, re.I):
-            r.append(f"可疑域名/路径: {pat}")
-    for w in AD_NAME_WORDS:
-        if re.search(w, e["name"], re.I):
-            r.append(f"频道名推广词: {w}")
-    if NON_STREAM_EXT.search(u):
-        r.append("非直播流后缀(php/html)")
-    if e["group"] == "爬取源" and any(p in u for p in ("/huya/", "metshop")):
-        r.append("爬取源导流转链")
-    return r
+            reasons.append(desc)
+            # /huya/ 这类路径特征可能只是该域名的一条导流链接，不代表整个域名都是广告；
+            # 只有域名本身可疑（含导流关键词/非常规TLD）才允许自学习封禁域名。
+            learnable = bool(re.search(r"(huya|douyu|metshop|shop|live-auth|\.top$|\.xyz$|\.cc\.cd$|\.us\.ci$)", host, re.I))
+            return "high", reasons, (host if learnable else "")
+    # 3) 低置信
+    for pat, desc in LOW_CONF:
+        if re.search(pat, blob, re.I):
+            reasons.append(desc)
+    return ("low" if reasons else ""), reasons, host
 
 lines, entries = parse(args.m3u)
-flagged = []
-for e in entries:
-    rr = reasons(e)
-    if rr:
-        flagged.append((e, rr))
+results = [(e, *classify(e)) for e in entries]
+high = [(e, r, h) for e, lv, r, h in results if lv == "high"]
+low = [(e, r, h) for e, lv, r, h in results if lv == "low"]
 
-out = []
-out.append(f"扫描文件: {args.m3u}")
-high_count = sum(1 for e, rr in flagged if is_high_conf(e))
-out.append(f"总条目: {len(entries)}  可疑: {len(flagged)}  高置信删除: {high_count}  待复核: {len(flagged)-high_count}")
-out.append("")
-out.append("=== 按规则归类 ===")
-cnt = collections.Counter()
-for e, rr in flagged:
-    for x in rr:
-        cnt[x] += 1
-for k, v in cnt.most_common():
-    out.append(f"  {v:4d}  {k}")
-out.append("")
-out.append("=== 可疑条目明细（前 80）===")
-for e, rr in flagged[:80]:
+out = [f"扫描文件: {args.m3u}",
+       f"总条目: {len(entries)}  高置信删除: {len(high)}  待复核(不删): {len(low)}  黑名单域名: {len(blacklist)}", ""]
+out.append("=== 高置信删除明细 ===")
+for e, r, h in high[:100]:
     out.append(f"L{e['line']:4d} [{e['group']}] {e['name']}")
-    out.append(f"       {e['url'][:110]}")
-    out.append(f"       → {'; '.join(rr)}")
-
+    out.append(f"       {e['url'][:110]}  → {'; '.join(r)}")
+out.append("")
+out.append("=== 待复核（不删）按域名 ===")
+cnt = collections.Counter(h for e, r, h in low)
+for k, v in cnt.most_common(30):
+    out.append(f"  {v:4d}  {k}")
 report = "\n".join(out)
 if args.report:
     open(args.report, "w", encoding="utf-8").write(report + "\n")
@@ -108,13 +145,31 @@ if args.report:
 else:
     print(report)
 
+# ---------- 自学习：把高置信域名写入黑名单 ----------
+learned = []
+if args.clean and not args.no_learn:
+    host_hits = collections.Counter(h for e, r, h in high if h)
+    # 已封禁域名（去转义后）不再重复写入
+    existing = set()
+    for p in blacklist:
+        existing.add(re.sub(r"\\(.)", r"\1", p).lower())
+    for host, n in host_hits.items():
+        if n >= args.min_hits and host.lower() not in existing:
+            learned.append((host, n))
+    if learned:
+        with open(BLACKLIST, "a", encoding="utf-8") as f:
+            f.write("\n# 自动学习新增\n")
+            for host, n in learned:
+                pat = re.escape(host)
+                f.write(pat + "\n")
+        print(f"自学习: 新增 {len(learned)} 个域名到黑名单: {', '.join(h for h,n in learned)}")
+
 if args.clean:
-    high = [(e, rr) for e, rr in flagged if is_high_conf(e)]
     bad_lines = set()
-    for e, rr in high:
-        bad_lines.add(e["line"] - 1)  # EXTINF 行
-        bad_lines.add(e["line"])      # URL 行
+    for e, r, h in high:
+        bad_lines.add(e["line"] - 1)
+        bad_lines.add(e["line"])
     clean = [ln for i, ln in enumerate(lines) if i not in bad_lines]
     outpath = args.m3u.replace(".m3u", ".clean.m3u")
     open(outpath, "w", encoding="utf-8").write("\n".join(clean) + "\n")
-    print(f"净化版: {outpath} (高置信移除 {len(high)} 条 / 总可疑 {len(flagged)} 条)")
+    print(f"净化版: {outpath} (移除 {len(high)} 条 / 总 {len(entries)} 条)")

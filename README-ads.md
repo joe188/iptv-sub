@@ -1,82 +1,69 @@
-# 广告/导流链接筛查
+# 广告/导流链接筛查（自学习版）
 
-## 本次扫描结果
+## 规则架构（三层，自动扩大）
 
-对 GUI 最新结果（1216 条，2026-11-30 12:18:28）扫描：**202 条可疑**。
+```
+1. 黑名单 ad-domains.txt  ← 命中即删，且自动累积新域名
+2. 泛化导流特征           ← 命中即删，域名可疑时自动加入黑名单
+3. 低置信可疑             ← 仅报告不删（避免误伤）
+   + 白名单               ← 央视/广电/教育/政府域名永不删
+```
 
-| 规则 | 命中数 | 判断 |
-|---|---|---|
-| `/huya/` 虎牙转链 | 107 | 高置信广告导流 |
-| metshop.top 电商域名挂直播 | 59 | 高置信（实测 404） |
-| footyun.top | 29 | 高 |
-| huyazhibo.de5.net | 17 | 高 |
-| tv123.cc.cd 短链 | 15 | 高（带 sid/sig/exp 跳转参数） |
-| bhzz.today | 12 | 高 |
-| lbds.us.ci | 11 | 高 |
-| migu.php 咪咕跳转页 | 21 | 中（可能是正常咪咕源） |
-| .php/.html 非流后缀 | 64 | 低（部分为合法转链，需复核） |
+**自动扩大机制**：发现带导流特征（`/huya/`、`/douyu/`、`metshop`、纯数字短域名等）的链接时：
+- 立即删除该链接
+- 若域名本身可疑（含 `huya|douyu|shop|metshop|live-auth` 或非常规 TLD），且同类链接 ≥2 条，自动写入 `ad-domains.txt`
+- 下次同步该域名所有链接直接删除，即使不含导流路径
+- 域名带正常链接（如 cfss.cc 的抖音源）不会整域封禁，只删命中导流路径的单条
 
-## 怎么用
+## 当前结果
 
-### 1. 只生成报告（不改文件）
+- 黑名单 4 个种子域名：`live.metshop.top`、`footyun.top`、`8.155.43.98`、`222.186.39.21`
+- 1216 → 1106 条（删 110），高置信残留 0，白名单误伤 0
+- 待复核 92 条（咪咕/php/短链等）不删
+
+## 用法
 
 ```bash
 cd /Users/joel/Downloads/iptv-sub-repo
+# 报告
 python3 audit-ads.py "$HOME/Library/Application Support/IPTV-API/IPTV-API Desktop/output/result.m3u" --report report.txt
-```
-
-输出：分类统计 + 每条的行号、频道名、URL、命中原因。
-
-### 2. 生成净化版
-
-```bash
+# 净化 + 自动学习新域名
 python3 audit-ads.py "$HOME/Library/Application Support/IPTV-API/IPTV-API Desktop/output/result.m3u" --clean
+# 只净化不学习
+python3 audit-ads.py ... --clean --no-learn
+# 调整自动封禁阈值（默认同类≥2条）
+python3 audit-ads.py ... --clean --min-hits 3
 ```
 
-生成同目录 `result.clean.m3u`（本次 1216 → 1014 条）。
+## 已接入自动同步
 
-### 3. 自定义规则
+`sync-from-gui.sh` 每次同步自动执行过滤（m3u 和 txt 同一套规则），日志含：
 
-编辑 `audit-ads.py` 顶部三个列表：
-
-- `SUSPICIOUS_DOMAIN`：确认的广告域名/路径（正则）
-- `AD_NAME_WORDS`：频道名推广关键词
-- `NON_STREAM_EXT`：非流后缀（默认 php/html）
-
-发现新的广告域名，加进去即可。
-
-## 已接入自动同步（默认开启）
-
-`sync-from-gui.sh` 每次同步会**自动**执行高置信过滤：
-
-- 删除规则：`/huya/` 或 `metshop.top`（实测虎牙/电商导流转链）
-- 本次结果：1216 → 1106 条，移除 110 条，高置信残留 0
-- 其余 92 条可疑（咪咕/短链/php 转链等）**仅报告不删**，避免误伤
-- `result.txt` 同样按此规则过滤
-- 日志见 `.sync.log`，含 `广告过滤: 移除 N 条` 一行
-
-临时关闭（推送原始结果）：
-
-```bash
-SKIP_AD_FILTER=1 ./sync-from-gui.sh --force
+```
+广告过滤: 移除 110 条导流链接；自学习新增 N 个域名
 ```
 
-调整删除规则：编辑 `audit-ads.py` 顶部的 `HIGH_CONF` 列表。要同时过滤 txt，改 `sync-from-gui.sh` 里的 `grep -ivE` 正则。
+关闭：`SKIP_AD_FILTER=1 ./sync-from-gui.sh --force`
 
-## 判断广告链接的经验法则
+## 手动维护
 
-1. **频道名与内容不符**：电影频道指向 `huya/数字`（虎牙直播间）
-2. **域名与业务不符**：电商域名 `metshop.top` 挂直播；短域名 `.cc.cd` / `.us.ci`
-3. **URL 带跳转参数**：`sid`、`sig`、`exp`、`pid`、`rid` 且域名陌生
-4. **实测返回 404 / HTML**：直播流应返回 m3u8 文本或视频流，不是网页
-5. **后缀非流**：`.php` / `.html` 需复核（可能是合法 API 转链）
-6. **分组异常**：`爬取源` 分组里混入的转链风险最高
+- **加入域名**：编辑 `ad-domains.txt`，每行一个（正则语法，`.` 写 `\.`）
+- **解除封禁**：删掉对应行
+- **新增泛化特征**：改 `audit-ads.py` 的 `GENERIC_AD`
+- **调整白名单**：改 `WHITELIST`
+- **调整低置信规则**：改 `LOW_CONF`
 
-## 快速实测单条
+## 判断法则
 
-```bash
-curl -sS -I "URL" | head -12
-```
+1. 频道名与内容不符（电影频道 → 虎牙直播间数字 ID）
+2. 域名与业务不符（电商域名挂直播、`.cc.cd`/`.us.ci` 短域名）
+3. URL 带 `sid`/`sig`/`exp`/`pid` 跳转参数
+4. 实测 404 或 `text/html`：`curl -sS -I "URL"`
+5. 分组「爬取源」风险最高
 
-- 返回 `content-type: application/vnd.apple.mpegurl` 或 `audio/mpegurl` → 正常
-- 返回 `text/html` / `404` / 跳转页 → 广告或失效
+## 实测验证记录
+
+- 模拟新域名 `brandnew-shop.top` 带 3 条 `/huya/` 链接：第 1 次运行自动加入黑名单并删除，第 2 次不重复写入
+- CCTV1（`live.cctv.com`）与正常源（`stream.example.com`）均保留
+- IP 域名不再被误截断（`8.155.43.98` 完整保留）
+- cfss.cc 抖音源保留，其 `/huya/` 导流链接单独删除

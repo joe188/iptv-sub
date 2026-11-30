@@ -52,22 +52,45 @@ EPG_URL="${EPG_URL:-https://guovin.github.io/iptv-api/epg.gz}"
 TMP_M3U="$REPO_DIR/.result.raw.m3u"
 sed -E "s#x-tvg-url=\"[^\"]*\"#x-tvg-url=\"$EPG_URL\"#" "$SRC_M3U" > "$TMP_M3U"
 
-# 高置信广告/导流过滤（/huya/ + metshop.top）；其余仅报告不删。
+# 高置信过滤：黑名单(自动累积) + 泛化导流特征；其余仅报告不删。
 AUDIT="$REPO_DIR/audit-ads.py"
 if [ -f "$AUDIT" ] && [ "${SKIP_AD_FILTER:-0}" != "1" ]; then
   AUDIT_OUT=$(python3 "$AUDIT" "$TMP_M3U" --clean 2>&1) || { log "广告筛查失败: $AUDIT_OUT"; rm -f "$TMP_M3U"; exit 1; }
   CLEAN_M3U="${TMP_M3U/.m3u/.clean.m3u}"
   if [ -f "$CLEAN_M3U" ]; then
-    REMOVED=$(printf '%s' "$AUDIT_OUT" | grep -oE '高置信移除 [0-9]+ 条' | grep -oE '[0-9]+' | head -1)
+    REMOVED=$(printf '%s' "$AUDIT_OUT" | grep -oE '移除 [0-9]+ 条' | grep -oE '[0-9]+' | head -1)
+    LEARNED=$(printf '%s' "$AUDIT_OUT" | grep -oE '自学习: 新增 [0-9]+ 个域名' | grep -oE '[0-9]+' | head -1)
     mv "$CLEAN_M3U" "$TMP_M3U"
-    log "广告过滤: 移除 ${REMOVED:-?} 条高置信导流链接"
+    log "广告过滤: 移除 ${REMOVED:-?} 条导流链接；自学习新增 ${LEARNED:-0} 个域名"
   fi
 else
   log "广告过滤: 跳过（SKIP_AD_FILTER=1 或未找到 audit-ads.py）"
 fi
 mv "$TMP_M3U" "$REPO_DIR/result.m3u"
-# txt 用同样规则过滤（整行含高置信域名/路径即丢弃）
-grep -ivE '/huya/|metshop\.top' "$SRC_TXT" > "$REPO_DIR/result.txt"
+# txt 用同一黑名单+泛化规则过滤（逐行判定）
+python3 - "$SRC_TXT" "$REPO_DIR/result.txt" "$REPO_DIR/ad-domains.txt" <<'PY'
+import sys, re
+src, dst, black = sys.argv[1:4]
+pats = [l.strip() for l in open(black, encoding="utf-8") if l.strip() and not l.startswith("#")]
+generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"metshop\.top",
+           r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/"]
+white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
+         r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]
+from urllib.parse import urlparse
+out = []
+for ln in open(src, encoding="utf-8", errors="replace"):
+    m = re.search(r'https?://\S+', ln)
+    if not m:
+        out.append(ln); continue
+    url = m.group(0)
+    host = urlparse(url).hostname or ""
+    if any(re.search(p, host, re.I) for p in white):
+        out.append(ln); continue
+    if any(re.search(p, url, re.I) for p in pats) or any(re.search(p, url, re.I) for p in generic):
+        continue
+    out.append(ln)
+open(dst, "w", encoding="utf-8").writelines(out)
+PY
 
 cd "$REPO_DIR"
 git add result.m3u result.txt

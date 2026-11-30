@@ -1,256 +1,219 @@
 扫描文件: /Users/joel/Library/Application Support/IPTV-API/IPTV-API Desktop/output/result.m3u
-总条目: 1216  可疑: 202
+总条目: 1216  高置信删除: 110  待复核(不删): 92  黑名单域名: 4
 
-=== 按规则归类 ===
-   107  可疑域名/路径: /huya/
-    87  爬取源导流转链
-    64  非直播流后缀(php/html)
-    59  可疑域名/路径: metshop\.top
-    29  可疑域名/路径: footyun\.top
-    21  可疑域名/路径: migu\.php
-    17  可疑域名/路径: huyazhibo\.de5\.net
-    15  可疑域名/路径: tv123\.cc\.cd
-    12  可疑域名/路径: bhzz\.today
-    11  可疑域名/路径: lbds\.us\.ci
-
-=== 可疑条目明细（前 80）===
-L 126 [☘️广东频道] 大湾区卫视
-       http://mg.cttv.vip/migu.php?pid=608917627
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 142 [☘️广东频道] 广东体育
-       http://tv.8610000.cn:555/gdtv/gdtv.php?id=47
-       → 非直播流后缀(php/html)
-L 154 [☘️广东频道] 广东珠江
-       http://tv1288.xyz/douyin.php?type=rid&rid=gdtvzjpd
-       → 非直播流后缀(php/html)
-L 176 [☘️江苏频道] 南京教科
-       http://mg.cttv.vip/migu.php?pid=838153729
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 182 [☘️江苏频道] 南京新闻综合
-       http://mg.cttv.vip/migu.php?pid=838109047
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 188 [☘️江苏频道] 南京新闻综合
-       https://tv123.cc.cd/live.php?ch=3108&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a6166d05a0c6b7f86
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 192 [☘️江苏频道] 宜兴新闻
-       http://mg.cttv.vip/migu.php?pid=955227996
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 194 [☘️江苏频道] 徐州新聞綜合
-       http://mg.cttv.vip/migu.php?pid=639731747
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 198 [☘️江苏频道] 徐州新聞綜合
-       https://tv123.cc.cd/live.php?ch=3123&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=439988735429073cb
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 212 [☘️江苏频道] 江苏公共
-       http://mg.cttv.vip/migu.php?pid=626064693
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 216 [☘️江苏频道] 江苏公共
-       https://tv123.cc.cd/live.php?ch=3117&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=ee543c316584ad94a
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 220 [☘️江苏频道] 江苏城市
-       http://mg.cttv.vip/migu.php?pid=626064714
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 222 [☘️江苏频道] 江苏城市
-       http://110.40.170.5:8890/diai/live_iptv.php?id=81&token=sfjfd78tfk
-       → 非直播流后缀(php/html)
-L 226 [☘️江苏频道] 江苏城市
-       https://tv123.cc.cd/live.php?ch=3112&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6d93dc320aed5b66b
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 230 [☘️江苏频道] 江苏影视
-       http://110.40.170.5:8890/diai/live_iptv.php?id=82&token=sfjfd78tfk
-       → 非直播流后缀(php/html)
-L 234 [☘️江苏频道] 江苏影视
-       http://mg.cttv.vip/migu.php?pid=626064697
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 238 [☘️江苏频道] 江苏教育
-       http://mg.cttv.vip/migu.php?pid=628008321
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 242 [☘️江苏频道] 江苏教育
-       http://110.40.170.5:8890/diai/live_iptv.php?id=83&token=sfjfd78tfk
-       → 非直播流后缀(php/html)
-L 246 [☘️江苏频道] 江苏教育
-       https://tv123.cc.cd/live.php?ch=3114&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a431e5a025d007358
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 248 [☘️江苏频道] 连云港新闻综合
-       http://mg.cttv.vip/migu.php?pid=639731715
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 252 [☘️江苏频道] 连云港新闻综合
-       https://tv123.cc.cd/live.php?ch=3121&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=3aa4f72f1bd17c847
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 258 [☘️江苏频道] 镇江新闻综合
-       http://mg.cttv.vip/migu.php?pid=639731783
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 280 [☘️河北频道] 河北农民
-       http://1.94.31.214/php/hebei.php?id=nmpd
-       → 非直播流后缀(php/html)
-L 416 [☘️陕西频道] 陕西农林
-       http://mg.cttv.vip/migu.php?pid=956904896
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 420 [☘️陕西频道] 陕西农林
-       https://tv123.cc.cd/live.php?ch=3100&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=12113c818733614f1
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 444 [本地补充] CCTV4中文国际
-       http://mg.cttv.vip/migu.php?pid=631780421
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 446 [本地补充] CCTV4中文国际
-       https://tv123.cc.cd/live.php?ch=3059&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6c3a9705e8cd598b4
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 494 [爬取源] CGTN
-       http://mg.cttv.vip/migu.php?pid=609017205
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 504 [爬取源] CGTN法语
-       http://mg.cttv.vip/migu.php?pid=609006476
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 508 [爬取源] CGTN法语
-       https://tv123.cc.cd/live.php?ch=3078&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=eeb2325b0ef1883a0
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 522 [爬取源] CGTN西语
-       http://mg.cttv.vip/migu.php?pid=609006450
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 528 [爬取源] CGTN西语
-       https://tv123.cc.cd/live.php?ch=3077&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=f01c842babb875bd5
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
-L 556 [爬取源] 上海第一财经
-       http://mg.cttv.vip/migu.php?pid=608780988
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
-L 562 [爬取源] 上海第一财经
-       https://tv123.cc.cd/live.php?ch=3107&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=c656a8c73e324f408
-       → 可疑域名/路径: tv123\.cc\.cd; 非直播流后缀(php/html)
+=== 高置信删除明细 ===
 L 673 [爬取源] 倚天屠龙记
-       http://footyun.top:35455/huya/23734246
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/23734246  → 黑名单域名: footyun\.top
 L 675 [爬取源] 倚天屠龙记
-       https://live.metshop.top/huya/11342403
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/11342403  → 黑名单域名: live\.metshop\.top
 L 679 [爬取源] 倚天屠龙记
-       https://live.metshop.top/huya/23734246
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 701 [爬取源] 刑事侦缉档案
-       https://lbds.us.ci/29465856
-       → 可疑域名/路径: lbds\.us\.ci
-L 703 [爬取源] 刑事侦缉档案
-       https://huyazhibo.de5.net/?id=29465856
-       → 可疑域名/路径: huyazhibo\.de5\.net
+       https://live.metshop.top/huya/23734246  → 黑名单域名: live\.metshop\.top
 L 705 [爬取源] 刑事侦缉档案
-       https://live.metshop.top/huya/29465856
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/29465856  → 黑名单域名: live\.metshop\.top
 L 707 [爬取源] 刘德华电影
-       http://footyun.top:35455/huya/11342424
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/11342424  → 黑名单域名: footyun\.top
 L 709 [爬取源] 创世纪
-       http://footyun.top:35455/huya/23749083
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/23749083  → 黑名单域名: footyun\.top
 L 711 [爬取源] 创世纪
-       http://8.155.43.98:35455/huya/29465852
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://8.155.43.98:35455/huya/29465852  → 黑名单域名: 8\.155\.43\.98
 L 713 [爬取源] 创世纪
-       http://footyun.top:35455/huya/29465852
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/29465852  → 黑名单域名: footyun\.top
 L 715 [爬取源] 创世纪
-       http://222.186.39.21:35466/huya/29465852
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://222.186.39.21:35466/huya/29465852  → 黑名单域名: 222\.186\.39\.21
 L 717 [爬取源] 创世纪
-       https://live.metshop.top/huya/29465852
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/29465852  → 黑名单域名: live\.metshop\.top
 L 721 [爬取源] 功夫电影
-       http://footyun.top:35455/huya/11352941
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/11352941  → 黑名单域名: footyun\.top
 L 723 [爬取源] 功夫电影
-       https://live.metshop.top/huya/11352941
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/11352941  → 黑名单域名: live\.metshop\.top
 L 747 [爬取源] 古天乐电影
-       http://footyun.top:35455/huya/29982675
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/29982675  → 黑名单域名: footyun\.top
 L 749 [爬取源] 古天乐电影
-       https://live.metshop.top/huya/29982675
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 751 [爬取源] 吉林乡村
-       http://mg.cttv.vip/migu.php?pid=968553176
-       → 可疑域名/路径: migu\.php; 非直播流后缀(php/html)
+       https://live.metshop.top/huya/29982675  → 黑名单域名: live\.metshop\.top
 L 755 [爬取源] 名侦探柯南
-       https://live.metshop.top/huya/30080236
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 757 [爬取源] 名侦探柯南
-       https://huyazhibo.de5.net/?id=30080236
-       → 可疑域名/路径: huyazhibo\.de5\.net
+       https://live.metshop.top/huya/30080236  → 黑名单域名: live\.metshop\.top
 L 761 [爬取源] 周星驰电影
-       http://8.155.43.98:35455/huya/11342412
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://8.155.43.98:35455/huya/11342412  → 黑名单域名: 8\.155\.43\.98
 L 763 [爬取源] 周星驰电影
-       http://222.186.39.21:35466/huya/11342412
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://222.186.39.21:35466/huya/11342412  → 黑名单域名: 222\.186\.39\.21
 L 767 [爬取源] 周星驰电影
-       https://live.metshop.top/huya/11342412
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/11342412  → 黑名单域名: live\.metshop\.top
 L 769 [爬取源] 哆啦A梦
-       http://footyun.top:35455/huya/11601963
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 791 [爬取源] 喜羊羊与灰太狼
-       https://huyazhibo.de5.net/?id=23865080
-       → 可疑域名/路径: huyazhibo\.de5\.net
-L 805 [爬取源] 大唐双龙传
-       https://huyazhibo.de5.net/?id=29465850
-       → 可疑域名/路径: huyazhibo\.de5\.net
+       http://footyun.top:35455/huya/11601963  → 黑名单域名: footyun\.top
 L 807 [爬取源] 大唐双龙传
-       https://live.metshop.top/huya/29465850
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/29465850  → 黑名单域名: live\.metshop\.top
 L 809 [爬取源] 大时代
-       http://footyun.top:35455/huya/23865161
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/23865161  → 黑名单域名: footyun\.top
 L 811 [爬取源] 大时代
-       https://live.metshop.top/huya/23865161
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/23865161  → 黑名单域名: live\.metshop\.top
 L 853 [爬取源] 妙手仁心
-       http://footyun.top:35455/huya/29465853
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 855 [爬取源] 妙手仁心
-       https://huyazhibo.de5.net/?id=29465853
-       → 可疑域名/路径: huyazhibo\.de5\.net
-L 857 [爬取源] 妙手仁心
-       https://lbds.us.ci/29465853
-       → 可疑域名/路径: lbds\.us\.ci
+       http://footyun.top:35455/huya/29465853  → 黑名单域名: footyun\.top
 L 859 [爬取源] 妙手仁心
-       https://live.metshop.top/huya/29465853
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/29465853  → 黑名单域名: live\.metshop\.top
 L 861 [爬取源] 宇宙科幻合集
-       https://live.metshop.top/huya/11342428
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/11342428  → 黑名单域名: live\.metshop\.top
 L 867 [爬取源] 寻秦记
-       http://footyun.top:35455/huya/23864973
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/23864973  → 黑名单域名: footyun\.top
 L 869 [爬取源] 寻秦记
-       http://222.186.39.21:35466/huya/30080146
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://222.186.39.21:35466/huya/30080146  → 黑名单域名: 222\.186\.39\.21
 L 871 [爬取源] 寻秦记
-       http://footyun.top:35455/huya/29465848
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/29465848  → 黑名单域名: footyun\.top
 L 873 [爬取源] 寻秦记
-       http://8.155.43.98:35455/huya/30080146
-       → 可疑域名/路径: /huya/; 爬取源导流转链
+       http://8.155.43.98:35455/huya/30080146  → 黑名单域名: 8\.155\.43\.98
 L 875 [爬取源] 寻秦记
-       https://live.metshop.top/huya/30080146
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 905 [爬取源] 广东新闻
-       http://tv.8610000.cn:555/gdtv/gdtv.php?id=45
-       → 非直播流后缀(php/html)
+       https://live.metshop.top/huya/30080146  → 黑名单域名: live\.metshop\.top
 L 965 [爬取源] 强森电影
-       http://footyun.top:35455/huya/21059581
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       http://footyun.top:35455/huya/21059581  → 黑名单域名: footyun\.top
 L 967 [爬取源] 强森电影
-       https://live.metshop.top/huya/21059581
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/21059581  → 黑名单域名: live\.metshop\.top
 L 983 [爬取源] 怪兽电影
-       https://live.metshop.top/huya/21059577
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/21059577  → 黑名单域名: live\.metshop\.top
 L 985 [爬取源] 成龙电影
-       https://live.metshop.top/huya/11342386
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/11342386  → 黑名单域名: live\.metshop\.top
 L 987 [爬取源] 战争电影
-       https://live.metshop.top/huya/21059574
-       → 可疑域名/路径: metshop\.top; 可疑域名/路径: /huya/; 爬取源导流转链
+       https://live.metshop.top/huya/21059574  → 黑名单域名: live\.metshop\.top
 L 989 [爬取源] 扫黄先锋
-       http://footyun.top:35455/huya/29465855
-       → 可疑域名/路径: footyun\.top; 可疑域名/路径: /huya/; 爬取源导流转链
-L 991 [爬取源] 扫黄先锋
-       https://huyazhibo.de5.net/?id=29465855
-       → 可疑域名/路径: huyazhibo\.de5\.net
+       http://footyun.top:35455/huya/29465855  → 黑名单域名: footyun\.top
+L 995 [爬取源] 扫黄先锋
+       https://live.metshop.top/huya/29465855  → 黑名单域名: live\.metshop\.top
+L1021 [爬取源] 无心法师
+       https://live.metshop.top/huya/30080233  → 黑名单域名: live\.metshop\.top
+L1035 [爬取源] 末日电影合集
+       https://live.metshop.top/yy/1354889019  → 黑名单域名: live\.metshop\.top
+L1037 [爬取源] 李连杰电影
+       http://footyun.top:35455/huya/11342390  → 黑名单域名: footyun\.top
+L1039 [爬取源] 李连杰电影
+       https://live.metshop.top/huya/11342390  → 黑名单域名: live\.metshop\.top
+L1049 [爬取源] 林正英电影
+       https://live.metshop.top/huya/11342421  → 黑名单域名: live\.metshop\.top
+L1051 [爬取源] 枪战电影
+       https://live.metshop.top/huya/21059579  → 黑名单域名: live\.metshop\.top
+L1067 [爬取源] 楚汉骄雄
+       http://footyun.top:35455/huya/23740156  → 黑名单域名: footyun\.top
+L1073 [爬取源] 楚汉骄雄
+       https://live.metshop.top/huya/29465854  → 黑名单域名: live\.metshop\.top
+L1083 [爬取源] 武侠电影
+       https://live.metshop.top/huya/11342427  → 黑名单域名: live\.metshop\.top
+L1107 [爬取源] 沈腾电影
+       http://222.186.39.21:35466/huya/11601968  → 黑名单域名: 222\.186\.39\.21
+L1109 [爬取源] 沈腾电影
+       http://8.155.43.98:35455/huya/11601968  → 黑名单域名: 8\.155\.43\.98
+L1111 [爬取源] 沈腾电影
+       http://footyun.top:35455/huya/11601968  → 黑名单域名: footyun\.top
+L1115 [爬取源] 法政先锋
+       https://live.metshop.top/huya/23863804  → 黑名单域名: live\.metshop\.top
+L1117 [爬取源] 洗冤录
+       http://footyun.top:35455/huya/29465851  → 黑名单域名: footyun\.top
+L1121 [爬取源] 洗冤录
+       https://live.metshop.top/huya/29465851  → 黑名单域名: live\.metshop\.top
+L1247 [爬取源] 狄仁杰电影
+       https://live.metshop.top/huya/30080229  → 黑名单域名: live\.metshop\.top
+L1249 [爬取源] 玄幻电影
+       https://live.metshop.top/huya/11342414  → 黑名单域名: live\.metshop\.top
+L1251 [爬取源] 王晶电影
+       http://footyun.top:35455/huya/11602058  → 黑名单域名: footyun\.top
+L1253 [爬取源] 王晶电影
+       https://live.metshop.top/huya/11602058  → 黑名单域名: live\.metshop\.top
+L1263 [爬取源] 甄子丹电影
+       http://footyun.top:35455/huya/11352935  → 黑名单域名: footyun\.top
+L1265 [爬取源] 甄子丹电影
+       https://live.metshop.top/huya/11352935  → 黑名单域名: live\.metshop\.top
+L1269 [爬取源] 电影丧尸片
+       http://live.metshop.top/huya/21059578?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1271 [爬取源] 电影八点档
+       http://live.metshop.top/huya/880261?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1273 [爬取源] 电影功夫片
+       http://live.metshop.top/huya/11352941?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1275 [爬取源] 电影动作电影
+       http://live.metshop.top/huya/11602077?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1277 [爬取源] 电影周星星
+       http://live.metshop.top/huya/11336587?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1279 [爬取源] 电影嫣然影厅
+       http://live.metshop.top/huya/11601977?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1281 [爬取源] 电影搞笑喜剧
+       http://live.metshop.top/huya/11342423?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1283 [爬取源] 电影梁家辉
+       http://live.metshop.top/huya/11342429?cdn=alicdn  → 黑名单域名: live\.metshop\.top
+L1307 [爬取源] 笑看风云
+       http://footyun.top:35455/huya/23865058  → 黑名单域名: footyun\.top
+L1313 [爬取源] 笑看风云
+       https://live.metshop.top/huya/29465858  → 黑名单域名: live\.metshop\.top
+L1345 [爬取源] 罪犯电影
+       https://live.metshop.top/huya/11352962  → 黑名单域名: live\.metshop\.top
+L1409 [爬取源] 西游记2
+       http://footyun.top:35455/huya/23735126  → 黑名单域名: footyun\.top
+L1411 [爬取源] 西游记2
+       https://live.metshop.top/huya/29465859  → 黑名单域名: live\.metshop\.top
+L1423 [爬取源] 谈判专家
+       https://live.metshop.top/yy/1382735560  → 黑名单域名: live\.metshop\.top
+L1425 [爬取源] 谍战电影
+       https://live.metshop.top/huya/21059585  → 黑名单域名: live\.metshop\.top
+L1433 [爬取源] 贺岁电影
+       http://footyun.top:35455/huya/11601986  → 黑名单域名: footyun\.top
+L1435 [爬取源] 贺岁电影
+       https://live.metshop.top/huya/11601986  → 黑名单域名: live\.metshop\.top
+L1451 [爬取源] 野蛮亲家
+       https://live.metshop.top/huya/23863796  → 黑名单域名: live\.metshop\.top
+L1455 [爬取源] 金庸武侠
+       http://footyun.top:35455/huya/11342435  → 黑名单域名: footyun\.top
+L1457 [爬取源] 金庸武侠
+       https://live.metshop.top/huya/11342435  → 黑名单域名: live\.metshop\.top
+L1459 [爬取源] 金枝欲孽
+       https://live.metshop.top/huya/29465847  → 黑名单域名: live\.metshop\.top
+L1463 [爬取源] 鉴证实录
+       http://footyun.top:35455/huya/23903183  → 黑名单域名: footyun\.top
+L1479 [爬取源] 陀枪师姐
+       http://footyun.top:35455/huya/23860039  → 黑名单域名: footyun\.top
+L1481 [爬取源] 陀枪师姐
+       http://footyun.top:35455/huya/29465857  → 黑名单域名: footyun\.top
+L1485 [爬取源] 陀枪师姐
+       https://live.metshop.top/huya/29465857  → 黑名单域名: live\.metshop\.top
+L1519 [爬取源] 黄渤电影
+       http://222.186.39.21:35466/huya/11352876  → 黑名单域名: 222\.186\.39\.21
+L1521 [爬取源] 黄渤电影
+       http://footyun.top:35455/huya/11352876  → 黑名单域名: footyun\.top
+L1523 [爬取源] 黄渤电影
+       http://8.155.43.98:35455/huya/11352876  → 黑名单域名: 8\.155\.43\.98
+L1525 [爬取源] 黄渤电影
+       https://live.metshop.top/huya/11352876  → 黑名单域名: live\.metshop\.top
+L1687 [🏛经典剧场] 三国演义
+       http://222.186.39.21:35466/huya/11602081  → 黑名单域名: 222\.186\.39\.21
+L1689 [🏛经典剧场] 三国演义
+       https://live.metshop.top/huya/11602081  → 黑名单域名: live\.metshop\.top
+L1691 [🏛经典剧场] 仙剑奇侠传
+       https://live.metshop.top/yy/1382749903  → 黑名单域名: live\.metshop\.top
+L1693 [🏛经典剧场] 天龙八部
+       http://footyun.top:35455/huya/23903123  → 黑名单域名: footyun\.top
+L1695 [🏛经典剧场] 天龙八部
+       https://live.metshop.top/huya/20985816  → 黑名单域名: live\.metshop\.top
+L1697 [🏛经典剧场] 封神榜
+       http://cfss.cc/cdn/huya/29465849.flv  → 虎牙直播间转链
+L1699 [🏛经典剧场] 封神榜
+       http://8.155.43.98:35455/huya/20432237  → 黑名单域名: 8\.155\.43\.98
+L1701 [🏛经典剧场] 封神榜
+       http://cfss.cc/cdn/huya/30376663.flv  → 虎牙直播间转链
+L1703 [🏛经典剧场] 封神榜
+       https://live.metshop.top/huya/29465849  → 黑名单域名: live\.metshop\.top
+L1707 [🏛经典剧场] 射雕英雄传
+       https://live.metshop.top/huya/23824164  → 黑名单域名: live\.metshop\.top
+L1711 [🏛经典剧场] 笑傲江湖
+       http://footyun.top:35455/huya/23865142  → 黑名单域名: footyun\.top
+L1713 [🏛经典剧场] 笑傲江湖
+       http://8.155.43.98:35455/huya/26355790  → 黑名单域名: 8\.155\.43\.98
+L1715 [🏛经典剧场] 笑傲江湖
+       http://cfss.cc/cdn/huya/23865142.flv  → 虎牙直播间转链
+
+=== 待复核（不删）按域名 ===
+    21  mg.cttv.vip
+    17  huyazhibo.de5.net
+    15  tv123.cc.cd
+    12  jy.bhzz.today
+    11  lbds.us.ci
+     3  40.170.5
+     3  94.31.214
+     2  tv.8610000.cn
+     2  tv1288.xyz
+     2  138.7.223
+     2  kavencat01.kodview.com
+     1  187.210.30
+     1  zby.lskk.top
