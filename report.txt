@@ -1,39 +1,49 @@
 扫描文件: /Users/joel/Library/Application Support/IPTV-API/IPTV-API Desktop/output/result.m3u
-总条目: 1216  高置信删除: 145  待复核(不删): 60  黑名单域名: 4
+总条目: 1216  高置信删除: 177  待复核(不删): 30  黑名单域名: 12
 
 === 高置信删除明细 ===
+L 132 [☘️广东频道] 大湾区卫视
+       http://8.138.7.223/tv/dwq.m3u8  → 黑名单域名: 8\.138\.7\.223
 L 188 [☘️江苏频道] 南京新闻综合
-       https://tv123.cc.cd/live.php?ch=3108&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a6166d05a0c6b7f86  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3108&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a6166d05a0c6b7f86  → 黑名单域名: tv123\.cc\.cd
 L 198 [☘️江苏频道] 徐州新聞綜合
-       https://tv123.cc.cd/live.php?ch=3123&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=439988735429073cb  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3123&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=439988735429073cb  → 黑名单域名: tv123\.cc\.cd
 L 216 [☘️江苏频道] 江苏公共
-       https://tv123.cc.cd/live.php?ch=3117&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=ee543c316584ad94a  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3117&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=ee543c316584ad94a  → 黑名单域名: tv123\.cc\.cd
+L 222 [☘️江苏频道] 江苏城市
+       http://110.40.170.5:8890/diai/live_iptv.php?id=81&token=sfjfd78tfk  → 黑名单域名: 110\.40\.170\.5
 L 226 [☘️江苏频道] 江苏城市
-       https://tv123.cc.cd/live.php?ch=3112&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6d93dc320aed5b66b  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3112&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6d93dc320aed5b66b  → 黑名单域名: tv123\.cc\.cd
+L 230 [☘️江苏频道] 江苏影视
+       http://110.40.170.5:8890/diai/live_iptv.php?id=82&token=sfjfd78tfk  → 黑名单域名: 110\.40\.170\.5
+L 242 [☘️江苏频道] 江苏教育
+       http://110.40.170.5:8890/diai/live_iptv.php?id=83&token=sfjfd78tfk  → 黑名单域名: 110\.40\.170\.5
 L 246 [☘️江苏频道] 江苏教育
-       https://tv123.cc.cd/live.php?ch=3114&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a431e5a025d007358  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3114&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=a431e5a025d007358  → 黑名单域名: tv123\.cc\.cd
 L 252 [☘️江苏频道] 连云港新闻综合
-       https://tv123.cc.cd/live.php?ch=3121&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=3aa4f72f1bd17c847  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3121&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=3aa4f72f1bd17c847  → 黑名单域名: tv123\.cc\.cd
 L 420 [☘️陕西频道] 陕西农林
-       https://tv123.cc.cd/live.php?ch=3100&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=12113c818733614f1  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3100&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=12113c818733614f1  → 黑名单域名: tv123\.cc\.cd
 L 446 [本地补充] CCTV4中文国际
-       https://tv123.cc.cd/live.php?ch=3059&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6c3a9705e8cd598b4  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3059&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=6c3a9705e8cd598b4  → 黑名单域名: tv123\.cc\.cd
 L 508 [爬取源] CGTN法语
-       https://tv123.cc.cd/live.php?ch=3078&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=eeb2325b0ef1883a0  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3078&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=eeb2325b0ef1883a0  → 黑名单域名: tv123\.cc\.cd
 L 528 [爬取源] CGTN西语
-       https://tv123.cc.cd/live.php?ch=3077&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=f01c842babb875bd5  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3077&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=f01c842babb875bd5  → 黑名单域名: tv123\.cc\.cd
 L 562 [爬取源] 上海第一财经
-       https://tv123.cc.cd/live.php?ch=3107&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=c656a8c73e324f408  → 短链带签名跳转
+       https://tv123.cc.cd/live.php?ch=3107&sid=cfcf9720816e1006a65708ee8535ea28&exp=1796050942&sig=c656a8c73e324f408  → 黑名单域名: tv123\.cc\.cd
 L 673 [爬取源] 倚天屠龙记
        http://footyun.top:35455/huya/23734246  → 黑名单域名: footyun\.top
 L 675 [爬取源] 倚天屠龙记
        https://live.metshop.top/huya/11342403  → 黑名单域名: live\.metshop\.top
 L 677 [爬取源] 倚天屠龙记
-       https://mursor.ottiptv.cc/yy/33300793  → YY/虎牙数字房间导流
+       https://mursor.ottiptv.cc/yy/33300793  → 黑名单域名: mursor\.ottiptv\.cc
 L 679 [爬取源] 倚天屠龙记
        https://live.metshop.top/huya/23734246  → 黑名单域名: live\.metshop\.top
+L 701 [爬取源] 刑事侦缉档案
+       https://lbds.us.ci/29465856  → 黑名单域名: lbds\.us\.ci
 L 703 [爬取源] 刑事侦缉档案
-       https://huyazhibo.de5.net/?id=29465856  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465856  → 黑名单域名: huyazhibo\.de5\.net
 L 705 [爬取源] 刑事侦缉档案
        https://live.metshop.top/huya/29465856  → 黑名单域名: live\.metshop\.top
 L 707 [爬取源] 刘德华电影
@@ -59,7 +69,7 @@ L 749 [爬取源] 古天乐电影
 L 755 [爬取源] 名侦探柯南
        https://live.metshop.top/huya/30080236  → 黑名单域名: live\.metshop\.top
 L 757 [爬取源] 名侦探柯南
-       https://huyazhibo.de5.net/?id=30080236  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=30080236  → 黑名单域名: huyazhibo\.de5\.net
 L 761 [爬取源] 周星驰电影
        http://8.155.43.98:35455/huya/11342412  → 黑名单域名: 8\.155\.43\.98
 L 763 [爬取源] 周星驰电影
@@ -69,9 +79,9 @@ L 767 [爬取源] 周星驰电影
 L 769 [爬取源] 哆啦A梦
        http://footyun.top:35455/huya/11601963  → 黑名单域名: footyun\.top
 L 791 [爬取源] 喜羊羊与灰太狼
-       https://huyazhibo.de5.net/?id=23865080  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=23865080  → 黑名单域名: huyazhibo\.de5\.net
 L 805 [爬取源] 大唐双龙传
-       https://huyazhibo.de5.net/?id=29465850  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465850  → 黑名单域名: huyazhibo\.de5\.net
 L 807 [爬取源] 大唐双龙传
        https://live.metshop.top/huya/29465850  → 黑名单域名: live\.metshop\.top
 L 809 [爬取源] 大时代
@@ -81,7 +91,9 @@ L 811 [爬取源] 大时代
 L 853 [爬取源] 妙手仁心
        http://footyun.top:35455/huya/29465853  → 黑名单域名: footyun\.top
 L 855 [爬取源] 妙手仁心
-       https://huyazhibo.de5.net/?id=29465853  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465853  → 黑名单域名: huyazhibo\.de5\.net
+L 857 [爬取源] 妙手仁心
+       https://lbds.us.ci/29465853  → 黑名单域名: lbds\.us\.ci
 L 859 [爬取源] 妙手仁心
        https://live.metshop.top/huya/29465853  → 黑名单域名: live\.metshop\.top
 L 861 [爬取源] 宇宙科幻合集
@@ -109,9 +121,13 @@ L 987 [爬取源] 战争电影
 L 989 [爬取源] 扫黄先锋
        http://footyun.top:35455/huya/29465855  → 黑名单域名: footyun\.top
 L 991 [爬取源] 扫黄先锋
-       https://huyazhibo.de5.net/?id=29465855  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465855  → 黑名单域名: huyazhibo\.de5\.net
+L 993 [爬取源] 扫黄先锋
+       https://lbds.us.ci/29465855  → 黑名单域名: lbds\.us\.ci
 L 995 [爬取源] 扫黄先锋
        https://live.metshop.top/huya/29465855  → 黑名单域名: live\.metshop\.top
+L1019 [爬取源] 无心法师
+       https://lbds.us.ci/30080233  → 黑名单域名: lbds\.us\.ci
 L1021 [爬取源] 无心法师
        https://live.metshop.top/huya/30080233  → 黑名单域名: live\.metshop\.top
 L1035 [爬取源] 末日电影合集
@@ -127,7 +143,9 @@ L1051 [爬取源] 枪战电影
 L1067 [爬取源] 楚汉骄雄
        http://footyun.top:35455/huya/23740156  → 黑名单域名: footyun\.top
 L1069 [爬取源] 楚汉骄雄
-       https://huyazhibo.de5.net/?id=29465854  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465854  → 黑名单域名: huyazhibo\.de5\.net
+L1071 [爬取源] 楚汉骄雄
+       https://lbds.us.ci/29465854  → 黑名单域名: lbds\.us\.ci
 L1073 [爬取源] 楚汉骄雄
        https://live.metshop.top/huya/29465854  → 黑名单域名: live\.metshop\.top
 L1083 [爬取源] 武侠电影
@@ -138,18 +156,24 @@ L1109 [爬取源] 沈腾电影
        http://8.155.43.98:35455/huya/11601968  → 黑名单域名: 8\.155\.43\.98
 L1111 [爬取源] 沈腾电影
        http://footyun.top:35455/huya/11601968  → 黑名单域名: footyun\.top
+L1113 [爬取源] 法政先锋
+       https://lbds.us.ci/23863804  → 黑名单域名: lbds\.us\.ci
 L1115 [爬取源] 法政先锋
        https://live.metshop.top/huya/23863804  → 黑名单域名: live\.metshop\.top
 L1117 [爬取源] 洗冤录
        http://footyun.top:35455/huya/29465851  → 黑名单域名: footyun\.top
+L1119 [爬取源] 洗冤录
+       https://lbds.us.ci/29465851  → 黑名单域名: lbds\.us\.ci
 L1121 [爬取源] 洗冤录
        https://live.metshop.top/huya/29465851  → 黑名单域名: live\.metshop\.top
 L1123 [爬取源] 洗冤录
-       https://huyazhibo.de5.net/?id=29465851  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=29465851  → 黑名单域名: huyazhibo\.de5\.net
 L1241 [爬取源] 灌篮高手
-       https://huyazhibo.de5.net/?id=25039461  → 虎牙聚合ID导流
+       https://huyazhibo.de5.net/?id=25039461  → 黑名单域名: huyazhibo\.de5\.net
 L1243 [爬取源] 灌篮高手
-       https://mursor.ottiptv.cc/yy/1382735626  → YY/虎牙数字房间导流
+       https://mursor.ottiptv.cc/yy/1382735626  → 黑名单域名: mursor\.ottiptv\.cc
+L1245 [爬取源] 狄仁杰电影
+       https://lbds.us.ci/30080229  → 黑名单域名: lbds\.us\.ci
 L1247 [爬取源] 狄仁杰电影
        https://live.metshop.top/huya/30080229  → 黑名单域名: live\.metshop\.top
 L1249 [爬取源] 玄幻电影
@@ -178,40 +202,11 @@ L1281 [爬取源] 电影搞笑喜剧
        http://live.metshop.top/huya/11342423?cdn=alicdn  → 黑名单域名: live\.metshop\.top
 L1283 [爬取源] 电影梁家辉
        http://live.metshop.top/huya/11342429?cdn=alicdn  → 黑名单域名: live\.metshop\.top
-L1307 [爬取源] 笑看风云
-       http://footyun.top:35455/huya/23865058  → 黑名单域名: footyun\.top
-L1313 [爬取源] 笑看风云
-       https://live.metshop.top/huya/29465858  → 黑名单域名: live\.metshop\.top
-L1315 [爬取源] 笑看风云
-       https://huyazhibo.de5.net/?id=29465858  → 虎牙聚合ID导流
-L1345 [爬取源] 罪犯电影
-       https://live.metshop.top/huya/11352962  → 黑名单域名: live\.metshop\.top
-L1409 [爬取源] 西游记2
-       http://footyun.top:35455/huya/23735126  → 黑名单域名: footyun\.top
-L1411 [爬取源] 西游记2
-       https://live.metshop.top/huya/29465859  → 黑名单域名: live\.metshop\.top
-L1421 [爬取源] 谈判专家
-       https://mursor.ottiptv.cc/yy/1382735560  → YY/虎牙数字房间导流
-L1423 [爬取源] 谈判专家
-       https://live.metshop.top/yy/1382735560  → 黑名单域名: live\.metshop\.top
-L1425 [爬取源] 谍战电影
-       https://live.metshop.top/huya/21059585  → 黑名单域名: live\.metshop\.top
-L1433 [爬取源] 贺岁电影
-       http://footyun.top:35455/huya/11601986  → 黑名单域名: footyun\.top
-L1435 [爬取源] 贺岁电影
-       https://live.metshop.top/huya/11601986  → 黑名单域名: live\.metshop\.top
-L1449 [爬取源] 野蛮亲家
-       https://huyazhibo.de5.net/?id=23863796  → 虎牙聚合ID导流
 
 === 待复核（不删）按域名 ===
     21  mg.cttv.vip
-    12  jy.bhzz.today
-    11  lbds.us.ci
-     3  110.40.170.5
      3  1.94.31.214
      2  tv.8610000.cn
      2  tv1288.xyz
-     2  8.138.7.223
-     2  kavencat01.kodview.com
      1  206.187.210.30
      1  zby.lskk.top

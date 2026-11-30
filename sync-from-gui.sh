@@ -58,8 +58,8 @@ if [ -f "$AUDIT" ] && [ "${SKIP_AD_FILTER:-0}" != "1" ]; then
   AUDIT_OUT=$(python3 "$AUDIT" "$TMP_M3U" --clean 2>&1) || { log "广告筛查失败: $AUDIT_OUT"; rm -f "$TMP_M3U"; exit 1; }
   CLEAN_M3U="${TMP_M3U/.m3u/.clean.m3u}"
   if [ -f "$CLEAN_M3U" ]; then
-    REMOVED=$(printf '%s' "$AUDIT_OUT" | grep -oE '移除 [0-9]+ 条' | grep -oE '[0-9]+' | head -1)
-    LEARNED=$(printf '%s' "$AUDIT_OUT" | grep -oE '自学习: 新增 [0-9]+ 个域名' | grep -oE '[0-9]+' | head -1)
+    REMOVED=$(printf '%s' "$AUDIT_OUT" | grep -oE '移除 [0-9]+ 条' | grep -oE '[0-9]+' | head -1 || true)
+    LEARNED=$(printf '%s' "$AUDIT_OUT" | grep -oE '自学习: 新增 [0-9]+ 个域名' | grep -oE '[0-9]+' | head -1 || true)
     mv "$CLEAN_M3U" "$TMP_M3U"
     log "广告过滤: 移除 ${REMOVED:-?} 条导流链接；自学习新增 ${LEARNED:-0} 个域名"
   fi

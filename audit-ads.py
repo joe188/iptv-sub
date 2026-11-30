@@ -48,12 +48,8 @@ GENERIC_AD = [
 ]
 # ---------- 低置信：仅报告 ----------
 LOW_CONF = [
-    (r"migu\.php", "咪咕跳转页"),
-    (r"\.php([?#]|$)", "php 转链"),
-    (r"tv123\.cc\.cd", "短域名聚合"),
-    (r"lbds\.us\.ci", "非常规国家域名"),
-    (r"huyazhibo\.de5\.net", "虎牙聚合域名"),
-    (r"bhzz\.today", "短域名"),
+    (r"migu\.php", "咪咕跳转页（实测跳官方 m3u8，保留）"),
+    (r"\.php([?#]|$)", "php 转链（多数为合法 API 转链，保留）"),
 ]
 
 def load_blacklist():

@@ -12,3 +12,12 @@ footyun\.top
 tv123\.cc\.cd
 mursor\.ottiptv\.cc
 huyazhibo\.de5\.net
+# 逐条实测确认：跳虎牙 flv / 固定点播 mp4 / 404 页面
+lbds\.us\.ci
+jy\.bhzz\.today
+8\.138\.7\.223
+110\.40\.170\.5
+kavencat01\.kodview\.com
+# 失效/占位：跳 xxx/fail.mp4、HTTP 400
+206\.187\.210\.30
+zby\.lskk\.top
