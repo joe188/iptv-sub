@@ -110,6 +110,9 @@ fi
 UPDATED=$(grep -m1 -E '更新时间|正在更新中' result.m3u | sed 's/.*,//' | tr -d '\r' | head -c 40 || true)
 [ -n "$UPDATED" ] || UPDATED=$(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U" || echo 未知)
 FINAL_CHANNELS=$(grep -c '^#EXTINF' result.m3u || true)
+# 去重频道数 + 文件体积一并写进 sync-info.json，页面无需再下载 200KB 的 result.m3u 即可显示全部统计
+UNIQUE_NAMES=$(grep '^#EXTINF' result.m3u | sed -n 's/.*tvg-name="\([^"]*\)".*/\1/p' | sort -u | wc -l | tr -d ' ')
+SIZE_KB=$(( $(stat -f '%z' result.m3u) / 1024 ))
 SYNC_TIME=$(date '+%Y-%m-%d %H:%M:%S %z')
 REMOVED=$((CHANNELS - FINAL_CHANNELS))
 cat > "$REPO_DIR/sync-info.json" <<EOF
@@ -117,6 +120,8 @@ cat > "$REPO_DIR/sync-info.json" <<EOF
   "synced_at": "$SYNC_TIME",
   "source_updated_at": "$UPDATED",
   "channels": $FINAL_CHANNELS,
+  "unique_names": $UNIQUE_NAMES,
+  "size_kb": $SIZE_KB,
   "ads_removed": $REMOVED
 }
 EOF

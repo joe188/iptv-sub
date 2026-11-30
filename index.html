@@ -146,39 +146,58 @@
   document.getElementById('copyTxt').onclick = function(){ copy(txt, this); };
 
   if(isFile) return;
-  fetch(m3u, {cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.text().then(function(t){ return {t:t, r:r}; });
-  }).then(function(o){
-    var lines = o.t.split(/\r?\n/);
-    var infos = lines.filter(function(l){ return l.indexOf('#EXTINF') === 0; });
-    var names = {};
-    var updated = '';
-    infos.forEach(function(l){
-      var m = l.match(/tvg-name="([^"]+)"/);
-      if(m) names[m[1]] = 1;
-      if(l.indexOf('更新时间') !== -1){
-        var p = l.split(','); updated = p[p.length-1].trim();
-      }
-    });
-    document.getElementById('sChannels').textContent = infos.length;
-    document.getElementById('sNames').textContent = Object.keys(names).length;
-    document.getElementById('sUpdated').textContent = updated || '未标注';
-    var size = parseInt(o.r.headers.get('content-length'),10) || new Blob([o.t]).size;
-    document.getElementById('sSize').textContent = (size/1024).toFixed(0)+' KB';
-    document.getElementById('hint').textContent = '数据来自本站点 result.m3u，部署后自动更新。';
-    fetch('sync-info.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(info){
-        if(info && info.synced_at){
-          document.getElementById('sSynced').textContent = info.synced_at.slice(0,16);
-          document.getElementById('hint').textContent =
-            '最后同步 ' + info.synced_at + ' · 本次过滤广告 ' + (info.ads_removed||0) + ' 条 · GUI 源时间未变属正常。';
-        } else {
-          document.getElementById('sSynced').textContent = '—';
+
+  function setText(id, v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  function isDash(id){ var el=document.getElementById(id); return !el || el.textContent==='—'; }
+
+  // m3u 兜底：仅在 sync-info.json 缺失/字段不全时才读取，不阻塞首屏统计
+  function supplementFromM3u(msg){
+    if(msg) setText('hint', msg);
+    fetch(m3u, {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text().then(function(t){ return {t:t, r:r}; });
+    }).then(function(o){
+      var lines = o.t.split(/\r?\n/);
+      var infos = lines.filter(function(l){ return l.indexOf('#EXTINF') === 0; });
+      var names = {};
+      var updated = '';
+      infos.forEach(function(l){
+        var m = l.match(/tvg-name="([^"]+)"/);
+        if(m) names[m[1]] = 1;
+        if(l.indexOf('更新时间') !== -1){
+          var p = l.split(','); updated = p[p.length-1].trim();
         }
-      }).catch(function(){});
+      });
+      if(isDash('sChannels')) setText('sChannels', infos.length);
+      if(isDash('sNames')) setText('sNames', Object.keys(names).length);
+      if(isDash('sUpdated')) setText('sUpdated', updated || '未标注');
+      var size = parseInt(o.r.headers.get('content-length'),10) || new Blob([o.t]).size;
+      if(isDash('sSize')) setText('sSize', (size/1024).toFixed(0)+' KB');
+      if(!msg) setText('hint', '数据来自本站点 result.m3u，部署后自动更新。');
+    }).catch(function(e){
+      if(msg) setText('hint', '统计读取失败：'+e.message+'（不影响订阅地址使用）');
+    });
+  }
+
+  // 主路径：先读轻量 sync-info.json（约 140B），秒出全部统计，不依赖 200KB 的 m3u
+  fetch('sync-info.json', {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(info){
+    setText('sChannels', info.channels != null ? info.channels : '—');
+    setText('sNames',    info.unique_names != null ? info.unique_names : '—');
+    setText('sSynced',   info.synced_at ? info.synced_at.slice(0,16) : '—');
+    setText('sUpdated',  info.source_updated_at || '未标注');
+    setText('sSize',     info.size_kb != null ? info.size_kb+' KB' : '—');
+    setText('hint', '最后同步 ' + (info.synced_at||'未知') +
+                    ' · 本次过滤广告 ' + (info.ads_removed||0) + ' 条 · GUI 源时间未变属正常。');
+    // 旧版 sync-info.json 缺字段时，再异步补 m3u（此时统计已显示，不影响体验）
+    if(info.unique_names == null || info.size_kb == null){
+      supplementFromM3u();
+    }
   }).catch(function(e){
-    document.getElementById('hint').textContent = '统计读取失败：'+e.message+'（不影响订阅地址使用）';
+    // sync-info.json 读失败才退回 m3u 全量兜底
+    supplementFromM3u('统计读取失败（'+e.message+'），正在重试…');
   });
 })();
 </script>
