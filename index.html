@@ -58,7 +58,8 @@
     <div class="stats">
       <div class="stat"><b id="sChannels">—</b><span>频道条目数</span></div>
       <div class="stat"><b id="sNames">—</b><span>去重频道数</span></div>
-      <div class="stat"><b id="sUpdated">—</b><span>列表更新时间</span></div>
+      <div class="stat"><b id="sSynced">—</b><span>最后同步时间</span></div>
+      <div class="stat"><b id="sUpdated">—</b><span>GUI 源更新时间</span></div>
       <div class="stat"><b id="sSize">—</b><span>文件体积</span></div>
     </div>
     <p class="note" id="hint">统计信息在站点部署到线上后自动读取。</p>
@@ -166,6 +167,16 @@
     var size = parseInt(o.r.headers.get('content-length'),10) || new Blob([o.t]).size;
     document.getElementById('sSize').textContent = (size/1024).toFixed(0)+' KB';
     document.getElementById('hint').textContent = '数据来自本站点 result.m3u，部署后自动更新。';
+    fetch('sync-info.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(info){
+        if(info && info.synced_at){
+          document.getElementById('sSynced').textContent = info.synced_at.slice(0,16);
+          document.getElementById('hint').textContent =
+            '最后同步 ' + info.synced_at + ' · 本次过滤广告 ' + (info.ads_removed||0) + ' 条 · GUI 源时间未变属正常。';
+        } else {
+          document.getElementById('sSynced').textContent = '—';
+        }
+      }).catch(function(){});
   }).catch(function(e){
     document.getElementById('hint').textContent = '统计读取失败：'+e.message+'（不影响订阅地址使用）';
   });

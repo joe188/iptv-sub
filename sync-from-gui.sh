@@ -40,6 +40,11 @@ fi
 
 CHANNELS=$(grep -c '^#EXTINF' "$SRC_M3U" || true)
 log "GUI 结果: $(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U") · ${CHANNELS} 频道 · $((SRC_SIZE/1024)) KB"
+# GUI 实时写入期间结果为半成品，跳过等待完成
+if grep -q '正在更新中' "$SRC_M3U"; then
+  log "GUI 正在更新中（实时写入半成品），跳过本次同步。"
+  exit 0
+fi
 
 if [ "$DRY" -eq 1 ]; then
   log "--dry-run：跳过写入与推送。"
@@ -102,8 +107,20 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-UPDATED=$(grep -m1 '更新时间' result.m3u | sed 's/.*,//' | tr -d '\r' | head -c 40)
+UPDATED=$(grep -m1 -E '更新时间|正在更新中' result.m3u | sed 's/.*,//' | tr -d '\r' | head -c 40 || true)
+[ -n "$UPDATED" ] || UPDATED=$(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U" || echo 未知)
 FINAL_CHANNELS=$(grep -c '^#EXTINF' result.m3u || true)
+SYNC_TIME=$(date '+%Y-%m-%d %H:%M:%S %z')
+REMOVED=$((CHANNELS - FINAL_CHANNELS))
+cat > "$REPO_DIR/sync-info.json" <<EOF
+{
+  "synced_at": "$SYNC_TIME",
+  "source_updated_at": "$UPDATED",
+  "channels": $FINAL_CHANNELS,
+  "ads_removed": $REMOVED
+}
+EOF
+git add sync-info.json
 git commit -m "更新直播源列表: $UPDATED · ${FINAL_CHANNELS} 频道（过滤广告 ${CHANNELS}→${FINAL_CHANNELS}）" >> "$LOG_FILE" 2>&1
 git push origin main >> "$LOG_FILE" 2>&1
 echo "$SIG" > "$STATE_FILE"
