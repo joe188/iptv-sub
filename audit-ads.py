@@ -45,6 +45,7 @@ GENERIC_AD = [
     (r"tv123\.cc\.cd/live\.php\?[^\s]*sig=", "短链带签名跳转"),
     (r"metshop\.top", "电商域名挂直播"),
     (r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/", "纯数字短域名导流"),
+    (r"\.mp4([?#]|$)", "点播充直播（直播订阅中 mp4 必为点播）"),
 ]
 # ---------- 低置信：仅报告 ----------
 LOW_CONF = [
