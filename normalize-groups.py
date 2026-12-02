@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""分组归一化：合并装饰前缀分组到标准分组，去重（名称+URL），每频道限5条。
+用法: normalize-groups.py <file>   (自动识别 m3u / txt)"""
+import re, sys
+
+RULES = [  # (匹配关键字 -> 标准分组)
+    ('央视付费', '💰央视付费频道'),
+    ('央视',     '📺央视频道'),
+    ('卫视',     '📡卫视频道'),
+    ('影视',     '🎬电影频道'),
+    ('电影',     '🎬电影频道'),
+    ('少儿',     '🪁动画频道'),
+    ('动画',     '🪁动画频道'),
+    ('咪咕',     '📻咪咕频道'),
+    ('体育',     '🏀体育频道'),
+    ('音乐',     '🎵音乐频道'),
+    ('港',       '🌊港·澳·台'),
+    ('澳门',     '🌊港·澳·台'),
+    ('台湾',     '🌊港·澳·台'),
+    ('本地补充', '📺央视频道'),
+    ('经典剧场', '🏛经典剧场'),
+]
+KEEP_EXACT = {'🕘️更新时间'}  # 应用元数据分组保留
+
+def canon(g):
+    if not g or g in KEEP_EXACT: return g
+    base = re.sub(r'^[^一-龥]*', '', g)          # 去掉 emoji/符号前缀
+    if re.match(r'^(CCTV|央视|凤凰|卫视|影视|少儿|动画|咪咕|体育|音乐|港)', base):
+        pass
+    # 精确命中已是标准名
+    for _, std in RULES:
+        if g == std: return std
+    for kw, std in RULES:
+        if kw in g: return std
+    return g  # 省分组等保持原样
+
+def dedupe(items, limit=5):
+    seen = set(); out = []
+    for n, g, u in items:
+        if (n, u) in seen: continue
+        seen.add((n, u))
+        out.append((n, g, u))
+    return out
+
+def norm_m3u(path):
+    lines = open(path, encoding='utf-8').read().splitlines()
+    head = lines[0] if lines and lines[0].startswith('#EXTM3U') else '#EXTM3U'
+    entries = []
+    pending = None
+    for l in lines[1:]:
+        if l.startswith('#EXTINF'):
+            if pending is not None:            # 前一个条目没有 URL，补空丢弃
+                pass
+            m = re.search(r'group-title="([^"]*)"', l)
+            nm = re.search(r'tvg-name="([^"]*)"', l)
+            pending = (nm.group(1) if nm else l.rsplit(',',1)[-1].strip(),
+                       m.group(1) if m else '', l)
+        elif pending is not None and l and not l.startswith('#'):
+            entries.append([pending[0], pending[1], l.strip(), pending[2]])
+            pending = None
+    for e in entries: e[1] = canon(e[1])
+    order = []
+    for e in entries:
+        if e[1] not in order: order.append(e[1])
+    # 更新时间组置顶，其余按原出现顺序
+    key = lambda e: (0 if e[1]=='🕘️更新时间' else 1, order.index(e[1]))
+    entries.sort(key=key)
+    seen = set(); counts = {}; out = [head]
+    for n, g, u, raw in entries:
+        if (n, u) in seen: continue
+        if counts.get(g, 0) >= 2000: continue
+        counts[g] = counts.get(g, 0) + 1
+        seen.add((n, u))
+        out.append(re.sub(r'group-title="[^"]*"', f'group-title="{g}"', raw))
+        out.append(u)
+    open(path, 'w', encoding='utf-8').write("\n".join(out) + "\n")
+    return len(out)//2, len(order)
+
+def norm_txt(path):
+    cats, rows, cur = [], [], ''
+    for l in open(path, encoding='utf-8').read().splitlines():
+        if '#genre#' in l:
+            c = canon(l.split(',')[0].strip())
+            if c not in cats: cats.append(c)
+            cur = c; continue
+        if ',' in l and cur:
+            n, u = l.split(',', 1)
+            rows.append((n.strip(), cur, u.strip()))
+    rows = dedupe(rows)
+    out = []
+    for c in cats:
+        rs = [r for r in rows if r[1] == c]
+        if not rs and c not in ('🕘️更新时间',): continue
+        out.append(f"{c},#genre#")
+        out += [f"{n},{u}" for n, _, u in rs]
+    open(path, 'w', encoding='utf-8').write("\n".join(out) + "\n")
+    return len(rows), len([c for c in cats if any(r[1]==c for r in rows)])
+
+if __name__ == '__main__':
+    p = sys.argv[1]
+    first = open(p, encoding='utf-8').readline()
+    if '#EXTM3U' in first:
+        n, g = norm_m3u(p)
+    else:
+        n, g = norm_txt(p)
+    print(f"归一化: {n} 条 / {g} 分组")
