@@ -112,7 +112,16 @@ UPDATED=$(grep -m1 -E '更新时间|正在更新中' result.m3u | sed 's/.*,//' 
 [ -n "$UPDATED" ] || UPDATED=$(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U" || echo 未知)
 FINAL_CHANNELS=$(grep -c '^#EXTINF' result.m3u || true)
 # 去重频道数 + 文件体积一并写进 sync-info.json，页面无需再下载 200KB 的 result.m3u 即可显示全部统计
-UNIQUE_NAMES=$(grep '^#EXTINF' result.m3u | sed -n 's/.*tvg-name="\([^"]*\)".*/\1/p' | sort -u | wc -l | tr -d ' ')
+# 用 Python 做 tvg-name 去重：macOS sort -u 在不同 locale 下对 UTF-8 去重结果不稳定
+UNIQUE_NAMES=$(python3 -c '
+import re,sys
+s=set()
+for l in open("result.m3u",encoding="utf-8",errors="replace"):
+    if l.startswith("#EXTINF"):
+        m=re.search(r"tvg-name=\"([^\"]*)\"",l)
+        if m: s.add(m.group(1))
+print(len(s))
+')
 SIZE_KB=$(( $(stat -f '%z' result.m3u) / 1024 ))
 SYNC_TIME=$(date '+%Y-%m-%d %H:%M:%S %z')
 REMOVED=$((CHANNELS - FINAL_CHANNELS))
