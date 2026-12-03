@@ -53,7 +53,7 @@ fi
 
 # GUI 的 EPG 地址常为内网（如 192.168.x.x），线上不可达，替换为公网 EPG。
 # 如需保留原始 EPG，把 EPG_URL 设为原文地址即可。
-EPG_URL="${EPG_URL:-https://guovin.github.io/iptv-api/epg.gz}"
+EPG_URL="${EPG_URL:-https://joe188.github.io/iptv-sub/epg.gz}"
 TMP_M3U="$REPO_DIR/.result.raw.m3u"
 sed -E "s#x-tvg-url=\"[^\"]*\"#x-tvg-url=\"$EPG_URL\"#" "$SRC_M3U" > "$TMP_M3U"
 
@@ -100,8 +100,33 @@ for ln in open(src, encoding="utf-8", errors="replace"):
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
 
+# ---- EPG 自动更新：下载 kuke31/xmlgz（每天 00:30 / 10:05 更新）----
+EPG_TMP="$REPO_DIR/.epg.new.gz"
+for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz" \
+             "https://gh.catmak.name/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"; do
+  if curl -sf -m 60 "$EPG_M" -o "$EPG_TMP" && [ "$(stat -f %z "$EPG_TMP" 2>/dev/null || echo 0)" -gt 500000 ]; then
+    mv "$EPG_TMP" "$REPO_DIR/epg.gz"
+    log "EPG 已更新: $(gzip -dc "$REPO_DIR/epg.gz" | grep -c '<programme') 个节目"
+    break
+  fi
+done
+rm -f "$EPG_TMP"
+
+# ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
+TV_TMP="$REPO_DIR/.tvbox.new.json"
+for TV_M in "https://gh-proxy.com/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
+            "https://gh.catmak.name/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
+            "https://gcore.jsdelivr.net/gh/noimank/tvbox@master/tvboxmuti.json"; do
+  if curl -sf -m 30 "$TV_M" -o "$TV_TMP" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$TV_TMP" 2>/dev/null; then
+    mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
+    log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路"
+    break
+  fi
+done
+rm -f "$TV_TMP"
+
 cd "$REPO_DIR"
-git add result.m3u result.txt
+git add result.m3u result.txt epg.gz tvboxmuti.json
 if git diff --cached --quiet; then
   log "内容与线上一致，无需提交。"
   echo "$SIG" > "$STATE_FILE"

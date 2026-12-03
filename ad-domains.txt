@@ -21,3 +21,9 @@ kavencat01\.kodview\.com
 # 失效/占位：跳 xxx/fail.mp4、HTTP 400
 206\.187\.210\.30
 zby\.lskk\.top
+
+# === 2026-12-03 占位测试卡（实测为 TVU test pattern 无信号画面）===
+hebtv\.com/jishi/cp
+
+# 自动学习新增
+event\.pull\.hebtv\.com
