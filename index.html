@@ -121,6 +121,22 @@
   </section>
 
   <section class="card">
+    <h2>影视仓 / TVBox 接口</h2>
+    <div class="urlbox">
+      <div class="url" id="tvboxUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/tvboxmuti.json</div>
+      <button class="ghost" id="copyTvbox">复制接口</button>
+    </div>
+    <div class="urlbox" style="margin-top:10px">
+      <a class="btn ghost" id="dlTvbox" href="tvboxmuti.json" download>下载 tvboxmuti.json（聚合配置）</a>
+    </div>
+    <p class="note" style="margin-top:10px">
+      在 影视仓 / TVBox / OKPlayer 等盒子 App 的“设置 → 接口配置”里粘贴上面地址即可（聚合 15 路主流配置：心魔、饭太硬、欧歌、南风、高天流云等）。
+      本仓库每天 06:30 自动从 noimank/tvbox 同步最新版本；若打不开本站，可用镜像：
+      <code>https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/tvboxmuti.json</code>。
+    </p>
+  </section>
+
+  <section class="card">
     <h2>更新订阅</h2>
     <p class="note" style="margin-top:0">
       用 IPTV-API GUI / 命令行重新生成结果后，把新生成的 <code>result.m3u</code>（及 <code>result.txt</code>）
@@ -149,6 +165,11 @@
   document.getElementById('epgUrl').textContent = epg;
   document.getElementById('dlEpg').href = epg;
   document.getElementById('copyEpg').onclick = function(){ copy(epg, this); };
+  var tvbox = isFile ? 'https://<用户名>.github.io/<仓库名>/tvboxmuti.json'
+                     : new URL('tvboxmuti.json', location.href).href;
+  document.getElementById('tvboxUrl').textContent = tvbox;
+  document.getElementById('dlTvbox').href = tvbox;
+  document.getElementById('copyTvbox').onclick = function(){ copy(tvbox, this); };
 
   function copy(text, btn){
     function done(){ var old=btn.textContent; btn.textContent='已复制';
