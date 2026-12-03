@@ -104,6 +104,23 @@
   </section>
 
   <section class="card">
+    <h2>EPG 节目单</h2>
+    <div class="urlbox">
+      <div class="url" id="epgUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/epg.gz</div>
+      <button class="ghost" id="copyEpg">复制 epg</button>
+    </div>
+    <div class="urlbox" style="margin-top:10px">
+      <a class="btn ghost" id="dlEpg" href="epg.gz" download>下载 epg.gz（gzip，七天回看）</a>
+    </div>
+    <p class="note" style="margin-top:10px">
+      播放器（TiviMate / MY TV / TVBox 等）在“节目单 / EPG”设置里填入上面地址即可；
+      m3u 头部已内置 <code>x-tvg-url</code> 指向本文件，导入列表通常自动生效。
+      数据来自 kuke31/xmlgz（国内 EPG，每天 00:30 / 10:05 更新），本仓库每天 06:30 自动同步镜像。
+      若打不开 <code>joe188.github.io</code>，可改用镜像：<code>https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/epg.gz</code>。
+    </p>
+  </section>
+
+  <section class="card">
     <h2>更新订阅</h2>
     <p class="note" style="margin-top:0">
       用 IPTV-API GUI / 命令行重新生成结果后，把新生成的 <code>result.m3u</code>（及 <code>result.txt</code>）
@@ -127,6 +144,11 @@
   document.getElementById('txtUrl').textContent = txt;
   document.getElementById('dlM3u').href = m3u;
   document.getElementById('dlTxt').href = txt;
+  var epg = isFile ? 'https://<用户名>.github.io/<仓库名>/epg.gz'
+                  : new URL('epg.gz', location.href).href;
+  document.getElementById('epgUrl').textContent = epg;
+  document.getElementById('dlEpg').href = epg;
+  document.getElementById('copyEpg').onclick = function(){ copy(epg, this); };
 
   function copy(text, btn){
     function done(){ var old=btn.textContent; btn.textContent='已复制';
