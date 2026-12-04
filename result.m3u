@@ -1,4 +1,4 @@
-#EXTM3U x-tvg-url="https://joe188.github.io/iptv-sub/epg.gz"
+#EXTM3U x-tvg-url="https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/epg.gz"
 #EXTINF:-1 tvg-id="CCTV-1" tvg-name="CCTV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="🕘️更新时间",2026-12-03 22:01:43
 http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV-1" tvg-name="CCTV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="📺央视频道",CCTV-1
