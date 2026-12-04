@@ -41,6 +41,31 @@ fi
 CHANNELS=$(grep -c '^#EXTINF' "$SRC_M3U" || true)
 log "GUI 结果: $(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U") · ${CHANNELS} 频道 · $((SRC_SIZE/1024)) KB"
 # GUI 实时写入期间结果为半成品，跳过等待完成
+# ---- EPG 自动更新：下载 kuke31/xmlgz（每天 00:30 / 10:05 更新）----
+EPG_TMP="$REPO_DIR/.epg.new.gz"
+for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz" \
+             "https://gh.catmak.name/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"; do
+  if curl -sf -m 60 "$EPG_M" -o "$EPG_TMP" && [ "$(stat -f %z "$EPG_TMP" 2>/dev/null || echo 0)" -gt 500000 ]; then
+    mv "$EPG_TMP" "$REPO_DIR/epg.gz"
+    log "EPG 已更新: $(gzip -dc "$REPO_DIR/epg.gz" | grep -c '<programme') 个节目"
+    break
+  fi
+done
+rm -f "$EPG_TMP"
+
+# ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
+TV_TMP="$REPO_DIR/.tvbox.new.json"
+for TV_M in "https://gh-proxy.com/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
+            "https://gh.catmak.name/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
+            "https://gcore.jsdelivr.net/gh/noimank/tvbox@master/tvboxmuti.json"; do
+  if curl -sf -m 30 "$TV_M" -o "$TV_TMP" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$TV_TMP" 2>/dev/null; then
+    mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
+    log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路"
+    break
+  fi
+done
+rm -f "$TV_TMP"
+
 if grep -q '正在更新中' "$SRC_M3U"; then
   log "GUI 正在更新中（实时写入半成品），跳过本次同步。"
   exit 0
@@ -100,30 +125,6 @@ for ln in open(src, encoding="utf-8", errors="replace"):
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
 
-# ---- EPG 自动更新：下载 kuke31/xmlgz（每天 00:30 / 10:05 更新）----
-EPG_TMP="$REPO_DIR/.epg.new.gz"
-for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz" \
-             "https://gh.catmak.name/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"; do
-  if curl -sf -m 60 "$EPG_M" -o "$EPG_TMP" && [ "$(stat -f %z "$EPG_TMP" 2>/dev/null || echo 0)" -gt 500000 ]; then
-    mv "$EPG_TMP" "$REPO_DIR/epg.gz"
-    log "EPG 已更新: $(gzip -dc "$REPO_DIR/epg.gz" | grep -c '<programme') 个节目"
-    break
-  fi
-done
-rm -f "$EPG_TMP"
-
-# ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
-TV_TMP="$REPO_DIR/.tvbox.new.json"
-for TV_M in "https://gh-proxy.com/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
-            "https://gh.catmak.name/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
-            "https://gcore.jsdelivr.net/gh/noimank/tvbox@master/tvboxmuti.json"; do
-  if curl -sf -m 30 "$TV_M" -o "$TV_TMP" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$TV_TMP" 2>/dev/null; then
-    mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
-    log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路"
-    break
-  fi
-done
-rm -f "$TV_TMP"
 
 cd "$REPO_DIR"
 git add result.m3u result.txt epg.gz tvboxmuti.json
