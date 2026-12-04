@@ -1,0 +1,5 @@
+.epg-day
+.epg.new.gz
+.tvbox.new.json
+.launchd.*.log
+__pycache__/
