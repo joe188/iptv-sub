@@ -78,7 +78,7 @@ fi
 
 # GUI 的 EPG 地址常为内网（如 192.168.x.x），线上不可达，替换为公网 EPG。
 # 如需保留原始 EPG，把 EPG_URL 设为原文地址即可。
-EPG_URL="${EPG_URL:-https://joe188.github.io/iptv-sub/epg.gz}"
+EPG_URL="${EPG_URL:-https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/epg.gz}"
 TMP_M3U="$REPO_DIR/.result.raw.m3u"
 sed -E "s#x-tvg-url=\"[^\"]*\"#x-tvg-url=\"$EPG_URL\"#" "$SRC_M3U" > "$TMP_M3U"
 
