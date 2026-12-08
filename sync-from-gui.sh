@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="${IPTV_SITE_DIR:-/Users/joel/iptv-sync/site}"
 GUI_OUTPUT="$HOME/Library/Application Support/IPTV-API/IPTV-API Desktop/output"
 SRC_M3U="$GUI_OUTPUT/result.m3u"
 SRC_TXT="$GUI_OUTPUT/result.txt"
@@ -22,6 +22,26 @@ for arg in "$@"; do
 done
 
 log(){ printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG_FILE"; }
+
+# 把本地领先远端的提交推上去；失败重试 3 次。返回 0 表示已与远端一致。
+push_pending(){
+  cd "$REPO_DIR"
+  git fetch -q origin main 2>/dev/null || true
+  local ahead
+  ahead=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
+  if [ "$ahead" -eq 0 ]; then return 0; fi
+  log "有待推送提交 $ahead 个，开始推送"
+  local i
+  for i in 1 2 3; do
+    if git push origin main >> "$LOG_FILE" 2>&1; then
+      log "推送成功（$ahead 个提交）"
+      return 0
+    fi
+    log "推送失败（第 $i 次）"
+    [ "$i" -lt 3 ] && sleep $(( i * 5 ))
+  done
+  return 1
+}
 
 log "=== 同步开始 ==="
 
@@ -42,6 +62,8 @@ CHANNELS=$(grep -c '^#EXTINF' "$SRC_M3U" || true)
 log "GUI 结果: $(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U") · ${CHANNELS} 频道 · $((SRC_SIZE/1024)) KB"
 # GUI 实时写入期间结果为半成品，跳过等待完成
 # ---- EPG 自动更新：下载 kuke31/xmlgz（每天 00:30 / 10:05 更新）----
+EPG_MARK="$REPO_DIR/.epg-day"; TODAY=$(date +%F)
+if [ "${FORCE_RUN:-0}" = "1" ] || [ "$(cat "$EPG_MARK" 2>/dev/null)" != "$TODAY" ]; then
 EPG_TMP="$REPO_DIR/.epg.new.gz"
 for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz" \
              "https://gh.catmak.name/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"; do
@@ -52,6 +74,8 @@ for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlg
   fi
 done
 rm -f "$EPG_TMP"
+  [ -f "$REPO_DIR/epg.gz" ] && echo "$TODAY" > "$EPG_MARK"
+fi
 
 # ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
 TV_TMP="$REPO_DIR/.tvbox.new.json"
@@ -130,6 +154,11 @@ cd "$REPO_DIR"
 git add result.m3u result.txt epg.gz tvboxmuti.json
 if git diff --cached --quiet; then
   log "内容与线上一致，无需提交。"
+  # 关键：内容没变 ≠ 已经推送成功。上次推送失败留下的提交必须补推
+  if ! push_pending; then
+    log "存在未推送提交且推送失败，本轮不标记成功"
+    exit 1
+  fi
   echo "$SIG" > "$STATE_FILE"
   exit 0
 fi
@@ -162,8 +191,12 @@ cat > "$REPO_DIR/sync-info.json" <<EOF
 }
 EOF
 git add sync-info.json
-git commit -m "更新直播源列表: $UPDATED · ${FINAL_CHANNELS} 频道（过滤广告 ${CHANNELS}→${FINAL_CHANNELS}）" >> "$LOG_FILE" 2>&1
-git push origin main >> "$LOG_FILE" 2>&1
+git commit -m "更新直播源列表: $UPDATED · ${FINAL_CHANNELS} 频道（过滤广告 ${CHANNELS}→${FINAL_CHANNELS}）· 同步 $(date '+%m-%d %H:%M')" >> "$LOG_FILE" 2>&1
+if push_pending; then
+  log "已推送。订阅地址不变，Pages 1-2 分钟后生效。"
+else
+  log "推送失败，提交已保留在本地，下轮自动补推"
+  exit 1
+fi
 echo "$SIG" > "$STATE_FILE"
-log "已推送。订阅地址不变，Pages 1-2 分钟后生效。"
 log "=== 同步完成 ==="
