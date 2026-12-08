@@ -5,3 +5,4 @@
 .sync-state
 __pycache__/
 .sync.log
+.epg-ts

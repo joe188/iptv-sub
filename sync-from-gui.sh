@@ -66,9 +66,14 @@ fi
 CHANNELS=$(grep -c '^#EXTINF' "$SRC_M3U" || true)
 log "GUI 结果: $(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$SRC_M3U") · ${CHANNELS} 频道 · $((SRC_SIZE/1024)) KB"
 # GUI 实时写入期间结果为半成品，跳过等待完成
-# ---- EPG 自动更新：下载 kuke31/xmlgz（每天 00:30 / 10:05 更新）----
-EPG_MARK="$REPO_DIR/.epg-day"; TODAY=$(date +%F)
-if [ "${FORCE_RUN:-0}" = "1" ] || [ "$(cat "$EPG_MARK" 2>/dev/null)" != "$TODAY" ]; then
+# ---- EPG 自动更新：下载 kuke31/xmlgz（上游每天约 00:22 / 10:01 两次）----
+# 用 6 小时冷却代替「每天一次」：原先固定在 08:4x 抓取，正好落在两次上游更新之间，
+# 结果永远只能拿到当天 00:22 那版，10:01 那版要等次日。冷冷却后 20:30/22:40 的同步能补上。
+EPG_MARK="$REPO_DIR/.epg-ts"
+EPG_COOLDOWN=${EPG_COOLDOWN:-21600}
+EPG_LAST=$(cat "$EPG_MARK" 2>/dev/null || echo 0)
+case "$EPG_LAST" in (*[!0-9]*|"") EPG_LAST=0 ;; esac
+if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - EPG_LAST )) -ge "$EPG_COOLDOWN" ]; then
 EPG_TMP="$REPO_DIR/.epg.new.gz"
 for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz" \
              "https://gh.catmak.name/https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"; do
@@ -79,7 +84,7 @@ for EPG_M in "https://gh-proxy.com/https://raw.githubusercontent.com/kuke31/xmlg
   fi
 done
 rm -f "$EPG_TMP"
-  [ -f "$REPO_DIR/epg.gz" ] && echo "$TODAY" > "$EPG_MARK"
+  [ -f "$REPO_DIR/epg.gz" ] && date +%s > "$EPG_MARK"
 fi
 
 # ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
