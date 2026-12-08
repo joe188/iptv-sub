@@ -2,5 +2,5 @@
 .epg.new.gz
 .tvbox.new.json
 .launchd.*.log
+.sync-state
 __pycache__/
-test

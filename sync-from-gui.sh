@@ -54,6 +54,11 @@ SRC_TIME=$(stat -f '%m' "$SRC_M3U")
 SRC_SIZE=$(stat -f '%z' "$SRC_M3U")
 SIG="${SRC_TIME}:${SRC_SIZE}"
 if [ "$FORCE" -eq 0 ] && [ -f "$STATE_FILE" ] && [ "$(cat "$STATE_FILE")" = "$SIG" ]; then
+  # 结果没变，但上次推送可能失败留下未推送提交：先补推再退
+  if [ "$(git -C "$REPO_DIR" rev-list --count origin/main..HEAD 2>/dev/null || echo 0)" -gt 0 ]; then
+    log "GUI 结果未变化，但存在未推送提交，补推"
+    push_pending || { log "补推失败，下轮重试"; exit 1; }
+  fi
   log "GUI 结果未变化（sig=${SIG}），跳过。"
   exit 0
 fi
