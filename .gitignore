@@ -3,3 +3,4 @@
 .tvbox.new.json
 .launchd.*.log
 __pycache__/
+test
