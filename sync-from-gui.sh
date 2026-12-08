@@ -103,6 +103,25 @@ assert isinstance(d.get('urls'),list) and len(d['urls'])>=5
 assert all(isinstance(x,dict) and x.get('url') and x.get('name') for x in d['urls'])
 " "$TV_TMP" 2>/dev/null; then
     mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
+    # 上游偶发把 raw.githubusercontent.com 写成 // 或 https:/ ，本地镜像顺手修正
+    TV_FIXED=$(python3 - "$REPO_DIR/tvboxmuti.json" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+n = 0
+for x in d['urls']:
+    u = x.get('url', '')
+    v = u.replace('raw.githubusercontent.com//', 'raw.githubusercontent.com/') \
+         .replace('https:/raw.githubusercontent.com', 'https://raw.githubusercontent.com')
+    if v != u:
+        x['url'] = v
+        n += 1
+if n:
+    open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+print(n)
+PY
+)
+    [ "${TV_FIXED:-0}" -gt 0 ] && log "TVBox: 修正 $TV_FIXED 条上游 URL 斜杠笔误"
     log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路 (源: $TV_M)"
     break
   fi
