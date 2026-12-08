@@ -4,3 +4,4 @@
 .launchd.*.log
 .sync-state
 __pycache__/
+.sync.log
