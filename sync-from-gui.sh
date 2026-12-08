@@ -87,14 +87,23 @@ rm -f "$EPG_TMP"
   [ -f "$REPO_DIR/epg.gz" ] && date +%s > "$EPG_MARK"
 fi
 
-# ---- TVBox/影视仓 聚合接口自动更新：noimank/tvboxmuti.json（多线路配置）----
+# ---- TVBox/影视仓 聚合接口自动更新 ----
+# 主源：zhuzhuyule/juhe-subhub 每日自动检测拼装（docs/merged.json，一天一更）
+# 备源：同仓库 GitHub 镜像；最后才退回长期停更的 noimank
 TV_TMP="$REPO_DIR/.tvbox.new.json"
-for TV_M in "https://gh-proxy.com/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
-            "https://gh.catmak.name/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json" \
-            "https://gcore.jsdelivr.net/gh/noimank/tvbox@master/tvboxmuti.json"; do
-  if curl -sf -m 30 "$TV_M" -o "$TV_TMP" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$TV_TMP" 2>/dev/null; then
+for TV_M in "https://ofind.cn/juhe-subhub/merged.json" \
+            "https://gh-proxy.com/https://raw.githubusercontent.com/zhuzhuyule/juhe-subhub/main/docs/merged.json" \
+            "https://gh.catmak.name/https://raw.githubusercontent.com/zhuzhuyule/juhe-subhub/main/docs/merged.json" \
+            "https://gcore.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/merged.json" \
+            "https://gh-proxy.com/https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json"; do
+  if curl -sf -m 30 "$TV_M" -o "$TV_TMP" && python3 -c "
+import json,sys
+d=json.load(open(sys.argv[1]))
+assert isinstance(d.get('urls'),list) and len(d['urls'])>=5
+assert all(isinstance(x,dict) and x.get('url') and x.get('name') for x in d['urls'])
+" "$TV_TMP" 2>/dev/null; then
     mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
-    log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路"
+    log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路 (源: $TV_M)"
     break
   fi
 done
