@@ -6,7 +6,7 @@ import re, sys
 
 def cctv_order(name):
     """央视频道按台号数字排序：CCTV-1,2,3...17；5+ 紧跟 5；其余排末尾。"""
-    m = re.match(r'^CCTV-?(\d+)(.*)$', name.strip(), re.I)
+    m = re.match(r'^(?:CCTV|CETV)-?(\d+)(.*)$', name.strip(), re.I)
     if m:
         suffix = m.group(2)
         return (0, int(m.group(1)), 1 if suffix.strip() else 0, suffix)
