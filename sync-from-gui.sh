@@ -158,6 +158,12 @@ if [ -f "$AUDIT" ] && [ "${SKIP_AD_FILTER:-0}" != "1" ]; then
 else
   log "广告过滤: 跳过（SKIP_AD_FILTER=1 或未找到 audit-ads.py）"
 fi
+# 分组归一化：装饰前缀分组并入标准组（影视=电影、CHC 全系归入电影频道）
+NORM="$REPO_DIR/normalize-groups.py"
+if [ -f "$NORM" ]; then
+  NORM_OUT=$(python3 "$NORM" "$TMP_M3U" 2>&1) || { log "分组归一化失败: $NORM_OUT"; rm -f "$TMP_M3U"; exit 1; }
+  log "分组归一化: $NORM_OUT"
+fi
 mv "$TMP_M3U" "$REPO_DIR/result.m3u"
 # txt 用同一黑名单+泛化规则过滤（逐行判定）
 python3 - "$SRC_TXT" "$REPO_DIR/result.txt" "$REPO_DIR/ad-domains.txt" <<'PY'
