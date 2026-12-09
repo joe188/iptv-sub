@@ -4,6 +4,14 @@
 用法: normalize-groups.py <file>   (自动识别 m3u / txt)"""
 import re, sys
 
+def cctv_order(name):
+    """央视频道按台号数字排序：CCTV-1,2,3...17；5+ 紧跟 5；其余排末尾。"""
+    m = re.match(r'^CCTV-?(\d+)(.*)$', name.strip(), re.I)
+    if m:
+        suffix = m.group(2)
+        return (0, int(m.group(1)), 1 if suffix.strip() else 0, suffix)
+    return (1, 0, 0, name)
+
 RULES = [  # (匹配关键字 -> 标准分组)
     ('央视付费', '💰央视付费频道'),
     ('央视',     '📺央视频道'),
@@ -69,8 +77,10 @@ def norm_m3u(path):
     order = []
     for e in entries:
         if e[1] not in order: order.append(e[1])
-    # 更新时间组置顶，其余按原出现顺序
-    key = lambda e: (0 if e[1]=='🕘️更新时间' else 1, order.index(e[1]))
+    # 更新时间组置顶，其余按原出现顺序；央视频道组内按台号数字排序
+    key = lambda e: (0 if e[1]=='🕘️更新时间' else 1,
+                     order.index(e[1]),
+                     cctv_order(e[0]) if e[1] == '📺央视频道' else (0, 0, 0, ''))
     entries.sort(key=key)
     seen = set(); counts = {}; out = [head]
     for n, g, u, raw in entries:
