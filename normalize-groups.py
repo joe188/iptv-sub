@@ -23,7 +23,13 @@ RULES = [  # (匹配关键字 -> 标准分组)
 ]
 KEEP_EXACT = {'🕘️更新时间'}  # 应用元数据分组保留
 
-def canon(g):
+# 按频道名强制归组（优先于 group-title）。CHC = 中影数字电影频道系列，
+# 不管上游标成「央视付费」「影视」还是「电影」，统一进电影频道。
+NAME_RULES = [('CHC', '🎬电影频道')]
+
+def canon(g, name=''):
+    for kw, std in NAME_RULES:
+        if kw.lower() in (name or '').lower(): return std
     if not g or g in KEEP_EXACT: return g
     base = re.sub(r'^[^一-龥]*', '', g)          # 去掉 emoji/符号前缀
     if re.match(r'^(CCTV|央视|凤凰|卫视|影视|少儿|动画|咪咕|体育|音乐|港)', base):
@@ -59,7 +65,7 @@ def norm_m3u(path):
         elif pending is not None and l and not l.startswith('#'):
             entries.append([pending[0], pending[1], l.strip(), pending[2]])
             pending = None
-    for e in entries: e[1] = canon(e[1])
+    for e in entries: e[1] = canon(e[1], e[0])
     order = []
     for e in entries:
         if e[1] not in order: order.append(e[1])
