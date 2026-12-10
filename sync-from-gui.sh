@@ -176,7 +176,8 @@ generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"/yy/\d+",
            r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/",
            r"\.mp4([?#]|$)",
            r"recording_\d{8,}|merged_1[0-9]{12,}",
-           r"bdstatic\.com/.*merged_\d+"]
+           r"bdstatic\.com/.*merged_\d+",
+           r"cztv(cloud)?\.com(:\d+)?/channels/lantian/channel21/"]
 white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
          r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]
 from urllib.parse import urlparse
