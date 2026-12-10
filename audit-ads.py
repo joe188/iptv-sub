@@ -46,6 +46,8 @@ GENERIC_AD = [
     (r"metshop\.top", "电商域名挂直播"),
     (r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/", "纯数字短域名导流"),
     (r"\.mp4([?#]|$)", "点播充直播（直播订阅中 mp4 必为点播）"),
+    (r"recording_\d{8,}|merged_1[0-9]{12,}", "录播/回放充直播（URL 带录制时间戳）"),
+    (r"bdstatic\.com/.*merged_\d+", "百度分享录播流（实测为 2024 春晚回放冒充 CCTV-2）"),
 ]
 # ---------- 低置信：仅报告 ----------
 LOW_CONF = [
@@ -100,9 +102,13 @@ def classify(e):
     u = e["url"]
     host = host_of(u)
     reasons = []
+    blob = e["extinf"] + " " + u
+    # 0) 录播/回放充直播：即使域名在白名单也要删（bdstatic 等 CDN 常被用来分享录播）
+    for pat, desc in GENERIC_AD:
+        if ("录播" in desc or "回放" in desc) and re.search(pat, blob, re.I):
+            return "high", [desc], ""
     if not host or in_whitelist(host):
         return "", [], host
-    blob = e["extinf"] + " " + u
     # 1) 黑名单
     for p in blacklist:
         if re.search(p, host, re.I) or re.search(p, u, re.I):

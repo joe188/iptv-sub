@@ -174,7 +174,9 @@ generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"/yy/\d+",
            r"huyazhibo\.de5\.net/\?id=\d+|/[?&]id=\d{7,}",
            r"tv123\.cc\.cd/live\.php\?[^\s]*sig=", r"metshop\.top",
            r"^https?://[^/]*\d{6,}\.(top|xyz|cc|cd|us|ci|vip|club)/",
-           r"\.mp4([?#]|$)"]
+           r"\.mp4([?#]|$)",
+           r"recording_\d{8,}|merged_1[0-9]{12,}",
+           r"bdstatic\.com/.*merged_\d+"]
 white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
          r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]
 from urllib.parse import urlparse
