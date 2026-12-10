@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """分组归一化：合并装饰前缀分组到标准分组，去重（名称+URL），每频道限5条。
 用法: normalize-groups.py <file>   (自动识别 m3u / txt)"""
-import re, sys
+import re, sys, os
 
 def cctv_order(name):
     """央视组排序：CCTV 按台号在前，CETV 按台号随后，CGTN 等排末尾。"""
@@ -26,6 +26,7 @@ RULES = [  # (匹配关键字 -> 标准分组)
     ('少儿',     '🪁动画频道'),
     ('动画',     '🪁动画频道'),
     ('咪咕',     '📻咪咕频道'),
+    ('NBA',      '🏀NBA频道'),
     ('体育',     '🏀体育频道'),
     ('音乐',     '🎵音乐频道'),
     ('港',       '🌊港·澳·台'),
@@ -35,10 +36,12 @@ RULES = [  # (匹配关键字 -> 标准分组)
     ('经典剧场', '🏛经典剧场'),
 ]
 KEEP_EXACT = {'🕘️更新时间'}  # 应用元数据分组保留
+NBA_FILE = 'nba.m3u'          # 同目录补充清单，归一化时并入目标 M3U
+NBA_GROUP = '🏀NBA频道'
 
 # 按频道名强制归组（优先于 group-title）。CHC = 中影数字电影频道系列，
 # 不管上游标成「央视付费」「影视」还是「电影」，统一进电影频道。
-NAME_RULES = [('CHC', '🎬电影频道')]
+NAME_RULES = [('CHC', '🎬电影频道'), ('NBA', NBA_GROUP)]
 
 def canon(g, name=''):
     for kw, std in NAME_RULES:
@@ -78,6 +81,20 @@ def norm_m3u(path):
         elif pending is not None and l and not l.startswith('#'):
             entries.append([pending[0], pending[1], l.strip(), pending[2]])
             pending = None
+    # 同目录 nba.m3u 作为补充条目并入；自身归一化时不重复并入。
+    # 追加在主列表之后，重复 (名称,URL) 会被主列表先占位，央视线路仍留在央视频道组。
+    nba_path = os.path.join(os.path.dirname(path), NBA_FILE)
+    if os.path.basename(path) != NBA_FILE and os.path.exists(nba_path):
+        pending = None
+        for l in open(nba_path, encoding='utf-8').read().splitlines()[1:]:
+            s = l.strip()
+            if s.startswith('#EXTINF'):
+                pending = s
+            elif pending and s and not s.startswith('#'):
+                m = re.search(r'tvg-name="([^"]*)"', pending)
+                nm = m.group(1) if m else pending.rsplit(',', 1)[-1].strip()
+                entries.append([nm, NBA_GROUP, s, pending])
+                pending = None
     for e in entries: e[1] = canon(e[1], e[0])
     order = []
     for e in entries:
