@@ -38,10 +38,23 @@ RULES = [  # (匹配关键字 -> 标准分组)
 KEEP_EXACT = {'🕘️更新时间'}  # 应用元数据分组保留
 NBA_FILE = 'nba.m3u'          # 同目录补充清单，归一化时并入目标 M3U
 NBA_GROUP = '🏀NBA频道'
+LAST_DEAD = 0
 
 # 按频道名强制归组（优先于 group-title）。CHC = 中影数字电影频道系列，
 # 不管上游标成「央视付费」「影视」还是「电影」，统一进电影频道。
 NAME_RULES = [('CHC', '🎬电影频道'), ('NBA', NBA_GROUP)]
+
+# 2026-12-11 全量实测确认不可播，永久剔除（归一化时生效）。
+# my9.ltd 302 到 migu 签名链，签名绑定上游出口 IP，客户端拿到 661；
+# miguvideo 两站签名过期返 403/605；rtp/gslb 两条返 502/403。
+DEAD_PATTERNS = [
+    r'my9\.ltd/tv/migu/',
+    r'hlsztemgsplive\.miguvideo\.com',
+    r'183\.33\.58\.3:8686/rtp/239\.77\.0\.218:5146',
+    r'63\.141\.230\.178:82/gslb/zbdq5\.m3u8\?id=cetv1hd',
+]
+def is_dead(u):
+    return any(re.search(p, u, re.I) for p in DEAD_PATTERNS)
 
 def canon(g, name=''):
     for kw, std in NAME_RULES:
@@ -95,6 +108,10 @@ def norm_m3u(path):
                 nm = m.group(1) if m else pending.rsplit(',', 1)[-1].strip()
                 entries.append([nm, NBA_GROUP, s, pending])
                 pending = None
+    global LAST_DEAD
+    dead = [e for e in entries if is_dead(e[2])]
+    LAST_DEAD = len(dead)
+    if dead: entries = [e for e in entries if not is_dead(e[2])]
     for e in entries: e[1] = canon(e[1], e[0])
     order = []
     for e in entries:
@@ -136,10 +153,16 @@ def norm_txt(path):
     return len(rows), len([c for c in cats if any(r[1]==c for r in rows)])
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == '--check':
+        p = sys.argv[1]
+        hits = [l.strip() for l in open(p, encoding='utf-8') if is_dead(l.strip())]
+        print(f"[check] {os.path.basename(p)} 死链 {len(hits)} 条")
+        for h in hits: print('  ' + h[:110])
+        sys.exit(2 if hits else 0)
     p = sys.argv[1]
     first = open(p, encoding='utf-8').readline()
     if '#EXTM3U' in first:
         n, g = norm_m3u(p)
     else:
         n, g = norm_txt(p)
-    print(f"归一化: {n} 条 / {g} 分组")
+    print(f"归一化: {n} 条 / {g} 分组 / 剔除死链 {LAST_DEAD} 条")
