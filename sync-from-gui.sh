@@ -116,12 +116,28 @@ for x in d['urls']:
     if v != u:
         x['url'] = v
         n += 1
-if n:
+# 上游每次覆盖整份文件，这里把本地验证过的补充线路重新注入，避免手加的源被冲掉。
+# 2026-12-13 实测有效：欧歌(真TVBox JSON)、Lightconer 多仓订阅、月光宝盒、多多duo。
+EXTRA = [
+    {"name": "欧歌 #28", "url": "https://play.iptv365.org/欧歌/api.json"},
+    {"name": "Lightconer多仓 #29", "url": "https://gh.catmak.name/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"},
+    {"name": "月光宝盒多仓 #30", "url": "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc.json"},
+    {"name": "多多多仓 #31", "url": "https://jihulab.com/duomv/apps/-/raw/main/duo.json"},
+]
+have = {x.get('url') for x in d['urls']}
+added = 0
+for e in EXTRA:
+    if e['url'] not in have:
+        d['urls'].append(e); added += 1
+if added or n:
     open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-print(n)
+print(f'{n} {added}')
 PY
 )
-    [ "${TV_FIXED:-0}" -gt 0 ] && log "TVBox: 修正 $TV_FIXED 条上游 URL 斜杠笔误"
+    TV_FIX_SLASH=$(echo "$TV_FIXED" | awk '{print $1}')
+    TV_FIX_ADDED=$(echo "$TV_FIXED" | awk '{print $2}')
+    [ "${TV_FIX_SLASH:-0}" -gt 0 ] && log "TVBox: 修正 $TV_FIX_SLASH 条上游 URL 斜杠笔误"
+    [ "${TV_FIX_ADDED:-0}" -gt 0 ] && log "TVBox: 重新注入 $TV_FIX_ADDED 条本地补充线路"
     log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路 (源: $TV_M)"
     break
   fi
