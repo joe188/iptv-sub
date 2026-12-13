@@ -37,6 +37,14 @@
   code{background:#f2f3f5;border-radius:4px;padding:1px 5px;font-size:12px}
   .note{color:var(--muted);font-size:13px;margin-top:12px}
   .warn{color:var(--warn)}
+  .music-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:6px}
+  .music-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fafbfc}
+  .music-item b{display:block;font-size:13px;margin-bottom:7px}
+  .music-item .row{display:flex;gap:6px;align-items:center;margin-top:5px}
+  .music-item .row .u{flex:1;min-width:0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:#173a8a;background:var(--brand-soft);border-radius:6px;padding:6px 8px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .music-item button{padding:6px 10px;font-size:12px}
   footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
 </style>
 </head>
@@ -134,6 +142,14 @@
       本仓库每天 06:30 自动从 noimank/tvbox 同步最新版本；若打不开本站，可用镜像：
       <code>https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/tvboxmuti.json</code>。
     </p>
+  </section>
+
+  <section class="card">
+    <h2>LX Music 音源（洛雪音乐）</h2>
+    <p class="note" style="margin-top:0">来自 <a href="https://github.com/pdone/lx-music-source" target="_blank" rel="noopener">pdone/lx-music-source</a>，每日 01:00 自动检测。点「原始」或「加速」复制地址，粘贴到洛雪音乐「设置 → 音源管理 → 自定义音源」导入。raw 直连不通时用加速地址。</p>
+    <div class="music-list" id="musicList"><p class="note">音源列表加载中…</p></div>
+    <p class="note" id="musicHint"></p>
+    <p class="note warn">音源为第三方维护，可能失效或含地区限制；仅用于个人学习测试，请遵守当地法规。</p>
   </section>
 
   <section class="card">
@@ -241,6 +257,36 @@
   }).catch(function(e){
     // sync-info.json 读失败才退回 m3u 全量兜底
     supplementFromM3u('统计读取失败（'+e.message+'），正在重试…');
+  });
+
+  // LX Music 音源列表：从 music.json 动态渲染，每行两个可复制地址
+  fetch('music.json', {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(d){
+    var box = document.getElementById('musicList');
+    if(!box) return;
+    box.innerHTML = '';
+    (d.sources||[]).forEach(function(s){
+      var item = document.createElement('div');
+      item.className = 'music-item';
+      var title = document.createElement('b');
+      title.textContent = s.name;
+      item.appendChild(title);
+      [['原始',s.raw],['加速',s.mirror]].forEach(function(pair){
+        if(!pair[1]) return;
+        var row = document.createElement('div'); row.className='row';
+        var u = document.createElement('span'); u.className='u'; u.textContent=pair[1]; u.title=pair[1];
+        var b = document.createElement('button'); b.className='ghost'; b.textContent='复制'+pair[0];
+        b.onclick = function(){ copy(pair[1], b); };
+        row.appendChild(u); row.appendChild(b); item.appendChild(row);
+      });
+      box.appendChild(item);
+    });
+    setText('musicHint', '共 '+(d.sources||[]).length+' 个音源 · 上游更新 '+(d.updated||'未知')+' · 源仓库 '+d.source);
+  }).catch(function(e){
+    var box = document.getElementById('musicList');
+    if(box) box.innerHTML = '<p class="note warn">音源列表读取失败：'+e.message+'</p>';
   });
 })();
 </script>
