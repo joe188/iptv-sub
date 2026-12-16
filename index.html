@@ -67,7 +67,12 @@
       <div class="url" id="fastM3uUrl">https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/result.m3u</div>
       <button class="ghost" id="copyFastM3u">复制加速 m3u</button>
     </div>
-    <p class="note" style="margin-top:6px">加速 m3u 走 jsDelivr CDN，读全文约 4 秒、频道最新（913）；GitHub Pages 直链在部分客户端（如 FreeBox）会 HTTP/2 读超时，PC 客户端建议用此加速地址。</p>
+    <p class="note" style="margin-top:6px">加速 m3u 走 jsDelivr CDN，读全文约 3 秒、频道最新；GitHub Pages 直链在部分客户端（如 FreeBox）会 HTTP/2 读超时，PC 客户端建议用此加速地址。</p>
+    <div class="urlbox" style="margin-top:10px">
+      <div class="url" id="liteM3uUrl">https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/result-lite.m3u</div>
+      <button class="ghost" id="copyLiteM3u">复制精简 m3u</button>
+    </div>
+    <p class="note" style="margin-top:6px">精简 m3u 只保留央视/卫视/电影/体育等主流频道（约 370 条），剔除县级地方台，FreeBox 等客户端加载更快。</p>
     <div class="stats">
       <div class="stat"><b id="sChannels">—</b><span>频道条目数</span></div>
       <div class="stat"><b id="sNames">—</b><span>去重频道数</span></div>
@@ -209,6 +214,7 @@
   document.getElementById('copyM3u').onclick = function(){ copy(m3u, this); };
   document.getElementById('copyTxt').onclick = function(){ copy(txt, this); };
   document.getElementById('copyFastM3u').onclick = function(){ copy(document.getElementById('fastM3uUrl').textContent, this); };
+  document.getElementById('copyLiteM3u').onclick = function(){ copy(document.getElementById('liteM3uUrl').textContent, this); };
 
   if(isFile) return;
 
