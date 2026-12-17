@@ -1,0 +1,37 @@
+{
+  "source": "全网精选（非 GitHub 单仓 + 云更新聚合源）",
+  "updated": "2026-12-17",
+  "note": "独立于 refresh-music.py 管理的 pdone 单仓列表；本文件为手工精选的高质量补充源，不会被自动刷新覆盖。",
+  "sources": [
+    {
+      "name": "落雪云更新音源（实测·自动更新）★推荐",
+      "raw": "https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js",
+      "desc": "每轮巡检自动更新，一次导入永久生效。manifest 带实测成功率评分，五平台覆盖，md5 校验。"
+    },
+    {
+      "name": "杰翔音乐源 v2.4.3（Gitee）",
+      "raw": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/v2.4.3/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90-2.4.3.js",
+      "mirror": "",
+      "desc": "五平台 90+ 后端，flac/母带；调度层安全加速（并发窗口+优先级竞价）。Gitee 托管，国内直连。"
+    },
+    {
+      "name": "栖弦 Dev（在线接口）",
+      "raw": "https://anhe-player.loc.cc/sources/45d10645f1.js",
+      "mirror": "",
+      "desc": "五平台覆盖，独立站点维护，常被社区推荐。"
+    },
+    {
+      "name": "星海 v3.2.23（直连）",
+      "raw": "https://yy.kxwa.top/lx/xinghai-music-sourcev3.2.23.js",
+      "mirror": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+      "desc": "QQ/网易/咪咕覆盖，独立服务器直连；备用为 pdone 官方镜像。"
+    },
+    {
+      "name": "Huibq 聚合音源（jsDelivr）",
+      "raw": "https://fastly.jsdelivr.net/gh/Huibq/keep-alive/render_api.js",
+      "mirror": "",
+      "desc": "轻量聚合源，jsDelivr 镜像加速，高音质。"
+    }
+  ]
+}

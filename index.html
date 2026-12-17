@@ -271,15 +271,20 @@
     supplementFromM3u('统计读取失败（'+e.message+'），正在重试…');
   });
 
-  // LX Music 音源列表：从 music.json 动态渲染，每行两个可复制地址
-  fetch('music.json', {cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.json();
-  }).then(function(d){
+  // LX Music 音源列表：合并 pdone 单仓列表(music.json) + 全网精选(music-extra.json)
+  function loadJson(file){ return fetch(file, {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error(file+' HTTP '+r.status); return r.json();
+  }); }
+  Promise.all([
+    loadJson('music.json').catch(function(){ return {sources:[],source:'',updated:''}; }),
+    loadJson('music-extra.json').catch(function(){ return {sources:[],source:'',updated:''}; })
+  ]).then(function(all){
     var box = document.getElementById('musicList');
     if(!box) return;
     box.innerHTML = '';
-    (d.sources||[]).forEach(function(s){
+    var main = all[0], extra = all[1];
+    var list = (extra.sources||[]).concat((main.sources||[]));
+    list.forEach(function(s){
       var item = document.createElement('div');
       item.className = 'music-item';
       var title = document.createElement('b');
@@ -293,9 +298,10 @@
         b.onclick = function(){ copy(pair[1], b); };
         row.appendChild(u); row.appendChild(b); item.appendChild(row);
       });
+      if(s.desc){ var d=document.createElement('div'); d.className='note'; d.style.marginTop='5px'; d.textContent=s.desc; item.appendChild(d); }
       box.appendChild(item);
     });
-    setText('musicHint', '共 '+(d.sources||[]).length+' 个音源 · 上游更新 '+(d.updated||'未知')+' · 源仓库 '+d.source);
+    setText('musicHint', '共 '+list.length+' 个音源（精选 '+((extra.sources||[]).length)+' + 单仓 '+((main.sources||[]).length)+'）· 精选更新 '+(extra.updated||'未知')+' · 单仓更新 '+(main.updated||'未知'));
   }).catch(function(e){
     var box = document.getElementById('musicList');
     if(box) box.innerHTML = '<p class="note warn">音源列表读取失败：'+e.message+'</p>';
