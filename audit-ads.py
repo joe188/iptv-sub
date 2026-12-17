@@ -49,6 +49,7 @@ GENERIC_AD = [
     (r"recording_\d{8,}|merged_1[0-9]{12,}", "录播/回放充直播（URL 带录制时间戳）"),
     (r"bdstatic\.com/.*merged_\d+", "百度分享录播流（实测为 2024 春晚回放冒充 CCTV-2）"),
     (r"cztv(cloud)?\.com(:\d+)?/channels/lantian/channel21/", "CCTV-13 名下的浙江 lantian 冻结源（SEQ 不推进、戳 2023，实为旧节目）"),
+    (r"36\.110\.54\.118:866/hls/4/", "CCTV-4 名下的冻结流（全服务器仅 hls/4 陈旧114天、SEQ 不推进，其余编号当天实时）"),
 ]
 # ---------- 低置信：仅报告 ----------
 LOW_CONF = [
