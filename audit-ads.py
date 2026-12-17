@@ -62,7 +62,7 @@ GENERIC_AD = [
     # cztv lantian 系列冻结流：PDT(EXT-X-PROGRAM-DATE-TIME) 陈旧 2019~2025 年，
     # 102 条 URL 涉及 40 个 channel。同域名另有 17 个 channel 为当天实时流(SXshangyu等)，
     # 故按 channel 精确剔除，不整域封禁。用 PDT 而非序号判定，避免轮询间隔误判。
-    (r"cztv(cloud)?\.com/.*/lantian/(?:SXdongyang1|SXqingyuan1|SXsuichang1|SXwencheng1|SXxinchang1|SXxinchang2|sxchannel05|sxchannel06|SXcangnan1|SXdongtou1|SXshengsi1|SXyongjia1|channel001|channel002|channel003|channel004|channel005|channel006|channel007|channel008|channel009|channel010|channel012|SXkaihua1|SXkaihua2|SXpinghu2|SXyuhang1|SXyuhang3|channel01|channel03|channel04|channel06|channel07|channel12|SXlanxi1|SXputuo1|SXyuyao1|SXyuyao2|SXyuyao3|SXwuyi1)/",
+    (r"cztv(cloud)?\.com(:\d+)?/.*/lantian/(?:SXdongyang1|SXqingyuan1|SXsuichang1|SXwencheng1|SXxinchang1|SXxinchang2|sxchannel05|sxchannel06|SXcangnan1|SXdongtou1|SXshengsi1|SXyongjia1|channel001|channel002|channel003|channel004|channel005|channel006|channel007|channel008|channel009|channel010|channel012|SXkaihua1|SXkaihua2|SXpinghu2|SXyuhang1|SXyuhang3|channel01|channel03|channel04|channel06|channel07|channel12|SXlanxi1|SXputuo1|SXyuyao1|SXyuyao2|SXyuyao3|SXwuyi1)/",
      "cztv lantian 冻结回放(PDT陈旧2019~2025, 40个channel; 同域名17个channel为当天实时流保留)"),
 ]
 # ---------- 低置信：仅报告 ----------
