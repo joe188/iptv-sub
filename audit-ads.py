@@ -59,6 +59,11 @@ GENERIC_AD = [
     (r"m3u8channel\.yunxya\.com/.*/channellive/channel100028/", "东莞新闻综合 (channel100028，陈旧876天 SEQ 停滞)"),
     (r"bp-resource-dfl\.bestv\.cn/155/3/", "东方卫视 (bestv /155/3/ 冻结；/148/3/ 是 LIVE 保留)"),
     (r"txmov2\.a\.kwimgs\.com/.*_hlsb\.m3u8", "湖南卫视 点播回放(kwimgs hlsb, 带ENDLIST/SEQ=0)"),
+    # cztv lantian 系列冻结流：PDT(EXT-X-PROGRAM-DATE-TIME) 陈旧 2019~2025 年，
+    # 102 条 URL 涉及 40 个 channel。同域名另有 17 个 channel 为当天实时流(SXshangyu等)，
+    # 故按 channel 精确剔除，不整域封禁。用 PDT 而非序号判定，避免轮询间隔误判。
+    (r"cztv(cloud)?\.com/.*/lantian/(?:SXdongyang1|SXqingyuan1|SXsuichang1|SXwencheng1|SXxinchang1|SXxinchang2|sxchannel05|sxchannel06|SXcangnan1|SXdongtou1|SXshengsi1|SXyongjia1|channel001|channel002|channel003|channel004|channel005|channel006|channel007|channel008|channel009|channel010|channel012|SXkaihua1|SXkaihua2|SXpinghu2|SXyuhang1|SXyuhang3|channel01|channel03|channel04|channel06|channel07|channel12|SXlanxi1|SXputuo1|SXyuyao1|SXyuyao2|SXyuyao3|SXwuyi1)/",
+     "cztv lantian 冻结回放(PDT陈旧2019~2025, 40个channel; 同域名17个channel为当天实时流保留)"),
 ]
 # ---------- 低置信：仅报告 ----------
 LOW_CONF = [
