@@ -1,14 +1,8 @@
 {
   "source": "全网精选（非 GitHub 单仓 + 云更新聚合源）",
   "updated": "2026-12-17",
-  "note": "独立于 refresh-music.py 管理的 pdone 单仓列表；本文件为手工精选的高质量补充源，不会被自动刷新覆盖。",
+  "note": "独立于 refresh-music.py 管理的 pdone 单仓列表；本文件为手工精选的补充源，不会被自动刷新覆盖。入选标准：HTTP 200 + 完整下载 + UTF-8 可解码 + node --check 语法通过。仅看 HTTP 200/关键字不够，已剔除语法错误的落雪云源。",
   "sources": [
-    {
-      "name": "落雪云更新音源（实测·自动更新）★推荐",
-      "raw": "https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js",
-      "desc": "每轮巡检自动更新，一次导入永久生效。manifest 带实测成功率评分，五平台覆盖，md5 校验。"
-    },
     {
       "name": "杰翔音乐源 v2.4.3（Gitee）",
       "raw": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/v2.4.3/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90-2.4.3.js",
