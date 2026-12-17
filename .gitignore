@@ -7,3 +7,4 @@ __pycache__/
 .sync.log
 .epg-ts
 .music-ts
+.blacklist-ts

@@ -56,6 +56,14 @@ DEAD_PATTERNS = [
 def is_dead(u):
     return any(re.search(p, u, re.I) for p in DEAD_PATTERNS)
 
+# 2026-12-17 接入 CCSH/IPTV 后新增：按 group-title 剔除点播/非直播组。
+# CCSH live_lite.m3u 的「电视剧」组是剧名回放（与凤行/狂飙等），「游戏频道」
+# 是 B站/斗鱼游戏直播，均非电视频道直播，混入直播列表会造成点充直播。
+# 注意「电影」组=CHC 系列付费电影频道，属合法直播，保留并归🎬电影频道。
+DEAD_GROUPS = {'电视剧', '游戏频道', '综艺频道'}
+def is_dead_group(g):
+    return (g or '').strip() in DEAD_GROUPS
+
 def canon(g, name=''):
     for kw, std in NAME_RULES:
         if kw.lower() in (name or '').lower(): return std
@@ -109,9 +117,9 @@ def norm_m3u(path):
                 entries.append([nm, NBA_GROUP, s, pending])
                 pending = None
     global LAST_DEAD
-    dead = [e for e in entries if is_dead(e[2])]
+    dead = [e for e in entries if is_dead(e[2]) or is_dead_group(e[1])]
     LAST_DEAD = len(dead)
-    if dead: entries = [e for e in entries if not is_dead(e[2])]
+    if dead: entries = [e for e in entries if not (is_dead(e[2]) or is_dead_group(e[1]))]
     for e in entries: e[1] = canon(e[1], e[0])
     order = []
     for e in entries:
