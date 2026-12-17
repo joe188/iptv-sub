@@ -64,12 +64,12 @@
       <button class="ghost" id="copyTxt">复制 txt</button>
     </div>
     <div class="urlbox" style="margin-top:10px">
-      <div class="url" id="fastM3uUrl">https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/result.m3u</div>
+      <div class="url" id="fastM3uUrl">https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/result.m3u</div>
       <button class="ghost" id="copyFastM3u">复制加速 m3u</button>
     </div>
-    <p class="note" style="margin-top:6px">加速 m3u 走 jsDelivr CDN，读全文约 3 秒、频道最新；GitHub Pages 直链在部分客户端（如 FreeBox）会 HTTP/2 读超时，PC 客户端建议用此加速地址。</p>
+    <p class="note" style="margin-top:6px">加速 m3u 走 jsDelivr CDN（<code>cdn.jsdelivr.net</code>），每次同步后自动清除缓存、约 1 分钟刷新到最新；GitHub Pages 直链在部分客户端（如 FreeBox）会 HTTP/2 读超时，PC 客户端建议用此加速地址。备用线路 <code>gcore.jsdelivr.net</code> 缓存不随同步刷新，可能滞后，仅在 cdn 节点不可达时才用。</p>
     <div class="urlbox" style="margin-top:10px">
-      <div class="url" id="liteM3uUrl">https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/result-lite.m3u</div>
+      <div class="url" id="liteM3uUrl">https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/result-lite.m3u</div>
       <button class="ghost" id="copyLiteM3u">复制精简 m3u</button>
     </div>
     <p class="note" style="margin-top:6px">精简 m3u 只保留央视/卫视/电影/体育等主流频道（约 370 条），剔除县级地方台，FreeBox 等客户端加载更快。</p>
@@ -134,7 +134,7 @@
       播放器（TiviMate / MY TV / TVBox 等）在“节目单 / EPG”设置里填入上面地址即可；
       m3u 头部已内置 <code>x-tvg-url</code> 指向本文件，导入列表通常自动生效。
       数据来自 kuke31/xmlgz（国内 EPG，每天 00:30 / 10:05 更新），本仓库每天 06:30 自动同步镜像。
-      若打不开 <code>joe188.github.io</code>，可改用镜像：<code>https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/epg.gz</code>。
+      若打不开 <code>joe188.github.io</code>，可改用镜像：<code>https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/epg.gz</code>。
     </p>
   </section>
 
@@ -150,7 +150,7 @@
     <p class="note" style="margin-top:10px">
       在 影视仓 / TVBox / OKPlayer 等盒子 App 的“设置 → 接口配置”里粘贴上面地址即可（聚合 15 路主流配置：心魔、饭太硬、欧歌、南风、高天流云等）。
       本仓库每天 06:30 自动从 noimank/tvbox 同步最新版本；若打不开本站，可用镜像：
-      <code>https://gcore.jsdelivr.net/gh/joe188/iptv-sub@main/tvboxmuti.json</code>。
+      <code>https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/tvboxmuti.json</code>。
     </p>
   </section>
 
