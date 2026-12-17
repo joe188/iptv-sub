@@ -8,8 +8,12 @@
 规则：
   1. URL 有测速记录且 speed < min  → 剔除
   2. URL 无测速记录（本地补充/未测速）→ 保留，不动
-  3. 同一频道所有已知线路均 < min → 保留最快 1 条，避免整频道消失
+  3. 同一频道所有已知线路均 < min → 保留最快的 2 条（2026-12-17 从 1 改为 2，抗故障），
+     避免整频道消失且不留冗余
 默认 speed.jsonl = GUI output/log/result.jsonl
+
+2026-12-17：默认 min 从 1.0 降到 0.6。实测测速分布 p5=0.68/p10=0.81，
+1.0 剔除 167 条（含大量 0.6~1.0 可用线），0.6 仅剔 13 条真慢线。
 """
 import sys, os, json, re, collections
 
@@ -53,10 +57,10 @@ def decide(pairs, sp, min_speed):
         slow = [(i, s) for i, s in known if s < min_speed]
         if not slow:
             continue
-        # 保底：全部已知线路都慢 → 只保留最快的 1 条
+        # 保底：全部已知线路都慢 → 保留最快的 2 条（抗故障冗余，原为 1 条）
         if len(known) == len(slow):
-            fastest = max(slow, key=lambda x: x[1])[0]
-            drop.update(i for i, _ in slow if i != fastest)
+            keep_ids = {i for i, _ in sorted(slow, key=lambda x: x[1], reverse=True)[:2]}
+            drop.update(i for i, _ in slow if i not in keep_ids)
         else:
             drop.update(i for i, _ in slow)
     return drop
@@ -126,7 +130,7 @@ def main():
     args = sys.argv[1:]
     check = "--check" in args
     args = [a for a in args if a != "--check"]
-    min_speed = 1.0
+    min_speed = 0.6  # 2026-12-17 从 1.0 放宽到 0.6
     if "--min" in args:
         k = args.index("--min")
         min_speed = float(args[k + 1])

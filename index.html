@@ -73,6 +73,11 @@
       <button class="ghost" id="copyLiteM3u">复制精简 m3u</button>
     </div>
     <p class="note" style="margin-top:6px">精简 m3u 只保留央视/卫视/电影/体育等主流频道（约 370 条），剔除县级地方台，FreeBox 等客户端加载更快。</p>
+    <div class="urlbox" style="margin-top:10px">
+      <div class="url" id="vodM3uUrl">https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/result-vod.m3u</div>
+      <button class="ghost" id="copyVodM3u">复制点播清单</button>
+    </div>
+    <p class="note" style="margin-top:6px">点播清单单独收录剧场/动画/游戏频道（不混入直播），需要看的可单独导入。直播列表已剔除这些点播项。</p>
     <div class="stats">
       <div class="stat"><b id="sChannels">—</b><span>频道条目数</span></div>
       <div class="stat"><b id="sNames">—</b><span>去重频道数</span></div>
@@ -215,6 +220,7 @@
   document.getElementById('copyTxt').onclick = function(){ copy(txt, this); };
   document.getElementById('copyFastM3u').onclick = function(){ copy(document.getElementById('fastM3uUrl').textContent, this); };
   document.getElementById('copyLiteM3u').onclick = function(){ copy(document.getElementById('liteM3uUrl').textContent, this); };
+  document.getElementById('copyVodM3u').onclick = function(){ copy(document.getElementById('vodM3uUrl').textContent, this); };
 
   if(isFile) return;
 
