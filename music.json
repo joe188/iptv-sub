@@ -1,12 +1,17 @@
 {
   "source": "pdone/lx-music-source",
-  "updated": "2026-12-13",
-  "count": 17,
+  "updated": "2026-12-20",
+  "count": 18,
   "sources": [
     {
       "name": "长青SVIP",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
+    },
+    {
+      "name": "doubao",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js"
     },
     {
       "name": "非常刀",
