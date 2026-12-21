@@ -1,7 +1,7 @@
 {
   "source": "pdone/lx-music-source",
-  "updated": "2026-12-20",
-  "count": 18,
+  "updated": "2026-12-21",
+  "count": 19,
   "sources": [
     {
       "name": "长青SVIP",
@@ -72,6 +72,11 @@
       "name": "轻量音源",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+    },
+    {
+      "name": "site",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/site/latest.js"
     },
     {
       "name": "溯音",
