@@ -1,6 +1,6 @@
 {
   "source": "全网精选（非 GitHub 单仓 + 云更新聚合源）",
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "note": "独立于 refresh-music.py 管理的 pdone 单仓列表；本文件为手工精选的补充源，不会被自动刷新覆盖。入选标准：HTTP 200 + 完整下载 + UTF-8 可解码 + node --check 语法通过。仅看 HTTP 200/关键字不够，已剔除语法错误的落雪云源。",
   "sources": [
     {
@@ -26,6 +26,18 @@
       "raw": "https://fastly.jsdelivr.net/gh/Huibq/keep-alive/render_api.js",
       "mirror": "",
       "desc": "轻量聚合源，jsDelivr 镜像加速，高音质。"
+    },
+    {
+      "name": "Dialen音源（实测验真）",
+      "raw": "https://raw.githubusercontent.com/dialen2/lx-music-source/main/lx-source.js",
+      "mirror": "",
+      "desc": "2026-12-23 v1.0.14；五平台多线回退+链接验真，不写死密钥；37.9KB JS 语法通过。"
+    },
+    {
+      "name": "六源合一（hebijunge）",
+      "raw": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/lx.plugin.js",
+      "mirror": "",
+      "desc": "官方五源+改版汽水源 qs 合一，280KB JS 语法通过；同仓另提供 MusicFree/Ceru/Baka 订阅。"
     }
   ]
 }

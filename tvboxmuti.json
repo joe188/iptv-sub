@@ -103,6 +103,18 @@
     {
       "name": "Inliang自建 #32",
       "url": "https://gh.catmak.name/https://raw.githubusercontent.com/Inliang/tvbox/main/zijian.json"
+    },
+    {
+      "name": "牛虎精选 #33",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json"
+    },
+    {
+      "name": "牛虎多仓 #34",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/tv8.json"
+    },
+    {
+      "name": "影视仓多仓聚合 #35",
+      "url": "https://pettryi.github.io/yingshicang/multi.json"
     }
   ]
 }

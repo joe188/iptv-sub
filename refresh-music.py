@@ -4,6 +4,7 @@
 有新增/删除才重写文件。同名音源不改动（显示名、地址模板保持稳定）。
 用法: python3 refresh-music.py [music.json]   输出: 变更为 0 或 N；失败非 0 退出。"""
 import json, sys, os, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 API = 'https://api.github.com/repos/pdone/lx-music-source/contents/'
 RAW = 'https://raw.githubusercontent.com/pdone/lx-music-source/main/'
@@ -11,11 +12,26 @@ MIRROR = 'https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-
 EXCLUDE = {'.github', 'archive', 'tests', 'docs', 'images', 'tools'}
 UA = {'User-Agent': 'Mozilla/5.0 IPTV-SYNC/2.0', 'Accept': 'application/vnd.github+json'}
 
+def has_latest(name):
+    """目录存在不等于有 latest.js（如 site/ 只有 data.js/src），须探测避免收录 404 源。"""
+    req = urllib.request.Request(RAW + name + '/latest.js', headers=UA)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.status == 200 and len(r.read(64)) > 0
+    except Exception:
+        return False
+
 def fetch_dirs():
     req = urllib.request.Request(API, headers=UA)
     data = json.load(urllib.request.urlopen(req, timeout=30))
-    return sorted(x['name'] for x in data
+    dirs = sorted(x['name'] for x in data
                   if x.get('type') == 'dir' and x['name'] not in EXCLUDE)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        valid = list(ex.map(has_latest, dirs))
+    dropped = [d for d, ok in zip(dirs, valid) if not ok]
+    if dropped:
+        print(f'[music] 跳过无 latest.js 的目录: {dropped}', file=sys.stderr)
+    return [d for d, ok in zip(dirs, valid) if ok]
 
 def key_of(src):
     u = src.get('raw', '')
