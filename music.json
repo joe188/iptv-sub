@@ -1,7 +1,7 @@
 {
   "source": "pdone/lx-music-source",
   "updated": "2026-12-24",
-  "count": 18,
+  "count": 17,
   "sources": [
     {
       "name": "长青SVIP",
@@ -17,11 +17,6 @@
       "name": "feichangdao",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
-    },
-    {
-      "name": "fish",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
     },
     {
       "name": "flower",
