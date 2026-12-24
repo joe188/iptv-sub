@@ -27,3 +27,6 @@ hebtv\.com/jishi/cp
 
 # 自动学习新增
 event\.pull\.hebtv\.com
+
+# === 2026-12-24 频道错配精确 URL（CHC家庭影院名下 hls/16 实测播风云音乐，同域其他编号保留）===
+113\.195\.172\.192:1808/hls/16/index\.m3u8

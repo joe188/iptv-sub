@@ -50,6 +50,8 @@ GENERIC_AD = [
     (r"bdstatic\.com/.*merged_\d+", "百度分享录播流（实测为 2024 春晚回放冒充 CCTV-2）"),
     (r"cztv(cloud)?\.com(:\d+)?/channels/lantian/channel21/", "CCTV-13 名下的浙江 lantian 冻结源（SEQ 不推进、戳 2023，实为旧节目）"),
     (r"36\.110\.54\.118:866/hls/4/", "CCTV-4 名下的冻结流（全服务器仅 hls/4 陈旧114天、SEQ 不推进，其余编号当天实时）"),
+    # 2026-12-24 用户实测：CHC家庭影院名下的 hls/16 实际播风云音乐（上游编号漂移），精确剔除
+    (r"113\.195\.172\.192:1808/hls/16/index\.m3u8", "CHC家庭影院错配风云音乐（上游编号漂移，仅剔除该编号）"),
     # 2026-12-17 全量冻结流扫描：858 条 m3u8 两级检测(Last-Modified + SEQ 推进)，
     # 确认 13 条冻结/回放流。均按 host+具体频道号精确匹配，同 host 其他 LIVE 线路保留。
     (r"file\.ysxtv\.cn/.*/channellive/channel4/", "营山/汶川 (channellive channel4，陈旧1700天 SEQ 停滞)"),

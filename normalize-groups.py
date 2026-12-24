@@ -52,6 +52,9 @@ DEAD_PATTERNS = [
     r'hlsztemgsplive\.miguvideo\.com',
     r'183\.33\.58\.3:8686/rtp/239\.77\.0\.218:5146',
     r'63\.141\.230\.178:82/gslb/zbdq5\.m3u8\?id=cetv1hd',
+    # 2026-12-24 用户实测：CHC家庭影院名下的 hls/16 实际播风云音乐（上游编号漂移），
+    # 精确剔除该编号，同域其他正常线路保留。
+    r'113\.195\.172\.192:1808/hls/16/index\.m3u8',
 ]
 def is_dead(u):
     return any(re.search(p, u, re.I) for p in DEAD_PATTERNS)

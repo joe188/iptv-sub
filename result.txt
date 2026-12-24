@@ -1058,7 +1058,6 @@ NewTV动作电影,http://dassby.qqff.top:99/live/CHC动作电影/index.m3u8
 淘电影,http://114.254.95.167:4022/rtp/239.3.1.250:8001
 靖天戏剧,http://43.143.112.172:8168/fytv/live.php?uid=13600944913&ukey=123456&id=29&s=3
 长影频道,http://61.138.128.226:29901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
-CHC家庭影院,http://113.195.172.192:1808/hls/16/index.m3u8
 CHC家庭影院,http://112.92.129.96:9898/hls/118/index.m3u8
 CHC家庭影院,http://330459.xyz:8188/rtp/225.1.1.213:5002
 CHC家庭影院,http://shangkeyou.9966.org:4001/rtp/239.253.254.152:8000
