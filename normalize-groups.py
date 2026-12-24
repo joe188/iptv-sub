@@ -44,6 +44,19 @@ LAST_DEAD = 0
 # 按「付费频道」口径统一归入「💰央视付费频道」（不管上游标成「影视」「电影」还是「央视付费」）。
 NAME_RULES = [('CHC', '💰央视付费频道'), ('NBA', NBA_GROUP)]
 
+# 频道名规范化：GUI/demo.txt 标「CHC电影」，但 EPG(epg.gz channel=346) 与实际台标均为
+# 「CHC影迷电影」，不改名会导致播放端显示「没有可用的节目信息」。统一改名以命中 EPG。
+NAME_ALIAS = {'CHC电影': 'CHC影迷电影'}
+
+def alias_extinf(s):
+    for old, new in NAME_ALIAS.items():
+        if old not in s: continue
+        s = s.replace(f'tvg-id="{old}"', f'tvg-id="{new}"')
+        s = s.replace(f'tvg-name="{old}"', f'tvg-name="{new}"')
+        s = s.replace(f'tvlogo/{old}.png', f'tvlogo/{new}.png')
+        s = re.sub(r',' + re.escape(old) + r'$', ',' + new, s)
+    return s
+
 # 2026-12-11 全量实测确认不可播，永久剔除（归一化时生效）。
 # my9.ltd 302 到 migu 签名链，签名绑定上游出口 IP，客户端拿到 661；
 # miguvideo 两站签名过期返 403/605；rtp/gslb 两条返 502/403。
@@ -100,8 +113,8 @@ def norm_m3u(path):
                 pass
             m = re.search(r'group-title="([^"]*)"', l)
             nm = re.search(r'tvg-name="([^"]*)"', l)
-            pending = (nm.group(1) if nm else l.rsplit(',',1)[-1].strip(),
-                       m.group(1) if m else '', l)
+            nm_val = alias_extinf(nm.group(1) if nm else l.rsplit(',',1)[-1].strip())
+            pending = (nm_val, m.group(1) if m else '', alias_extinf(l))
         elif pending is not None and l and not l.startswith('#'):
             entries.append([pending[0], pending[1], l.strip(), pending[2]])
             pending = None
@@ -152,7 +165,7 @@ def norm_txt(path):
             cur = c; continue
         if ',' in l and cur:
             n, u = l.split(',', 1)
-            rows.append((n.strip(), cur, u.strip()))
+            rows.append((NAME_ALIAS.get(n.strip(), n.strip()), cur, u.strip()))
     rows = dedupe(rows)
     out = []
     for c in cats:
