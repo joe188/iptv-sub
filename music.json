@@ -19,6 +19,11 @@
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
     },
     {
+      "name": "fish",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
+    },
+    {
       "name": "flower",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
@@ -42,11 +47,6 @@
       "name": "huibq",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
-    },
-    {
-      "name": "HYW",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
     },
     {
       "name": "杰翔聚合",
