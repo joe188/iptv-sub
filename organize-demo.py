@@ -133,7 +133,7 @@ SPECIAL = {
     "CGTN":"📺央视频道","CGTN法语":"📺央视频道","CGTN纪录":"📺央视频道",
     "CGTN西语":"📺央视频道","CGTN阿语":"📺央视频道",
     "东方卫视4K":"📡卫视频道","TVBS亚洲":"🌊港·澳·台","东森超视":"🌊港·澳·台",
-    "人间卫视":"🌊港·澳·台","CHC电影":"💰央视付费频道",
+    "人间卫视":"🌊港·澳·台","CHC影迷电影":"💰央视付费频道",
     "兵器科技":"💰央视付费频道","女性时尚":"💰央视付费频道","电视指南":"💰央视付费频道",
     "音乐现场":"🎵音乐频道","风云足球":"🏀体育频道","长影频道":"🎬电影频道",
     "梨园":"🏛经典剧场","中国蓝新闻":"☘️浙江频道",
@@ -152,7 +152,7 @@ DROP_EXACT = {
 def classify(name):
     if name in DROP_EXACT: return ("DROP", "点播/影视剧")
     if re.match(r"^\d{4}年春晚$", name): return ("DROP", "春晚点播")
-    if "电影" in name and name not in ("CHC电影",) and "长影频道" not in name:
+    if "电影" in name and name not in ("CHC影迷电影", "CHC电影") and "长影频道" not in name:
         return ("DROP", "电影点播")
     if name in SPECIAL: return (SPECIAL[name], "特殊映射")
     if name.startswith("CCTV") or name.startswith("CGTN"):

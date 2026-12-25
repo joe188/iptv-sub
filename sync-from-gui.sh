@@ -211,6 +211,16 @@ for ln in open(src, encoding="utf-8", errors="replace"):
     out.append(ln)
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
+# 频道名规范化与 normalize-groups.py 的 NAME_ALIAS 保持一致：EPG 用「CHC影迷电影」
+python3 - "$REPO_DIR/result.txt" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+n = s.count("CHC电影,")
+if n:
+    open(p, "w", encoding="utf-8").write(s.replace("CHC电影,", "CHC影迷电影,"))
+    print(f"txt 频道名规范化: CHC电影 -> CHC影迷电影 ({n} 条)")
+PY
 
 
 cd "$REPO_DIR"
