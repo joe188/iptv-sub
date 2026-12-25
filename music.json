@@ -1,13 +1,8 @@
 {
   "source": "pdone/lx-music-source",
   "updated": "2026-12-25",
-  "count": 18,
+  "count": 15,
   "sources": [
-    {
-      "name": "长青SVIP",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
-    },
     {
       "name": "doubao",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js",
@@ -22,16 +17,6 @@
       "name": "fish",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
-    },
-    {
-      "name": "flower",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
-    },
-    {
-      "name": "野草",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
     },
     {
       "name": "helloworld",
