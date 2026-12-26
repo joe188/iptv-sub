@@ -68,6 +68,9 @@ DEAD_PATTERNS = [
     # 2026-12-24 用户实测：CHC家庭影院名下的 hls/16 实际播风云音乐（上游编号漂移），
     # 精确剔除该编号，同域其他正常线路保留。
     r'113\.195\.172\.192:1808/hls/16/index\.m3u8',
+    # 2026-12-26 用户实测：CHC动作电影名下的 chcdz.m3u8 实播医药广告（明慕金丹 400-788-3916），
+    # 同域其他频道线路正常，精确剔除该路径。
+    r'198\.204\.228\.26/live/chcdz\.m3u8',
 ]
 def is_dead(u):
     return any(re.search(p, u, re.I) for p in DEAD_PATTERNS)
