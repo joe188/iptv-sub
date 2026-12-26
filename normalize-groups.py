@@ -80,6 +80,13 @@ DEAD_GROUPS = {'电视剧', '游戏频道', '综艺频道'}
 def is_dead_group(g):
     return (g or '').strip() in DEAD_GROUPS
 
+# 付费频道组内把 CHC 全系排在一起，顺序固定：CHC影迷电影 → CHC动作电影 → CHC家庭影院
+CHC_ORDER = {'CHC影迷电影': 0, 'CHC动作电影': 1, 'CHC家庭影院': 2}
+def chc_order(name):
+    if (name or '').startswith('CHC'):
+        return (0, CHC_ORDER.get(name, 99))
+    return (1, 0)
+
 def canon(g, name=''):
     for kw, std in NAME_RULES:
         if kw.lower() in (name or '').lower(): return std
@@ -143,7 +150,8 @@ def norm_m3u(path):
     # 更新时间组置顶，其余按原出现顺序；央视频道组内按台号数字排序
     key = lambda e: (0 if e[1]=='🕘️更新时间' else 1,
                      order.index(e[1]),
-                     cctv_order(e[0]) if e[1] == '📺央视频道' else (0, 0, 0, ''))
+                     cctv_order(e[0]) if e[1] == '📺央视频道' else
+                     chc_order(e[0]) if e[1] == '💰央视付费频道' else (0, 0, 0, ''))
     entries.sort(key=key)
     seen = set(); counts = {}; out = [head]
     for n, g, u, raw in entries:
