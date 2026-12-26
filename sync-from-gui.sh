@@ -211,15 +211,22 @@ for ln in open(src, encoding="utf-8", errors="replace"):
     out.append(ln)
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
-# 频道名规范化与 normalize-groups.py 的 NAME_ALIAS 保持一致：EPG 用「CHC影迷电影」
+# 频道名规范化与 normalize-groups.py 的 NAME_ALIAS / URL_NAME_OVERRIDE 保持一致
 python3 - "$REPO_DIR/result.txt" <<'PY'
 import sys
 p = sys.argv[1]
 s = open(p, encoding="utf-8").read()
 n = s.count("CHC电影,")
 if n:
-    open(p, "w", encoding="utf-8").write(s.replace("CHC电影,", "CHC影迷电影,"))
-    print(f"txt 频道名规范化: CHC电影 -> CHC影迷电影 ({n} 条)")
+    s = s.replace("CHC电影,", "CHC影迷电影,")
+old = "CHC影迷电影,http://113.195.172.192:1808/hls/14/index.m3u8"
+new = "CHC家庭影院,http://113.195.172.192:1808/hls/14/index.m3u8"
+m = s.count(old)
+if m:
+    s = s.replace(old, new)
+if n or m:
+    open(p, "w", encoding="utf-8").write(s)
+    print(f"txt 频道名规范化: CHC电影->CHC影迷电影 ({n} 条), hls/14->CHC家庭影院 ({m} 条)")
 PY
 
 

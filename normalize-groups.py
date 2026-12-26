@@ -48,14 +48,23 @@ NAME_RULES = [('CHC', '💰央视付费频道'), ('NBA', NBA_GROUP)]
 # 「CHC影迷电影」，不改名会导致播放端显示「没有可用的节目信息」。统一改名以命中 EPG。
 NAME_ALIAS = {'CHC电影': 'CHC影迷电影'}
 
+def rename_extinf(s, old, new):
+    s = s.replace(f'tvg-id="{old}"', f'tvg-id="{new}"')
+    s = s.replace(f'tvg-name="{old}"', f'tvg-name="{new}"')
+    s = s.replace(f'tvlogo/{old}.png', f'tvlogo/{new}.png')
+    return re.sub(r',' + re.escape(old) + r'$', ',' + new, s)
+
 def alias_extinf(s):
     for old, new in NAME_ALIAS.items():
-        if old not in s: continue
-        s = s.replace(f'tvg-id="{old}"', f'tvg-id="{new}"')
-        s = s.replace(f'tvg-name="{old}"', f'tvg-name="{new}"')
-        s = s.replace(f'tvlogo/{old}.png', f'tvlogo/{new}.png')
-        s = re.sub(r',' + re.escape(old) + r'$', ',' + new, s)
+        if old in s:
+            s = rename_extinf(s, old, new)
     return s
+
+# 实测频道归属校正：按精确 URL 覆盖频道名（优先级高于上游 tvg-name）。
+# 2026-12-26 用户确认：hls/14 实际播 CHC家庭影院，不是 CHC影迷电影。
+URL_NAME_OVERRIDE = {
+    'http://113.195.172.192:1808/hls/14/index.m3u8': 'CHC家庭影院',
+}
 
 # 2026-12-11 全量实测确认不可播，永久剔除（归一化时生效）。
 # my9.ltd 302 到 migu 签名链，签名绑定上游出口 IP，客户端拿到 661；
@@ -126,7 +135,13 @@ def norm_m3u(path):
             nm_val = alias_extinf(nm.group(1) if nm else l.rsplit(',',1)[-1].strip())
             pending = (nm_val, m.group(1) if m else '', alias_extinf(l))
         elif pending is not None and l and not l.startswith('#'):
-            entries.append([pending[0], pending[1], l.strip(), pending[2]])
+            u = l.strip()
+            n, g, raw = pending
+            real = URL_NAME_OVERRIDE.get(u)
+            if real and real != n:
+                raw = rename_extinf(raw, n, real)
+                n = real
+            entries.append([n, g, u, raw])
             pending = None
     # 同目录 nba.m3u 作为补充条目并入；自身归一化时不重复并入。
     # 追加在主列表之后，重复 (名称,URL) 会被主列表先占位，央视线路仍留在央视频道组。

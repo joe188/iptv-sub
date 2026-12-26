@@ -161,7 +161,7 @@ CGTN阿语,https://0472.org/hls/cgtna.m3u8?3.24.160:5140
 高尔夫网球,http://60.30.67.44:8834/rtp/225.1.2.169:5002
 高尔夫网球,http://60.30.67.45:8834/rtp/225.1.2.169:5002
 CHC影迷电影,http://bobohome.ignorelist.com:20247/migu?id=952383261
-CHC影迷电影,http://113.195.172.192:1808/hls/14/index.m3u8
+CHC家庭影院,http://113.195.172.192:1808/hls/14/index.m3u8
 CHC影迷电影,http://112.92.129.96:9898/hls/53/index.m3u8
 CHC影迷电影,http://330459.xyz:8188/rtp/225.1.1.214:5002
 CHC影迷电影,http://shangkeyou.9966.org:4001/rtp/239.253.254.154:8000
