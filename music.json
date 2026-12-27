@@ -1,12 +1,47 @@
 {
   "source": "pdone/lx-music-source",
-  "updated": "2026-12-27",
-  "count": 5,
+  "updated": "2026-12-28",
+  "count": 19,
   "sources": [
+    {
+      "name": "allinone",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js"
+    },
     {
       "name": "changqing",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
+    },
+    {
+      "name": "doubao",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js"
+    },
+    {
+      "name": "feichangdao",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
+    },
+    {
+      "name": "fish",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
+    },
+    {
+      "name": "flower",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
+    },
+    {
+      "name": "grass",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
+    },
+    {
+      "name": "helloworld",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js"
     },
     {
       "name": "huanyin",
@@ -14,9 +49,24 @@
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
     },
     {
+      "name": "huibq",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
+    },
+    {
       "name": "hyw",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
+    },
+    {
+      "name": "jiexiang",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js"
+    },
+    {
+      "name": "juhe",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
     },
     {
       "name": "全豆要",
@@ -27,6 +77,26 @@
       "name": "qingliang",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+    },
+    {
+      "name": "suyin",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
+    },
+    {
+      "name": "xinghai",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
+    },
+    {
+      "name": "xinglan",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
+    },
+    {
+      "name": "yuningxi",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
     }
   ]
 }
