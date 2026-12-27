@@ -1,17 +1,22 @@
 {
   "source": "pdone/lx-music-source",
   "updated": "2026-12-27",
-  "count": 7,
+  "count": 5,
   "sources": [
     {
-      "name": "huibq",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
+      "name": "changqing",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
     },
     {
-      "name": "juhe",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
+      "name": "huanyin",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
+    },
+    {
+      "name": "hyw",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
     },
     {
       "name": "全豆要",
@@ -22,21 +27,6 @@
       "name": "qingliang",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
-    },
-    {
-      "name": "溯音",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
-    },
-    {
-      "name": "星海",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
-    },
-    {
-      "name": "玉宁熙Pro",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
     }
   ]
 }
