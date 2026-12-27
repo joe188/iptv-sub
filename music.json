@@ -1,17 +1,12 @@
 {
   "source": "pdone/lx-music-source",
-  "updated": "2026-12-26",
-  "count": 8,
+  "updated": "2026-12-27",
+  "count": 7,
   "sources": [
     {
-      "name": "huanyin",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
-    },
-    {
-      "name": "hyw",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
+      "name": "huibq",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
     },
     {
       "name": "juhe",
@@ -24,6 +19,11 @@
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js"
     },
     {
+      "name": "qingliang",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+    },
+    {
       "name": "溯音",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
@@ -32,11 +32,6 @@
       "name": "星海",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
-    },
-    {
-      "name": "xinglan",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
     },
     {
       "name": "玉宁熙Pro",
