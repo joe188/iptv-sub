@@ -4,14 +4,14 @@
   "count": 8,
   "sources": [
     {
-      "name": "feichangdao",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
+      "name": "hyw",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
     },
     {
-      "name": "helloworld",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js"
+      "name": "jiexiang",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js"
     },
     {
       "name": "juhe",
