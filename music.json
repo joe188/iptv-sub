@@ -1,17 +1,12 @@
 {
   "source": "pdone/lx-music-source",
   "updated": "2026-12-28",
-  "count": 10,
+  "count": 8,
   "sources": [
     {
       "name": "feichangdao",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
-    },
-    {
-      "name": "grass",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
     },
     {
       "name": "helloworld",
@@ -47,11 +42,6 @@
       "name": "xinglan",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
-    },
-    {
-      "name": "yuningxi",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
     }
   ]
 }
