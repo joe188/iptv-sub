@@ -118,6 +118,12 @@ DEAD_PATTERNS = [
     r'110\.72\.84\.47:808/hls/14',
     r'124\.228\.160\.3:9901/tsfile/live/0016_1',
     r'cdnbarinas\.tvzamora\.com/tnthd/index\.m3u8',
+    # 2026-12-30 同步回退复测：116.147.152.61:9000 全站返回「比热容实验控制台」HTML，
+    # 8.134.101.151/anduo 返回空体，hrtv 两条连续三轮超时；按精确路径/端口剔除。
+    r'116\.147\.152\.61:9000',
+    r'8\.134\.101\.151/anduo',
+    r'hrtv\.118138\.xyz/hr/VFZC5peg57q_5paw6Ze7\.m3u8',
+    r'hrtv\.118138\.xyz/hr/5piO54\-g5Y\-w\.m3u8',
 ]
 def is_dead(u):
     return any(re.search(p, u, re.I) for p in DEAD_PATTERNS)
