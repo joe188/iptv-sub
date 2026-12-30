@@ -37,3 +37,6 @@ event\.pull\.hebtv\.com
 8\.134\.101\.151/anduo
 hrtv\.118138\.xyz/hr/VFZC5peg57q_5paw6Ze7\.m3u8
 hrtv\.118138\.xyz/hr/5piO54\-g5Y\-w\.m3u8
+
+# 自动学习新增
+116\.147\.152\.61
