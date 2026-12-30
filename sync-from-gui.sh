@@ -103,41 +103,79 @@ assert isinstance(d.get('urls'),list) and len(d['urls'])>=5
 assert all(isinstance(x,dict) and x.get('url') and x.get('name') for x in d['urls'])
 " "$TV_TMP" 2>/dev/null; then
     mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
-    # 上游偶发把 raw.githubusercontent.com 写成 // 或 https:/ ，本地镜像顺手修正
+    # 上游每次覆盖整份文件，夹杂 HTML 导航页/JPEG/404/坏 JSON。
+    # 这里统一做真实质量门禁：并发实测每条 URL，只保留 HTTP 200 + 可解析 JSON +
+    # 含非空 urls/sites 的线路，再注入本地已实测通过的补充线路。
     TV_FIXED=$(python3 - "$REPO_DIR/tvboxmuti.json" <<'PY'
-import json, sys
+import json, sys, re, ssl, urllib.request, urllib.parse, concurrent.futures
 p = sys.argv[1]
+ctx = ssl._create_unverified_context()
+UA = {'User-Agent': 'Mozilla/5.0'}
 d = json.load(open(p))
-n = 0
+urls = []
 for x in d['urls']:
     u = x.get('url', '')
     v = u.replace('raw.githubusercontent.com//', 'raw.githubusercontent.com/') \
          .replace('https:/raw.githubusercontent.com', 'https://raw.githubusercontent.com')
-    if v != u:
-        x['url'] = v
-        n += 1
-# 上游每次覆盖整份文件，这里把本地验证过的补充线路重新注入，避免手加的源被冲掉。
-# 2026-12-13 实测有效：欧歌(真TVBox JSON)、Lightconer 多仓订阅、月光宝盒、多多duo。
+    x['url'] = v
+    urls.append(x)
+
+def enc(u):
+    q = urllib.parse.urlsplit(u)
+    return urllib.parse.urlunsplit((q.scheme, q.netloc.encode('idna').decode('ascii'),
+                                    urllib.parse.quote(q.path, safe='/%'), q.query, q.fragment))
+
+def parse_cfg(t):
+    t = t.lstrip('\ufeff \t\r\n')
+    t = '\n'.join(l for l in t.splitlines() if not l.lstrip().startswith('//'))
+    for cand in (t, re.sub(r',\s*([}\]])', r'\1', t)):
+        try: return json.loads(cand)
+        except Exception: pass
+    return None
+
+def valid(x):
+    u = x['url']
+    for cu in (u, 'https://gh-proxy.com/' + u) if 'raw.githubusercontent.com' in u else (u,):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(enc(cu), headers=UA), timeout=10, context=ctx) as r:
+                if r.status != 200: continue
+                b = r.read(200000)
+            j = parse_cfg(b.decode('utf-8', 'replace'))
+            if isinstance(j, dict) and len(j.get('urls', j.get('sites', []))) > 0:
+                return True
+        except Exception:
+            pass
+    return False
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+    keep = list(ex.map(valid, urls))
+good = [x for x, ok in zip(urls, keep) if ok]
+dropped = len(urls) - len(good)
+
+# 2026-12-30 实测通过的补充线路；上游覆盖后重新注入，避免手工精选被冲掉。
 EXTRA = [
     {"name": "欧歌 #28", "url": "https://play.iptv365.org/欧歌/api.json"},
-    {"name": "Lightconer多仓 #29", "url": "https://gh.catmak.name/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"},
     {"name": "月光宝盒多仓 #30", "url": "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc.json"},
     {"name": "多多多仓 #31", "url": "https://jihulab.com/duomv/apps/-/raw/main/duo.json"},
+    {"name": "影视仓多仓聚合 #35", "url": "https://pettryi.github.io/yingshicang/multi.json"},
+    {"name": "dte2mdj多仓订阅 #36", "url": "https://raw.githubusercontent.com/dte2mdj/tvbox-ysc-config/main/output/多仓订阅.json"},
+    {"name": "Lightconer多仓订阅 #38", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"},
+    {"name": "香雅情直连 #39", "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"},
 ]
-have = {x.get('url') for x in d['urls']}
+have = {x['url'] for x in good}
 added = 0
 for e in EXTRA:
     if e['url'] not in have:
-        d['urls'].append(e); added += 1
-if added or n:
-    open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-print(f'{n} {added}')
+        good.append(e); added += 1
+d['urls'] = good
+open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+print(f'{dropped} {added}')
 PY
 )
-    TV_FIX_SLASH=$(echo "$TV_FIXED" | awk '{print $1}')
+    TV_DROPPED=$(echo "$TV_FIXED" | awk '{print $1}')
     TV_FIX_ADDED=$(echo "$TV_FIXED" | awk '{print $2}')
-    [ "${TV_FIX_SLASH:-0}" -gt 0 ] && log "TVBox: 修正 $TV_FIX_SLASH 条上游 URL 斜杠笔误"
-    [ "${TV_FIX_ADDED:-0}" -gt 0 ] && log "TVBox: 重新注入 $TV_FIX_ADDED 条本地补充线路"
+    [ "${TV_DROPPED:-0}" -gt 0 ] && log "TVBox: 质量门禁剔除 $TV_DROPPED 条失效/非JSON线路"
+    [ "${TV_FIX_ADDED:-0}" -gt 0 ] && log "TVBox: 重新注入 $TV_FIX_ADDED 条本地实测补充线路"
     log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路 (源: $TV_M)"
     break
   fi
@@ -197,12 +235,16 @@ generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"/yy/\d+",
 white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
          r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]
 from urllib.parse import urlparse
+import importlib.util, os
+spec = importlib.util.spec_from_file_location('ng', os.path.join(os.path.dirname(dst), 'normalize-groups.py'))
+ng = importlib.util.module_from_spec(spec); spec.loader.exec_module(ng)
 out = []
 for ln in open(src, encoding="utf-8", errors="replace"):
     m = re.search(r'https?://\S+', ln)
     if not m:
         out.append(ln); continue
     url = m.group(0)
+    if ng.is_dead(url): continue
     host = urlparse(url).hostname or ""
     if any(re.search(p, host, re.I) for p in white):
         out.append(ln); continue

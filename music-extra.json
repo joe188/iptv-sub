@@ -1,6 +1,6 @@
 {
   "source": "全网精选（非 GitHub 单仓 + 云更新聚合源）",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "note": "独立于 refresh-music.py 管理的 pdone 单仓列表；本文件为手工精选的补充源，不会被自动刷新覆盖。入选标准：HTTP 200 + 完整下载 + UTF-8 可解码 + node --check 语法通过。仅看 HTTP 200/关键字不够，已剔除语法错误的落雪云源。",
   "sources": [
     {
@@ -31,13 +31,31 @@
       "name": "Dialen音源（实测验真）",
       "raw": "https://raw.githubusercontent.com/dialen2/lx-music-source/main/lx-source.js",
       "mirror": "",
-      "desc": "2026-12-23 v1.0.14；五平台多线回退+链接验真，不写死密钥；37.9KB JS 语法通过。"
+      "desc": "2026-12-28 v1.0.16；五平台多线回退+链接验真+汽水兜底，不写死密钥；raw 在线自动更新，41.9KB JS 语法通过。"
     },
     {
       "name": "六源合一（hebijunge）",
-      "raw": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/lx.plugin.js",
-      "mirror": "",
-      "desc": "官方五源+改版汽水源 qs 合一，280KB JS 语法通过；同仓另提供 MusicFree/Ceru/Baka 订阅。"
+      "raw": "https://cdn.jsdelivr.net/gh/hebijunge/musicfree-plugins@master/plugins/lx.plugin.js",
+      "mirror": "https://fastly.jsdelivr.net/gh/hebijunge/musicfree-plugins@master/plugins/lx.plugin.js",
+      "desc": "官方五源+改版汽水源 qs 合一，284KB JS 语法通过；raw.githubusercontent 404 后切换 jsDelivr 稳定 CDN。"
+    },
+    {
+      "name": "聚合源 juhe.js（liuyunss 每日实测）",
+      "raw": "https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/juhe.js",
+      "mirror": "https://testingcf.jsdelivr.net/gh/liuyunss/LX-source@master/juhe.js",
+      "desc": "四源合一·五平台，上游 GitHub Actions 每日模拟 LX Music 真实取链检测，819KB JS 语法通过。"
+    },
+    {
+      "name": "K×H 源（liuyunss 每日实测）",
+      "raw": "https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/kh.js",
+      "mirror": "https://testingcf.jsdelivr.net/gh/liuyunss/LX-source@master/kh.js",
+      "desc": "网易高音质 hires/master，上游每日实测可用，68KB JS 语法通过。"
+    },
+    {
+      "name": "星尘源（liuyunss 每日实测）",
+      "raw": "https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/xingchen.js",
+      "mirror": "https://testingcf.jsdelivr.net/gh/liuyunss/LX-source@master/xingchen.js",
+      "desc": "五平台多路竞速，上游每日实测可用，76KB JS 语法通过。"
     }
   ]
 }
