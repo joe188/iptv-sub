@@ -117,6 +117,30 @@ def safe_url(u):
         return None
 
 
+def parse_json_loose(text):
+    """容错解析：尾逗号/注释/字符串内裸控制字符/多个 JSON 对象拼接。"""
+    s = clean_json(text)
+    try:
+        return json.loads(s)
+    except Exception:
+        pass
+    # 字符串内的未转义控制字符（\r \n \t 等）替换为空格，位置关系不变
+    s2 = "".join(" " if ch < " " else ch for ch in s)
+    try:
+        return json.loads(s2)
+    except Exception:
+        pass
+    # 多对象/前后杂文本：从首个 { 开始解第一个完整对象
+    i = s2.find("{")
+    if i >= 0:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(s2, i)
+            return obj
+        except Exception:
+            pass
+    raise ValueError("not json")
+
+
 def fetch_json(url, timeout, retries=2):
     u = safe_url(url)
     if not u:
@@ -136,7 +160,7 @@ def fetch_json(url, timeout, retries=2):
                     continue
             if text is None:
                 return None, u, "decode failed"
-            obj = json.loads(clean_json(text))
+            obj = parse_json_loose(text)
             if not isinstance(obj, dict):
                 return None, u, "not json object"
             return obj, u, None
@@ -239,6 +263,8 @@ def main():
     ap.add_argument("--pick-limit", type=int, default=500,
                     help="精选配置最多保留的站点数，默认 500（0 表示不限）")
     ap.add_argument("--pretty", action="store_true", help="输出缩进格式（默认压缩为单行，避免浏览器渲染卡死）")
+    ap.add_argument("--merge-prev", action="store_true",
+                    help="与上轮输出合并，保留本次源头临时失败而丢失的站点")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -388,6 +414,33 @@ def main():
             cfg["parses"] = parses_out
         return cfg
 
+    out_p = args.output if os.path.isabs(args.output) else os.path.join(d, args.output)
+    pick_p = os.path.join(os.path.dirname(out_p), "tvbox-sites-pick.json")
+    rep_p = args.report if os.path.isabs(args.report) else os.path.join(d, args.report)
+
+    # --merge-prev：保留上轮结果里本次源头临时失败而丢失的站点，避免数量塌陷
+    kept_prev = 0
+    if args.merge_prev and os.path.exists(out_p):
+        try:
+            prev_cfg = json.load(open(out_p, encoding="utf-8"))
+            have = {s.get("key") for s in ordered}
+            for s in prev_cfg.get("sites", []):
+                if isinstance(s, dict) and s.get("key") not in have:
+                    ordered.append(s)
+                    have.add(s.get("key"))
+                    kept_prev += 1
+            if os.path.exists(pick_p):
+                prev_pick = json.load(open(pick_p, encoding="utf-8"))
+                pk_have = {s.get("key") for s in picked}
+                for s in prev_pick.get("sites", []):
+                    if args.pick_limit > 0 and len(picked) >= args.pick_limit:
+                        break
+                    if isinstance(s, dict) and s.get("key") not in pk_have:
+                        picked.append(s)
+                        pk_have.add(s.get("key"))
+        except Exception:
+            pass
+
     merged = build_config(ordered)
     pick_cfg = build_config(picked)
 
@@ -407,6 +460,7 @@ def main():
         "login_filtered": login_filtered,
         "lives": len(lives_out),
         "parses": len(parses_out),
+        "kept_prev": kept_prev,
         "failures": failures,
         "top_shared": [
             {"name": r["site"].get("name"), "api": r["site"].get("api"),
@@ -416,9 +470,6 @@ def main():
     }
 
     if not args.dry_run:
-        out_p = args.output if os.path.isabs(args.output) else os.path.join(d, args.output)
-        pick_p = os.path.join(os.path.dirname(out_p), "tvbox-sites-pick.json")
-        rep_p = args.report if os.path.isabs(args.report) else os.path.join(d, args.report)
         kw = {"ensure_ascii": False, "indent": 2} if args.pretty else {
             "ensure_ascii": False, "separators": (",", ":")}
         with open(out_p, "w", encoding="utf-8") as f:

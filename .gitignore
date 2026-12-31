@@ -9,3 +9,4 @@ __pycache__/
 .music-ts
 .blacklist-ts
 .tvbox-sites-ts
+.live-backup-ts

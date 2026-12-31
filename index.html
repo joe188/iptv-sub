@@ -74,6 +74,11 @@
     </div>
     <p class="note" style="margin-top:6px">精简 m3u 只保留央视/卫视/电影/体育等主流频道（约 370 条），剔除县级地方台，FreeBox 等客户端加载更快。</p>
     <div class="urlbox" style="margin-top:10px">
+      <div class="url" id="backupM3uUrl">https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/live-backup.m3u</div>
+      <button class="ghost" id="copyBackupM3u">复制备用 m3u</button>
+    </div>
+    <p class="note" style="margin-top:6px">备用线路 m3u：从公开直播源实测可播、且与主列表同名的备用线路（央视/卫视全覆盖，约 300 条），主列表某路失效时可在播放器里快速切换到备用线路。</p>
+    <div class="urlbox" style="margin-top:10px">
       <div class="url" id="vodM3uUrl">https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/result-vod.m3u</div>
       <button class="ghost" id="copyVodM3u">复制点播清单</button>
     </div>
@@ -240,6 +245,7 @@
   document.getElementById('copyTxt').onclick = function(){ copy(txt, this); };
   document.getElementById('copyFastM3u').onclick = function(){ copy(document.getElementById('fastM3uUrl').textContent, this); };
   document.getElementById('copyLiteM3u').onclick = function(){ copy(document.getElementById('liteM3uUrl').textContent, this); };
+  document.getElementById('copyBackupM3u').onclick = function(){ copy(document.getElementById('backupM3uUrl').textContent, this); };
   document.getElementById('copyVodM3u').onclick = function(){ copy(document.getElementById('vodM3uUrl').textContent, this); };
 
   if(isFile) return;

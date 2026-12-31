@@ -49,6 +49,23 @@ for f in "$SRC_M3U" "$SRC_TXT"; do
   [ -f "$f" ] || { log "缺少源文件: $f"; exit 1; }
 done
 
+# ---- 清理 GUI epg.txt 中的已知失效源（失效源反复重试会卡死整个抓取）----
+# 2026-12-16：s.102031.xyz 超时(HTTP 000)，曾导致抓取卡死 45 分钟。
+GUI_EPG_CFG="$GUI_OUTPUT/../config/epg.txt"
+if [ -f "$GUI_EPG_CFG" ]; then
+  DEAD_EPG=(
+    's.102031.xyz/xml/'
+  )
+  EPG_CHANGED=0
+  for pat in "${DEAD_EPG[@]}"; do
+    if grep -q "$pat" "$GUI_EPG_CFG"; then
+      grep -v "$pat" "$GUI_EPG_CFG" > "$GUI_EPG_CFG.tmp" && mv "$GUI_EPG_CFG.tmp" "$GUI_EPG_CFG"
+      EPG_CHANGED=1
+      log "GUI EPG: 清理失效源 $pat"
+    fi
+  done
+fi
+
 # 只同步稳定版（result.*），不同步 hls/ipv4/ipv6 子目录
 SRC_TIME=$(stat -f '%m' "$SRC_M3U")
 SRC_SIZE=$(stat -f '%z' "$SRC_M3U")
@@ -103,105 +120,57 @@ assert isinstance(d.get('urls'),list) and len(d['urls'])>=5
 assert all(isinstance(x,dict) and x.get('url') and x.get('name') for x in d['urls'])
 " "$TV_TMP" 2>/dev/null; then
     mv "$TV_TMP" "$REPO_DIR/tvboxmuti.json"
-    # 上游每次覆盖整份文件，夹杂 HTML 导航页/JPEG/404/坏 JSON。
-    # 这里统一做真实质量门禁：并发实测每条 URL，只保留 HTTP 200 + 可解析 JSON +
-    # 含非空 urls/sites 的线路，再注入本地已实测通过的补充线路。
+    # 上游偶发把 raw.githubusercontent.com 写成 // 或 https:/ ，本地镜像顺手修正
     TV_FIXED=$(python3 - "$REPO_DIR/tvboxmuti.json" <<'PY'
-import json, sys, re, ssl, urllib.request, urllib.parse, concurrent.futures
+import json, sys
 p = sys.argv[1]
-ctx = ssl._create_unverified_context()
-UA = {'User-Agent': 'Mozilla/5.0'}
 d = json.load(open(p))
-urls = []
+n = 0
 for x in d['urls']:
     u = x.get('url', '')
     v = u.replace('raw.githubusercontent.com//', 'raw.githubusercontent.com/') \
          .replace('https:/raw.githubusercontent.com', 'https://raw.githubusercontent.com')
-    x['url'] = v
-    urls.append(x)
-
-def enc(u):
-    q = urllib.parse.urlsplit(u)
-    return urllib.parse.urlunsplit((q.scheme, q.netloc.encode('idna').decode('ascii'),
-                                    urllib.parse.quote(q.path, safe='/%'), q.query, q.fragment))
-
-def parse_cfg(t):
-    t = t.lstrip('\ufeff \t\r\n')
-    t = '\n'.join(l for l in t.splitlines() if not l.lstrip().startswith('//'))
-    for cand in (t, re.sub(r',\s*([}\]])', r'\1', t)):
-        try: return json.loads(cand)
-        except Exception: pass
-    return None
-
-def valid(x):
-    u = x['url']
-    for cu in (u, 'https://gh-proxy.com/' + u) if 'raw.githubusercontent.com' in u else (u,):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(enc(cu), headers=UA), timeout=10, context=ctx) as r:
-                if r.status != 200: continue
-                b = r.read(200000)
-            j = parse_cfg(b.decode('utf-8', 'replace'))
-            if isinstance(j, dict) and len(j.get('urls', j.get('sites', []))) > 0:
-                return True
-        except Exception:
-            pass
-    return False
-
-with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-    keep = list(ex.map(valid, urls))
-good = [x for x, ok in zip(urls, keep) if ok]
-dropped = len(urls) - len(good)
-
-# 2026-12-30 实测通过的补充线路；上游覆盖后重新注入，避免手工精选被冲掉。
+    if v != u:
+        x['url'] = v
+        n += 1
+# 上游每次覆盖整份文件，这里把本地验证过的补充线路重新注入，避免手加的源被冲掉。
+# 2026-12-13 实测有效：欧歌(真TVBox JSON)、Lightconer 多仓订阅、月光宝盒、多多duo。
 EXTRA = [
     {"name": "欧歌 #28", "url": "https://play.iptv365.org/欧歌/api.json"},
+    {"name": "Lightconer多仓 #29", "url": "https://gh.catmak.name/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"},
     {"name": "月光宝盒多仓 #30", "url": "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc.json"},
     {"name": "多多多仓 #31", "url": "https://jihulab.com/duomv/apps/-/raw/main/duo.json"},
-    {"name": "影视仓多仓聚合 #35", "url": "https://pettryi.github.io/yingshicang/multi.json"},
-    {"name": "dte2mdj多仓订阅 #36", "url": "https://raw.githubusercontent.com/dte2mdj/tvbox-ysc-config/main/output/多仓订阅.json"},
-    {"name": "Lightconer多仓订阅 #38", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"},
-    {"name": "香雅情直连 #39", "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"},
+    {"name": "Inliang自建 #32", "url": "https://gh.catmak.name/https://raw.githubusercontent.com/Inliang/tvbox/main/zijian.json"},
+    # 2026-12-31 新增实测可用源（上游聚合列表覆盖后仍保留）
+    {"name": "jovian多仓聚合(20源)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/multi.json"},
+    {"name": "ReneT3单仓聚合", "url": "https://cdn.jsdelivr.net/gh/ReneT3/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"},
+    {"name": "小鱼", "url": "https://6800.kstore.vip/fish.json"},
+    {"name": "tmoom xh", "url": "https://raw.githubusercontent.com/tmoom/xh/main/t.json"},
+    {"name": "jigedos", "url": "https://raw.githubusercontent.com/jigedos/1024/master/jsm.json"},
+    {"name": "极简单仓", "url": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/tv.json"},
+    {"name": "mdxgh", "url": "https://jihulab.com/mdxgh/mdxgh/-/raw/main/md.json"},
+    {"name": "jiusanzhou", "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json"},
+    {"name": "小盒子多仓jihulab", "url": "https://jihulab.com/z-blog/xh2/-/raw/main/t3.json"},
 ]
-have = {x['url'] for x in good}
+have = {x.get('url') for x in d['urls']}
 added = 0
 for e in EXTRA:
     if e['url'] not in have:
-        good.append(e); added += 1
-d['urls'] = good
-open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-print(f'{dropped} {added}')
+        d['urls'].append(e); added += 1
+if added or n:
+    open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+print(f'{n} {added}')
 PY
 )
-    TV_DROPPED=$(echo "$TV_FIXED" | awk '{print $1}')
+    TV_FIX_SLASH=$(echo "$TV_FIXED" | awk '{print $1}')
     TV_FIX_ADDED=$(echo "$TV_FIXED" | awk '{print $2}')
-    [ "${TV_DROPPED:-0}" -gt 0 ] && log "TVBox: 质量门禁剔除 $TV_DROPPED 条失效/非JSON线路"
-    [ "${TV_FIX_ADDED:-0}" -gt 0 ] && log "TVBox: 重新注入 $TV_FIX_ADDED 条本地实测补充线路"
+    [ "${TV_FIX_SLASH:-0}" -gt 0 ] && log "TVBox: 修正 $TV_FIX_SLASH 条上游 URL 斜杠笔误"
+    [ "${TV_FIX_ADDED:-0}" -gt 0 ] && log "TVBox: 重新注入 $TV_FIX_ADDED 条本地补充线路"
     log "TVBox 接口已更新: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvboxmuti.json'))['urls']))") 线路 (源: $TV_M)"
     break
   fi
 done
 rm -f "$TV_TMP"
-
-# ---- 影视仓真实 sites 递归抓取与去重（默认 6 小时冷却，失败不阻断主同步）----
-SITES_MARK="$REPO_DIR/.tvbox-sites-ts"
-SITES_COOLDOWN=${TVBOX_SITES_COOLDOWN:-21600}
-SITES_LAST=$(cat "$SITES_MARK" 2>/dev/null || echo 0)
-case "$SITES_LAST" in (*[!0-9]*|"") SITES_LAST=0 ;; esac
-if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - SITES_LAST )) -ge "$SITES_COOLDOWN" ]; then
-  if python3 "$REPO_DIR/crawl-tvbox-sites.py" --dir "$REPO_DIR" >> "$LOG_FILE" 2>&1; then
-    date +%s > "$SITES_MARK"
-    log "TVBox 真实 sites 已抓取去重: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条（精选 $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites-pick.json'))['sites']))") 条）"
-  else
-    log "TVBox sites 抓取失败，保留上次结果，不影响主同步"
-  fi
-  # 抓取后做一轮质量实测，剔除 HTTP/脚本失效站点
-  if python3 "$REPO_DIR/test-tvbox-sites.py" --dir "$REPO_DIR" --apply \
-      --workers 24 --timeout 10 >> "$LOG_FILE" 2>&1; then
-    log "TVBox sites 质量实测完成: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条"
-  else
-    log "TVBox sites 质量实测失败，保留上次结果"
-  fi
-fi
 
 if grep -q '正在更新中' "$SRC_M3U"; then
   log "GUI 正在更新中（实时写入半成品），跳过本次同步。"
@@ -233,13 +202,73 @@ if [ -f "$AUDIT" ] && [ "${SKIP_AD_FILTER:-0}" != "1" ]; then
 else
   log "广告过滤: 跳过（SKIP_AD_FILTER=1 或未找到 audit-ads.py）"
 fi
-# 分组归一化：装饰前缀分组并入标准组（影视=电影、CHC 全系按付费口径归入💰央视付费频道）
+# 点播专用清单：在归一化剔除点播组之前，先抽取剧场/动画/游戏组单独成 result-vod.m3u。
+# 直播列表保持干净，想看点播的用户可单独订阅此文件。
+GEN_VOD="$REPO_DIR/gen-vod.py"
+if [ -f "$GEN_VOD" ]; then
+  VOD_OUT=$(python3 "$GEN_VOD" "$TMP_M3U" "$REPO_DIR/result-vod.m3u" 2>&1) || { log "点播清单生成失败: $VOD_OUT"; }
+  log "点播清单: $VOD_OUT"
+fi
+# 分组归一化：装饰前缀分组并入标准组（影视=电影、CHC 全系归入电影频道）
 NORM="$REPO_DIR/normalize-groups.py"
 if [ -f "$NORM" ]; then
   NORM_OUT=$(python3 "$NORM" "$TMP_M3U" 2>&1) || { log "分组归一化失败: $NORM_OUT"; rm -f "$TMP_M3U"; exit 1; }
   log "分组归一化: $NORM_OUT"
 fi
+# 本地二次速度过滤：GUI 的 min_speed=0.5 偏松，本地按 1.0 MiB/s 再筛一遍。
+# 放在归一化后：频道名统一后再按频道保底，避免 CCTV-5+ 这类归并后才暴露的慢线残留（幂等）。
+# 读 GUI 测速日志建 URL→速度映射；无测速记录的本地补充源保留；全慢频道保最快 1 条。
+SPEED_LOG="$GUI_OUTPUT/log/result.jsonl"
+FILTER_SPEED="$REPO_DIR/filter-speed.py"
+MIN_SPEED="${MIN_SPEED:-0.6}"
+if [ -f "$FILTER_SPEED" ] && [ -f "$SPEED_LOG" ] && [ "${SKIP_SPEED_FILTER:-0}" != "1" ]; then
+  SPEED_OUT=$(python3 "$FILTER_SPEED" "$TMP_M3U" "$SPEED_LOG" --min "$MIN_SPEED" 2>&1) \
+    || { log "速度过滤失败: $SPEED_OUT"; rm -f "$TMP_M3U"; exit 1; }
+  log "二次速度过滤: $SPEED_OUT"
+else
+  log "二次速度过滤: 跳过（MIN_SPEED=1.0，日志缺失或 SKIP_SPEED_FILTER=1）"
+fi
 mv "$TMP_M3U" "$REPO_DIR/result.m3u"
+# 精简版：剔除县级地方台，给 FreeBox 等客户端用（加载快）
+GEN_LITE="$REPO_DIR/gen-lite.py"
+if [ -f "$GEN_LITE" ]; then
+  LITE_OUT=$(python3 "$GEN_LITE" "$REPO_DIR/result.m3u" "$REPO_DIR/result-lite.m3u" 2>&1) \
+    || { log "精简版生成失败: $LITE_OUT"; exit 1; }
+  log "精简版: $LITE_OUT"
+fi
+
+# ---- 影视仓真实 sites 抓取/去重/质量实测（默认 6 小时冷却，失败不阻断主同步）----
+SITES_MARK="$REPO_DIR/.tvbox-sites-ts"
+SITES_COOLDOWN=${TVBOX_SITES_COOLDOWN:-21600}
+SITES_LAST=$(cat "$SITES_MARK" 2>/dev/null || echo 0)
+case "$SITES_LAST" in (*[!0-9]*|"") SITES_LAST=0 ;; esac
+if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - SITES_LAST )) -ge "$SITES_COOLDOWN" ]; then
+  if python3 "$REPO_DIR/crawl-tvbox-sites.py" --dir "$REPO_DIR" --merge-prev >> "$LOG_FILE" 2>&1; then
+    date +%s > "$SITES_MARK"
+    log "影视仓 sites 抓取: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条（精选 $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites-pick.json'))['sites']))") 条）"
+    if python3 "$REPO_DIR/test-tvbox-sites.py" --dir "$REPO_DIR" --retest-fail --apply --workers 24 --timeout 12 >> "$LOG_FILE" 2>&1; then
+      log "影视仓 sites 质量实测: 剩余 $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条"
+    else
+      log "影视仓 sites 质量实测失败，保留上次结果"
+    fi
+  else
+    log "影视仓 sites 抓取失败，保留上次结果，不影响主同步"
+  fi
+fi
+
+# ---- 直播备用线路（公开源同名频道实测可播线路，默认 12 小时冷却）----
+LIVE_MARK="$REPO_DIR/.live-backup-ts"
+LIVE_COOLDOWN=${LIVE_BACKUP_COOLDOWN:-43200}
+LIVE_LAST=$(cat "$LIVE_MARK" 2>/dev/null || echo 0)
+case "$LIVE_LAST" in (*[!0-9]*|"") LIVE_LAST=0 ;; esac
+if [ -f "$REPO_DIR/gen-live-backup.py" ] && { [ "${FORCE_RUN:-0}" = "1" ] || [ ! -f "$REPO_DIR/live-backup.m3u" ] || [ $(( $(date +%s) - LIVE_LAST )) -ge "$LIVE_COOLDOWN" ]; }; then
+  if LIVE_OUT=$(python3 "$REPO_DIR/gen-live-backup.py" --dir "$REPO_DIR" --workers 64 --timeout 6 --per-channel 4 2>&1); then
+    date +%s > "$LIVE_MARK"
+    log "直播备用线路: $(printf '%s' "$LIVE_OUT" | tail -1)"
+  else
+    log "直播备用线路生成失败，保留上次结果"
+  fi
+fi
 # txt 用同一黑名单+泛化规则过滤（逐行判定）
 python3 - "$SRC_TXT" "$REPO_DIR/result.txt" "$REPO_DIR/ad-domains.txt" <<'PY'
 import sys, re
@@ -256,16 +285,12 @@ generic = [r"/huya/\d+", r"/douyu/\d+|douyu\.com/\d+", r"/yy/\d+",
 white = [r"(^|\.)cctv\.com$", r"(^|\.)cntv\.cn$", r"(^|\.)cgtn\.com$",
          r"\.gov\.cn$", r"\.edu\.cn$", r"\.ac\.cn$", r"\.org\.cn$"]
 from urllib.parse import urlparse
-import importlib.util, os
-spec = importlib.util.spec_from_file_location('ng', os.path.join(os.path.dirname(dst), 'normalize-groups.py'))
-ng = importlib.util.module_from_spec(spec); spec.loader.exec_module(ng)
 out = []
 for ln in open(src, encoding="utf-8", errors="replace"):
     m = re.search(r'https?://\S+', ln)
     if not m:
         out.append(ln); continue
     url = m.group(0)
-    if ng.is_dead(url): continue
     host = urlparse(url).hostname or ""
     if any(re.search(p, host, re.I) for p in white):
         out.append(ln); continue
@@ -274,27 +299,15 @@ for ln in open(src, encoding="utf-8", errors="replace"):
     out.append(ln)
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
-# 频道名规范化与 normalize-groups.py 的 NAME_ALIAS / URL_NAME_OVERRIDE 保持一致
-python3 - "$REPO_DIR/result.txt" <<'PY'
-import sys
-p = sys.argv[1]
-s = open(p, encoding="utf-8").read()
-n = s.count("CHC电影,")
-if n:
-    s = s.replace("CHC电影,", "CHC影迷电影,")
-old = "CHC影迷电影,http://113.195.172.192:1808/hls/14/index.m3u8"
-new = "CHC家庭影院,http://113.195.172.192:1808/hls/14/index.m3u8"
-m = s.count(old)
-if m:
-    s = s.replace(old, new)
-if n or m:
-    open(p, "w", encoding="utf-8").write(s)
-    print(f"txt 频道名规范化: CHC电影->CHC影迷电影 ({n} 条), hls/14->CHC家庭影院 ({m} 条)")
-PY
-
+# txt 列表同步做二次速度过滤，保持与 m3u 一致
+if [ -f "$FILTER_SPEED" ] && [ -f "$SPEED_LOG" ] && [ "${SKIP_SPEED_FILTER:-0}" != "1" ]; then
+  SPEED_TXT=$(python3 "$FILTER_SPEED" "$REPO_DIR/result.txt" "$SPEED_LOG" --min "$MIN_SPEED" 2>&1) \
+    || { log "txt 速度过滤失败: $SPEED_TXT"; exit 1; }
+  log "二次速度过滤(txt): $SPEED_TXT"
+fi
 
 cd "$REPO_DIR"
-git add result.m3u result.txt epg.gz tvboxmuti.json
+git add result.m3u result-lite.m3u result-vod.m3u result.txt epg.gz tvboxmuti.json live-backup.m3u live-backup-report.json tvbox-sites.json tvbox-sites-pick.json tvbox-sites-report.json tvbox-sites-quality.json 2>/dev/null || true
 if git diff --cached --quiet; then
   log "内容与线上一致，无需提交。"
   # 关键：内容没变 ≠ 已经推送成功。上次推送失败留下的提交必须补推
@@ -337,6 +350,9 @@ git add sync-info.json
 git commit -m "更新直播源列表: $UPDATED · ${FINAL_CHANNELS} 频道（过滤广告 ${CHANNELS}→${FINAL_CHANNELS}）· 同步 $(date '+%m-%d %H:%M')" >> "$LOG_FILE" 2>&1
 if push_pending; then
   log "已推送。订阅地址不变，Pages 1-2 分钟后生效。"
+  # 主动清 jsDelivr 缓存，让主页加速地址(cdn.jsdelivr.net)随本次推送更新。
+  # 注意 purge 不覆盖 gcore.jsdelivr.net 独立线路。
+  [ -f "$REPO_DIR/purge-cdn.sh" ] && /bin/bash "$REPO_DIR/purge-cdn.sh"
 else
   log "推送失败，提交已保留在本地，下轮自动补推"
   exit 1

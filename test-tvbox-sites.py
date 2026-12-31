@@ -207,12 +207,16 @@ def main():
     if args.retest_fail and os.path.exists(out_p):
         prev = json.load(open(out_p, encoding="utf-8"))
         prev_by_key = {r["key"]: r for r in prev["results"]}
-        # 只复测非确定性失败；423/404/语法错等直接维持 FAIL
-        sites = [s for s in cfg["sites"]
-                 if prev_by_key.get(s.get("key"), {}).get("status") == "FAIL"
-                 and not prev_by_key[s["key"]].get("definitive")]
+        # 复测非确定性失败 + 上一轮没有记录的新站点；423/404/语法错等确定性失败维持 FAIL
+        def _need(s):
+            p = prev_by_key.get(s.get("key"))
+            if p is None:
+                return True
+            return p.get("status") == "FAIL" and not p.get("definitive")
+        sites = [s for s in cfg["sites"] if _need(s)]
+        cfg_keys = {s.get("key") for s in cfg["sites"]}
         results = [r for r in prev["results"]
-                   if r["status"] != "FAIL" or r.get("definitive")]
+                   if r["key"] in cfg_keys and (r["status"] != "FAIL" or r.get("definitive"))]
     else:
         sites = cfg["sites"]
     t0 = time.monotonic()
