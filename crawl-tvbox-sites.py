@@ -194,6 +194,9 @@ def needs_cloud_or_login(site):
     api = str(site.get("api") or "")
     ext = site.get("ext")
     ext_s = ext if isinstance(ext, str) else json.dumps(ext, ensure_ascii=False)
+    # 所有 4K 站点均依赖网盘/云盘资源
+    if re.search(r"4k", name, re.I) or re.search(r"4k", api, re.I):
+        return "cloud_drive"
     if CLOUD_DRIVE_RE.search(name) or CLOUD_DRIVE_RE.search(api) or CLOUD_DRIVE_RE.search(ext_s):
         return "cloud_drive"
     if LOGIN_RE.search(name) or LOGIN_RE.search(ext_s) or LOCAL_CRED_RE.search(ext_s):

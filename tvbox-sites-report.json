@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31 09:30:38",
+  "generated_at": "2026-12-31 09:36:43",
   "root_entries": 18,
   "fetched_configs": 60,
   "failed_urls": 104,
   "raw_sites": 4516,
-  "dedup_sites": 4047,
+  "dedup_sites": 3954,
   "pick_sites": 500,
   "pick_min_hits": 2,
   "removed_duplicates": 8899,
@@ -901,6 +901,6 @@
     }
   ],
   "pick_limit": 500,
-  "cloud_drive_filtered": 358,
+  "cloud_drive_filtered": 451,
   "login_filtered": 111
 }
