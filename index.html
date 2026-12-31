@@ -150,12 +150,23 @@
       <button class="ghost" id="copyTvbox">复制接口</button>
     </div>
     <div class="urlbox" style="margin-top:10px">
-      <a class="btn ghost" id="dlTvbox" href="tvboxmuti.json" download>下载 tvboxmuti.json（聚合配置）</a>
+      <div class="url" id="tvboxPickUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/tvbox-sites-pick.json</div>
+      <button class="ghost" id="copyTvboxPick">复制精选</button>
+    </div>
+    <div class="urlbox" style="margin-top:10px">
+      <div class="url" id="tvboxSitesUrl">https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/tvbox-sites.json</div>
+      <button class="ghost" id="copyTvboxSites">复制全量</button>
+    </div>
+    <div class="urlbox" style="margin-top:10px">
+      <a class="btn ghost" id="dlTvbox" href="tvboxmuti.json" download>下载 tvboxmuti.json（多仓清单）</a>
+      <a class="btn ghost" href="tvbox-sites-report.json" target="_blank" rel="noopener">抓取去重报告</a>
     </div>
     <p class="note" style="margin-top:10px">
-      在 影视仓 / TVBox / OKPlayer 等盒子 App 的“设置 → 接口配置”里粘贴上面地址即可（聚合 15 路主流配置：心魔、饭太硬、欧歌、南风、高天流云等）。
-      本仓库每天 06:30 自动从 noimank/tvbox 同步最新版本；若打不开本站，可用镜像：
-      <code>https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/tvboxmuti.json</code>。
+      多仓清单里每个地址只是入口，真实接口藏在各自的 <code>sites</code> 中。
+      <code>tvbox-sites-pick.json</code>（跨多仓共现 ≥2 次、按共现频次取前 500 条的轻量精选单仓）与 <code>tvbox-sites.json</code>（全量去重单仓）由
+      <code>crawl-tvbox-sites.py</code> 自动递归抓取、清理注释/尾逗号、按接口+扩展去重并过滤导流站点后生成，每 6 小时刷新。
+      在 影视仓 / TVBox / OKPlayer 的“设置 → 接口配置”里粘贴单仓地址即可；若打不开本站，可用镜像：
+      <code>https://cdn.jsdelivr.net/gh/joe188/iptv-sub@main/tvbox-sites-pick.json</code>。
     </p>
   </section>
 
@@ -198,9 +209,17 @@
   document.getElementById('copyEpg').onclick = function(){ copy(epg, this); };
   var tvbox = isFile ? 'https://<用户名>.github.io/<仓库名>/tvboxmuti.json'
                      : new URL('tvboxmuti.json', location.href).href;
+  var tvboxPick = isFile ? 'https://<用户名>.github.io/<仓库名>/tvbox-sites-pick.json'
+                         : new URL('tvbox-sites-pick.json', location.href).href;
+  var tvboxSites = isFile ? 'https://<用户名>.github.io/<仓库名>/tvbox-sites.json'
+                          : new URL('tvbox-sites.json', location.href).href;
   document.getElementById('tvboxUrl').textContent = tvbox;
   document.getElementById('dlTvbox').href = tvbox;
   document.getElementById('copyTvbox').onclick = function(){ copy(tvbox, this); };
+  document.getElementById('tvboxPickUrl').textContent = tvboxPick;
+  document.getElementById('copyTvboxPick').onclick = function(){ copy(tvboxPick, this); };
+  document.getElementById('tvboxSitesUrl').textContent = tvboxSites;
+  document.getElementById('copyTvboxSites').onclick = function(){ copy(tvboxSites, this); };
 
   function copy(text, btn){
     function done(){ var old=btn.textContent; btn.textContent='已复制';

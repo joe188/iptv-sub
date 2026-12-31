@@ -1,0 +1,904 @@
+{
+  "generated_at": "2026-12-31 08:43:08",
+  "root_entries": 18,
+  "fetched_configs": 60,
+  "failed_urls": 104,
+  "raw_sites": 13879,
+  "dedup_sites": 4516,
+  "pick_sites": 500,
+  "pick_min_hits": 2,
+  "removed_duplicates": 9312,
+  "promo_filtered": 19,
+  "invalid_filtered": 32,
+  "lives": 180,
+  "parses": 326,
+  "failures": [
+    {
+      "source": "多多多仓 #31 > 🏡应用多多备用",
+      "url": "https://pan.shangui.cc/f/v68xuk/xm.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀阿里备用专线",
+      "url": "https://pan.shangui.cc/f/eoVMFQ/ppa.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀菜妮丝线路",
+      "url": "https://tvbox.cainisi.cf/",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹潇洒线路",
+      "url": "https://cn.kstore.space/download/2863/01.txt",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "多多多仓 #31 > 🐹蚂蚁论坛线路",
+      "url": "https://cn.kstore.space/download/2883/0110.txt",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "多多多仓 #31 > 🐹月光宝盒",
+      "url": "https://jihulab.com/bh666/YGBH/-/raw/main/ygbox.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Extra data: line 1 column 22 (char 21)"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹欧歌线路",
+      "url": "http://tv.nxog.top/m/111.php?ou=%E6%AC%A7%E6%AD%8C&mz=index2&xl=&jar=index2",
+      "depth": 1,
+      "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀肥猫线路",
+      "url": "http://xn--z7x900a.live/",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹夜猫子",
+      "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymz",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀蜂蜜线路",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/FongMi/CatVodSpider/main/json/config.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀饭太硬线路",
+      "url": "http://xn--sss604efuw.top/tv",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹南风线路",
+      "url": "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀南风线路",
+      "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀阿里精品专线",
+      "url": "http://yydsys.top/duo/ali",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🍳挺好丨讴歌线路",
+      "url": "http://tv.nxog.top/m",
+      "depth": 1,
+      "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀小虎斑线",
+      "url": "https://hb.xyyh.online/tvbox",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀讴歌线路",
+      "url": "http://tv.nxog.top/m/111.php?ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8C",
+      "depth": 1,
+      "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀道长线路",
+      "url": "https://pastebin.com/raw/5NHaxyGR",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀刘伟线路",
+      "url": "https://git.acwing.com/lw0704/66/-/raw/master/jjzx.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀潇洒专线",
+      "url": "https://9877.kstore.space/AnotherD/api.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: "
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀剪影线路",
+      "url": "https://git.acwing.com/lkq0379/zjys/-/raw/main/zjys.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀环宇轩线",
+      "url": "https://6492.kstore.space/xnf/xnf.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀小米线路",
+      "url": "http://www.mpanso.com/%E5%B0%8F%E7%B1%B3/DEMO.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀拾光线路",
+      "url": "https://4708.kstore.space/svip/svip.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀摸鱼线路",
+      "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.com/",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "多多多仓 #31 > 🏡应用多多家庭版",
+      "url": "http://yydsys.top/duo",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🐯小虎斑线路",
+      "url": "http://hb.xn--yet24tmq1a.site:25252/%E4%BB%85%E4%BE%9B%E6%B5%8B%E8%AF%95",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀小苹果线",
+      "url": "https://bitbucket.org/xduo/duoapi/raw/master/xpg.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀One线路",
+      "url": "https://ghproxy.cn/https://raw.githubusercontent.com/leevi0709/one/main/jsm.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀王二小线",
+      "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top/",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹运输车(有跑马灯)",
+      "url": "https://weixine.net/ysc.json",
+      "depth": 1,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹吾爱线路",
+      "url": "http://52bsj.vip:98/wuai",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "多多多仓 #31 > 🐹云星日记",
+      "url": "http://itvbox.cc/tvbox/%E4%BA%91%E6%98%9F%E6%97%A5%E8%AE%B0/1.m3u8",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀荷城茶秀",
+      "url": "http://rihou.cc:88/%E8%8D%B7%E5%9F%8E%E8%8C%B6%E7%A7%80",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "多多多仓 #31 > 🚀小米线路",
+      "url": "http://xhww.fun:63/%E5%B0%8F%E7%B1%B3/DEMO.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀驸马线路",
+      "url": "http://fmys.top/fmys.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > ☃小马接口〔多条线路〕",
+      "url": "http://www.yunwp.cn/api/v3/file/get/1093/1007.json?sign=kJ5EJJLNzf63QKB1ykTZwbbW9vnMfi-2Wjumk-wtL-E%3D%3A0",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 💖肥猫Panda〔多条线路〕",
+      "url": "http://xn--ihqu10cn4c.xn--z7x900a.love:63/%E6%8E%A5%E5%8F%A3%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀老刘线路",
+      "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/liu673cn/box/main/m.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀宝盒线路",
+      "url": "http://mzjk.top/%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀毒盒线路",
+      "url": "https://xn--8owq8u.com/tv/",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 📛公众号丨挺好分享",
+      "url": "https://zthaa.top/th/api.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🌠公众号丨挺好专享",
+      "url": "https://zthaa.top/thzx/th.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀传说线路",
+      "url": "https://chuanshuo.77blog.cn/tv.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 4K云盘〔多条线路〕",
+      "url": "http://9xi4o.tk/0725.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀蓝天线路",
+      "url": "https://gitee.com/lukei7/lib/raw/Luck/%E8%87%AA%E5%BB%BA.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 423: Locked"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀青龙影线",
+      "url": "https://gitee.com/yiwu369/6758/raw/master/%E9%9D%92%E9%BE%99/1.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 423: Locked"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 🍸老刘备〔多条线路〕",
+      "url": "https://raw.iqiq.io/liu673cn/box/main/m.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 💎甜蜜线路",
+      "url": "https://raw.iqiq.io/kebedd69/TVbox-interface/main/%E7%94%9C%E8%9C%9C.json",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 🧗‍♀️乱世〔多条线路〕",
+      "url": "http://www.dmtv.ml/mao/single.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 🍎小苹果〔多条线路〕",
+      "url": "https://agit.ai/nbwzlyd/xiaopingguo/raw/branch/master/xiaopingguo/xiaopingguo.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🍨饭硬专线",
+      "url": "http://www.xn--sss604efuw.cc/tv",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > ✨星河接口〔多条线路〕",
+      "url": "https://pan.css.lc/api/v3/file/get/89944/1_%E5%85%AC%E4%BC%97%E5%8F%B7%E6%98%9F%E6%B2%B3%E8%BD%AF%E4%BB%B6%E5%9B%AD%E7%BB%B4%E6%8A%A4%E6%9B%B4%E6%96%B0.txt?sign=TK-f6wSUHkZ2A3gpMRzd7NDAJI9dvqDaJE_U-lekrVg%3D%3A0",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 💨白嫖线路〔多条线路〕",
+      "url": "http://js.134584.xyz/json/pp87.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 🐹分享者线路",
+      "url": "https://agit.ai/66666/mao/raw/branch/master/00/000.m3u8",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 😵巧技接口〔多条线路〕",
+      "url": "https://agit.ai/relax/adcc/raw/branch/master/tvbox.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀分享者线",
+      "url": "http://hucongrong.web3v.work/%E9%A3%8E%E6%B0%B4/fxz/fxz.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Invalid control character at: line 352 column 219 (char 10535)"
+    },
+    {
+      "source": "挺好分享多仓 #14 > 🚀短剧大全",
+      "url": "http://74.120.175.78/JK/XYQTVBox/dj.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > 💖月光宝盒家庭版〔多条线路〕",
+      "url": "http://52bsj.vip:81/api/v3/file/get/29899/box2.json?sign=3cVyKZQr3lFAwdB3HK-A7h33e0MnmG6lLB9oWlvSNnM%3D%3A0",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "月光宝盒多仓 #30 > ☁️云星家庭〔纯绿色家庭版〕",
+      "url": "http://maoyingshi.cc/tvbox/%E4%BA%91%E6%98%9F%E6%97%A5%E8%AE%B0/1.m3u8",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🍯毒盒",
+      "url": "https://xn--8owq8u.com/tv",
+      "depth": 1,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🦆神仙线路",
+      "url": "http://dp.sxtv.top:88/img",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "小盒子多仓 #12 > 😹玄珠",
+      "url": "https://jihulab.com/xuanzhuapp/xzys/-/raw/main/xzvip.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🚀喵影视",
+      "url": "http://meowtv.cn/tv",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🍯影视仓",
+      "url": "https://download.kstore.space/download/2883/nzk/nzk0722.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "小盒子多仓 #12 > 🐔肥猫",
+      "url": "http://xn--ihqu10cn4c.xn--z7x900a.live/%E6%8E%A5%E5%8F%A3%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🍯PG线路",
+      "url": "https://git.acwing.com/iduoduo/orange/-/raw/main/jsm.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🐹dxawi",
+      "url": "https://dxawi.github.io/0/0.json",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "小盒子多仓 #12 > 😹影视资源",
+      "url": "http://bp.tvbox.cam/",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🦉飘零",
+      "url": "https://100km.top/0",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🍯HG",
+      "url": "https://api.hgyx.vip/hgyx.json",
+      "depth": 1,
+      "error": "JSONDecodeError: Expecting value: line 12 column 4 (char 666)"
+    },
+    {
+      "source": "小盒子多仓 #12 > 😹吾爱",
+      "url": "http://52pan.top:81/api/v3/file/get/174964/%E5%90%BE%E7%88%B1%E8%AF%84%E6%B5%8B.m3u?sign=rPssLoffquDXszCARt6UNF8MobSa1FA27XomzOluJBY%3D%3A0",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "小盒子多仓 #12 > 🐟 摸 鱼",
+      "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top/",
+      "depth": 1,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 备用📚在线",
+      "url": "https://gh.jasonzeng.dev/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 乐哥📚在线",
+      "url": "https://xn--fjq53n.xyz/TV/Zy.json",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > O  K📚在线",
+      "url": "http://ok321.top/ok",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 老虎📚在线",
+      "url": "http://tv.laohu.cool/tvbox.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > D佬📚在线",
+      "url": "http://2883.kstore.space/nzk/nzk0722.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 401: "
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > PG📚在线",
+      "url": "https://cnb.cool/fish2018/pg/-/git/raw/master/jsm.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 真訫📚在线",
+      "url": "https://cnb.cool/fish2018/zx/-/git/raw/master/FongMi.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 龙伊📚在线",
+      "url": "https://xn--qoqw77q.top/",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 小米📚在线",
+      "url": "http://miqk.cc/%E5%B0%8F%E7%B1%B3/DEMO.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 南风📚在线",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Extra data: line 1 column 17 (char 16)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 多多📚在线",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/leevi0709/one/main/jsm.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 公子📚在线",
+      "url": "http://xn--b9w.l5.ca/",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > SVIP📚在线",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Invalid control character at: line 2819 column 25 (char 76078)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 琉芸📚在线",
+      "url": "https://git.acwing.com/999/tvbox/-/raw/main/%E5%BD%B1%E8%A7%86.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 剧场📚在线",
+      "url": "https://xn--fjq53n.xyz/dj.json",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > VIP📚在线",
+      "url": "https://jiekou.netlify.app/svip.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Invalid control character at: line 2819 column 25 (char 76078)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 欧歌📚在线",
+      "url": "https://xn--dkw0c.v.nxog.top/m/",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 听书📚在线",
+      "url": "https://xn--fjq53n.xyz/Ting/Tshu.json",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 道长📚在线",
+      "url": "https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 黄金📚在线",
+      "url": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 特别📚在线",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/yuanwangokk-1/TV-BOX/refs/heads/main/drpys/jsm.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 雷霆📚在线",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Invalid \\escape: line 119 column 836 (char 82537)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 各种网盘📚在线",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/PizazzGY/TVBox/main/api.json",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 传说📚在线",
+      "url": "http://tjf1100.serv00.net/",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 欧歌备用📚在线",
+      "url": "https://xn--biib-rp5imh.v.nxog.top/apitv.php",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 蜂蜜📚在线",
+      "url": "https://qu.ax/uanw.json",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 多多📚在线",
+      "url": "https://yydsys.top/duo",
+      "depth": 2,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 短剧📚在线",
+      "url": "http://jiduo.3116598.xyz/",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an "
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 星辰📚在线",
+      "url": "https://fmbox.cc/",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 肥猫📚在线",
+      "url": "http://xn--z7x900a.com/",
+      "depth": 2,
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    {
+      "source": "Lightconer多仓订阅 #38 > 拾光多仓 > 刺刺📚在线",
+      "url": "https://d.kstore.dev/download/8975/%E5%88%BA%E5%88%BA%E4%B8%93%E7%94%A8%E9%9F%B3%E4%B9%90%E6%8E%A5%E5%8F%A3.json",
+      "depth": 2,
+      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+    }
+  ],
+  "top_shared": [
+    {
+      "name": "🚑急救┃教学",
+      "api": "csp_FirstAid",
+      "hits": 17,
+      "sources": [
+        "高天流云js #17",
+        "老刘备 #9",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "多多多仓 #31 > 🐹高天流云",
+        "影视仓多仓聚合 #35 > 全部合集（加速）"
+      ]
+    },
+    {
+      "name": "新片｜预告",
+      "api": "csp_DouBan",
+      "hits": 16,
+      "sources": [
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > tvbox-hub 精选",
+        "Lightconer多仓订阅 #38 > 肥猫"
+      ]
+    },
+    {
+      "name": "360",
+      "api": "csp_SP360",
+      "hits": 13,
+      "sources": [
+        "高天流云XYQ #18",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "香雅情直连 #39",
+        "多多多仓 #31 > 🚀俊佬线路",
+        "多多多仓 #31 > 🚀香雅情线路"
+      ]
+    },
+    {
+      "name": "🐲歌配置｜中心",
+      "api": "csp_Config",
+      "hits": 13,
+      "sources": [
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "Lightconer多仓订阅 #38 > 肥猫",
+        "Lightconer多仓订阅 #38 > 讴歌",
+        "Lightconer多仓订阅 #38 > 小盒子单仓",
+        "dte2mdj多仓订阅 #36 > 肥猫"
+      ]
+    },
+    {
+      "name": "❤红牛资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "hits": 12,
+      "sources": [
+        "心魔在线 #15",
+        "小马 #10",
+        "🚀5-Clun在线 #25",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马"
+      ]
+    },
+    {
+      "name": "🧲美剧迷",
+      "api": "csp_MeijuMi",
+      "hits": 12,
+      "sources": [
+        "高天流云XYQ #18",
+        "老刘备 #9",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "多多多仓 #31 > 🚀香雅情线路",
+        "影视仓多仓聚合 #35 > 全部合集（加速）"
+      ]
+    },
+    {
+      "name": "📽️网红┃直播",
+      "api": "csp_Yj1211",
+      "hits": 11,
+      "sources": [
+        "高天流云XYQ #18",
+        "健康家用 #19",
+        "老刘备 #9",
+        "多多多仓 #31 > 🚀香雅情线路",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集"
+      ]
+    },
+    {
+      "name": "🍙视界┃多线",
+      "api": "csp_AppSxGuard",
+      "hits": 11,
+      "sources": [
+        "小马 #10",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马",
+        "Lightconer多仓订阅 #38 > 小马",
+        "dte2mdj多仓订阅 #36 > 小马"
+      ]
+    },
+    {
+      "name": "🐼┃豆瓣┃预告",
+      "api": "csp_YGP",
+      "hits": 11,
+      "sources": [
+        "老刘备 #9",
+        "小盒子单仓 #11",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 肥猫",
+        "Lightconer多仓订阅 #38 > 肥猫"
+      ]
+    },
+    {
+      "name": "量子",
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "hits": 10,
+      "sources": [
+        "FongMI线路 #16",
+        "小马 #10",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马",
+        "Lightconer多仓订阅 #38 > 小马"
+      ]
+    },
+    {
+      "name": "本地 • 视频",
+      "api": "csp_LocalFile",
+      "hits": 10,
+      "sources": [
+        "高天流云XYQ #18",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "香雅情直连 #39",
+        "多多多仓 #31 > 🚀香雅情线路",
+        "影视仓多仓聚合 #35 > 全部合集（加速）"
+      ]
+    },
+    {
+      "name": "🧲新6V",
+      "api": "csp_New6v",
+      "hits": 10,
+      "sources": [
+        "高天流云XYQ #18",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "香雅情直连 #39",
+        "多多多仓 #31 > 🚀香雅情线路",
+        "影视仓多仓聚合 #35 > 全部合集（加速）"
+      ]
+    },
+    {
+      "name": "🐉┃索尼┃高清",
+      "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+      "hits": 10,
+      "sources": [
+        "小马 #10",
+        "老刘备 #9",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 老刘备",
+        "Lightconer多仓订阅 #38 > 小马"
+      ]
+    },
+    {
+      "name": "光速资源(切)",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/",
+      "hits": 10,
+      "sources": [
+        "小马 #10",
+        "🚀5-Clun在线 #25",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马",
+        "Lightconer多仓订阅 #38 > 小马"
+      ]
+    },
+    {
+      "name": "百度｜云盘",
+      "api": "csp_PanBaiDu",
+      "hits": 10,
+      "sources": [
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小盒子单仓",
+        "影视仓多仓聚合 #35 > tvbox-hub 精选"
+      ]
+    },
+    {
+      "name": "推送",
+      "api": "csp_Push",
+      "hits": 9,
+      "sources": [
+        "FongMI线路 #16",
+        "欧歌 #28",
+        "小盒子单仓 #11",
+        "Lightconer多仓订阅 #38 > 讴歌",
+        "Lightconer多仓订阅 #38 > 小盒子单仓",
+        "dte2mdj多仓订阅 #36 > 讴歌"
+      ]
+    },
+    {
+      "name": "🧲迅雷吧",
+      "api": "csp_Xunlei8",
+      "hits": 9,
+      "sources": [
+        "高天流云XYQ #18",
+        "老刘备 #9",
+        "香雅情直连 #39",
+        "多多多仓 #31 > 🚀香雅情线路",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集"
+      ]
+    },
+    {
+      "name": "日漫",
+      "api": "csp_Anime1",
+      "hits": 9,
+      "sources": [
+        "健康家用 #19",
+        "老刘备 #9",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 老刘备",
+        "小盒子多仓 #12 > 😹动漫城"
+      ]
+    },
+    {
+      "name": "🗂我的云盘┃配置",
+      "api": "csp_MyDriveGuard",
+      "hits": 9,
+      "sources": [
+        "小马 #10",
+        "挺好分享多仓 #14 > 📛挺好分享",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马",
+        "Lightconer多仓订阅 #38 > 小马"
+      ]
+    },
+    {
+      "name": "👽玩偶哥哥┃4K弹幕",
+      "api": "csp_WoGGGuard",
+      "hits": 9,
+      "sources": [
+        "小马 #10",
+        "挺好分享多仓 #14 > 📛挺好分享",
+        "影视仓多仓聚合 #35 > 全部合集（加速）",
+        "影视仓多仓聚合 #35 > 全部合集",
+        "影视仓多仓聚合 #35 > 小马",
+        "Lightconer多仓订阅 #38 > 小马"
+      ]
+    }
+  ],
+  "pick_limit": 500
+}

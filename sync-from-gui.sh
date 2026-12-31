@@ -182,6 +182,20 @@ PY
 done
 rm -f "$TV_TMP"
 
+# ---- 影视仓真实 sites 递归抓取与去重（默认 6 小时冷却，失败不阻断主同步）----
+SITES_MARK="$REPO_DIR/.tvbox-sites-ts"
+SITES_COOLDOWN=${TVBOX_SITES_COOLDOWN:-21600}
+SITES_LAST=$(cat "$SITES_MARK" 2>/dev/null || echo 0)
+case "$SITES_LAST" in (*[!0-9]*|"") SITES_LAST=0 ;; esac
+if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - SITES_LAST )) -ge "$SITES_COOLDOWN" ]; then
+  if python3 "$REPO_DIR/crawl-tvbox-sites.py" --dir "$REPO_DIR" >> "$LOG_FILE" 2>&1; then
+    date +%s > "$SITES_MARK"
+    log "TVBox 真实 sites 已抓取去重: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条（精选 $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites-pick.json'))['sites']))") 条）"
+  else
+    log "TVBox sites 抓取失败，保留上次结果，不影响主同步"
+  fi
+fi
+
 if grep -q '正在更新中' "$SRC_M3U"; then
   log "GUI 正在更新中（实时写入半成品），跳过本次同步。"
   exit 0
