@@ -267,7 +267,12 @@ def main():
         pick = os.path.join(d, "tvbox-sites-pick.json")
         if os.path.abspath(inp) == os.path.abspath(os.path.join(d, "tvbox-sites.json")) and os.path.exists(pick):
             pc = dict(cfg)
-            pc["sites"] = cfg["sites"][:500]
+            # 精选优先放实测通过的（OK/WARN），再补 SKIP（需客户端 jar 才能验证的 spider）
+            rank = {"OK": 0, "WARN": 1, "SKIP": 2}
+            stat = {r["key"]: r.get("status") for r in results}
+            order = sorted(range(len(cfg["sites"])),
+                           key=lambda i: (rank.get(stat.get(cfg["sites"][i].get("key")), 3), i))
+            pc["sites"] = [cfg["sites"][i] for i in order[:500]]
             with open(pick, "w", encoding="utf-8") as f:
                 json.dump(pc, f, ensure_ascii=False, separators=(",", ":"))
         print(f"[tvbox-quality] 已剔除 FAIL {len(bad)} 条 → 剩余 {len(cfg['sites'])}")
