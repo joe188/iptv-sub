@@ -8,3 +8,4 @@ __pycache__/
 .epg-ts
 .music-ts
 .blacklist-ts
+.tvbox-sites-ts
