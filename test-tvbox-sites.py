@@ -29,6 +29,12 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 CTX = ssl._create_unverified_context()
 BAD_BODY = re.compile(r"<!doctype html|<html|请购买|授权码|需要登录|请先登录|访问受限|403 forbidden", re.I)
 PAY_LOAD = re.compile(r"api\.php|provide/vod|apijson|xml\.php|cjapi|/api/(json|list)", re.I)
+# 确定性失败：不值得复测，直接剔除（HTTP 状态码或接口业务码）
+DEFINITIVE_RE = re.compile(r"HTTP Error (400|401|403|404|410|423)|api code=(400|401|403|404|410|423)|invalid url|js syntax error|py syntax error", re.I)
+
+
+def is_definitive(detail):
+    return bool(DEFINITIVE_RE.search(str(detail or "")))
 
 
 def safe_url(u):
@@ -201,8 +207,12 @@ def main():
     if args.retest_fail and os.path.exists(out_p):
         prev = json.load(open(out_p, encoding="utf-8"))
         prev_by_key = {r["key"]: r for r in prev["results"]}
-        sites = [s for s in cfg["sites"] if prev_by_key.get(s.get("key"), {}).get("status") == "FAIL"]
-        results = [r for r in prev["results"] if r["status"] != "FAIL"]
+        # 只复测非确定性失败；423/404/语法错等直接维持 FAIL
+        sites = [s for s in cfg["sites"]
+                 if prev_by_key.get(s.get("key"), {}).get("status") == "FAIL"
+                 and not prev_by_key[s["key"]].get("definitive")]
+        results = [r for r in prev["results"]
+                   if r["status"] != "FAIL" or r.get("definitive")]
     else:
         sites = cfg["sites"]
     t0 = time.monotonic()
@@ -217,6 +227,7 @@ def main():
             results.append({
                 "key": s.get("key"), "name": s.get("name"), "api": s.get("api"),
                 "kind": kind, "status": st, "detail": dt, "ms": ms, "bytes": sz,
+                "definitive": bool(st == "FAIL" and is_definitive(dt)),
             })
 
     by_status = collections.Counter(r["status"] for r in results)
@@ -233,6 +244,7 @@ def main():
         "status": dict(by_status),
         "by_kind": {k: dict(v) for k, v in by_kind.items()},
         "testable": by_status["OK"] + by_status["WARN"] + by_status["FAIL"],
+        "definitive_fail": sum(1 for r in results if r.get("definitive")),
         "pass_rate": round(100.0 * by_status["OK"] / max(1, by_status["OK"] + by_status["WARN"] + by_status["FAIL"]), 1),
     }
     report = {"summary": summary, "results": results}
