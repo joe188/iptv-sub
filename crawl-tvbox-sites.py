@@ -195,6 +195,7 @@ def main():
                     help="精选配置的最低跨源共现次数，默认 2")
     ap.add_argument("--pick-limit", type=int, default=500,
                     help="精选配置最多保留的站点数，默认 500（0 表示不限）")
+    ap.add_argument("--pretty", action="store_true", help="输出缩进格式（默认压缩为单行，避免浏览器渲染卡死）")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -364,10 +365,12 @@ def main():
         out_p = args.output if os.path.isabs(args.output) else os.path.join(d, args.output)
         pick_p = os.path.join(os.path.dirname(out_p), "tvbox-sites-pick.json")
         rep_p = args.report if os.path.isabs(args.report) else os.path.join(d, args.report)
+        kw = {"ensure_ascii": False, "indent": 2} if args.pretty else {
+            "ensure_ascii": False, "separators": (",", ":")}
         with open(out_p, "w", encoding="utf-8") as f:
-            json.dump(merged, f, ensure_ascii=False, indent=2)
+            json.dump(merged, f, **kw)
         with open(pick_p, "w", encoding="utf-8") as f:
-            json.dump(pick_cfg, f, ensure_ascii=False, indent=2)
+            json.dump(pick_cfg, f, **kw)
         with open(rep_p, "w", encoding="utf-8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
 
