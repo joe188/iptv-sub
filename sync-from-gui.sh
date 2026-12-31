@@ -194,6 +194,13 @@ if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - SITES_LAST )) -ge "$SITES_
   else
     log "TVBox sites 抓取失败，保留上次结果，不影响主同步"
   fi
+  # 抓取后做一轮质量实测，剔除 HTTP/脚本失效站点
+  if python3 "$REPO_DIR/test-tvbox-sites.py" --dir "$REPO_DIR" --apply \
+      --workers 24 --timeout 10 >> "$LOG_FILE" 2>&1; then
+    log "TVBox sites 质量实测完成: $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条"
+  else
+    log "TVBox sites 质量实测失败，保留上次结果"
+  fi
 fi
 
 if grep -q '正在更新中' "$SRC_M3U"; then
