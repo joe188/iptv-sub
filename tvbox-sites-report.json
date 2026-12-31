@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31 08:43:08",
+  "generated_at": "2026-12-31 09:19:53",
   "root_entries": 18,
   "fetched_configs": 60,
   "failed_urls": 104,
-  "raw_sites": 13879,
-  "dedup_sites": 4516,
+  "raw_sites": 4516,
+  "dedup_sites": 4103,
   "pick_sites": 500,
   "pick_min_hits": 2,
-  "removed_duplicates": 9312,
+  "removed_duplicates": 8899,
   "promo_filtered": 19,
   "invalid_filtered": 32,
   "lives": 180,
@@ -900,5 +900,7 @@
       ]
     }
   ],
-  "pick_limit": 500
+  "pick_limit": 500,
+  "cloud_drive_filtered": 302,
+  "login_filtered": 111
 }

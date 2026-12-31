@@ -40,6 +40,23 @@ PROMO_RE = re.compile(
 # 装饰字符，仅用于比较名称，不影响展示名
 DECOR_RE = re.compile(r"[\s┃│┆|·•\[\]【】()（）「」『』♥★☆💰🚀🌕📺🎬🔥⚡✅❌]+")
 
+# 需要用户自己配置网盘/云盘资源的站点
+CLOUD_DRIVE_RE = re.compile(
+    r"网盘|云盘|夸克|阿里云|阿里┃|阿里巴巴盘|迅雷|天翼|115|123盘|光鸭|小雅|"
+    r"蓝奏|城通|pikpak|onedrive|dropbox|gdrive|alist|webdav|cloud[\s_-]?drive|"
+    r"玩偶|米搜|csp_pan|csp_alist|csp_mydrive|csp_yunpan|csp_quark|csp_115|"
+    r"csp_tianyi|csp_xunlei|csp_dovx|csp_wo4k|csp_wogg|csp_wobg",
+    re.I,
+)
+# 需要登录/账号/本地凭证文件的站点
+LOGIN_RE = re.compile(
+    r"登录|登陆|账号|帐号|密码|授权|会员|设置token|login|cookie|token\.txt|"
+    r"alitoken|tyitoken|dutoken|p123token|loginpath|username|password|passwd",
+    re.I,
+)
+# 本地 127.0.0.1:9978 读写用户凭证/网盘配置
+LOCAL_CRED_RE = re.compile(r"127\.0\.0\.1:9978/file/|file://", re.I)
+
 
 def clean_json(text):
     """去除字符串外的 // 与 /* */ 注释、尾逗号、BOM。"""
@@ -166,6 +183,24 @@ def name_clean(s):
     return DECOR_RE.sub("", str(s or "")).lower().strip()
 
 
+def needs_cloud_or_login(site):
+    """判断站点是否依赖用户自己的网盘资源或登录凭证。"""
+    name = str(site.get("name") or "")
+    api = str(site.get("api") or "")
+    ext = site.get("ext")
+    ext_s = ext if isinstance(ext, str) else json.dumps(ext, ensure_ascii=False)
+    if CLOUD_DRIVE_RE.search(name) or CLOUD_DRIVE_RE.search(api) or CLOUD_DRIVE_RE.search(ext_s):
+        return "cloud_drive"
+    if LOGIN_RE.search(name) or LOGIN_RE.search(ext_s) or LOCAL_CRED_RE.search(ext_s):
+        return "login"
+    # ext 中作为键名的凭证字段
+    if isinstance(ext, dict):
+        for k in ext:
+            if LOGIN_RE.search(str(k)):
+                return "login"
+    return None
+
+
 def site_score(site):
     """同名同接口多来源时，选信息更完整、可直接搜索的版本。"""
     score = 0
@@ -244,6 +279,8 @@ def main():
     site_map = {}
     promo_filtered = 0
     invalid_filtered = 0
+    cloud_filtered = 0
+    login_filtered = 0
     raw_sites = 0
     top_meta = {}
     lives = []
@@ -278,6 +315,13 @@ def main():
                 continue
             if PROMO_RE.search(name):
                 promo_filtered += 1
+                continue
+            reason = needs_cloud_or_login(s)
+            if reason == "cloud_drive":
+                cloud_filtered += 1
+                continue
+            if reason == "login":
+                login_filtered += 1
                 continue
             dk = (api_norm(api), ext_norm(ext), str(s.get("type") or ""))
             if dk not in site_map:
@@ -348,9 +392,11 @@ def main():
         "dedup_sites": len(ordered),
         "pick_sites": len(picked),
         "pick_min_hits": args.pick_min_hits,
-        "removed_duplicates": raw_sites - len(ordered) - promo_filtered - invalid_filtered,
+        "removed_duplicates": raw_sites - len(ordered) - promo_filtered - invalid_filtered - cloud_filtered - login_filtered,
         "promo_filtered": promo_filtered,
         "invalid_filtered": invalid_filtered,
+        "cloud_drive_filtered": cloud_filtered,
+        "login_filtered": login_filtered,
         "lives": len(lives_out),
         "parses": len(parses_out),
         "failures": failures,
@@ -376,7 +422,8 @@ def main():
 
     print(f"[tvbox-sites] 配置 {len(fetched)} 成功 / {len(failures)} 失败 · "
           f"sites {raw_sites} → {len(ordered)}（去重 {report['removed_duplicates']} · "
-          f"导流 {promo_filtered} · 无效 {invalid_filtered}）· 精选 {len(picked)}/{args.pick_limit or '∞'} · "
+          f"导流 {promo_filtered} · 无效 {invalid_filtered} · 网盘 {cloud_filtered} · "
+          f"登录 {login_filtered}）· 精选 {len(picked)}/{args.pick_limit or '∞'} · "
           f"lives {len(lives_out)} · parses {len(parses_out)}")
     return 0
 
