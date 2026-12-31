@@ -40,12 +40,17 @@ PROMO_RE = re.compile(
 # 装饰字符，仅用于比较名称，不影响展示名
 DECOR_RE = re.compile(r"[\s┃│┆|·•\[\]【】()（）「」『』♥★☆💰🚀🌕📺🎬🔥⚡✅❌]+")
 
-# 需要用户自己配置网盘/云盘资源的站点
+# 需要用户自己配置网盘/云盘资源的站点（含 123 网盘及各类盘搜/盘4K）
 CLOUD_DRIVE_RE = re.compile(
-    r"网盘|云盘|夸克|阿里云|阿里┃|阿里巴巴盘|迅雷|天翼|115|123盘|光鸭|小雅|"
+    r"网盘|云盘|盘搜|盘库|盘迷|盘友|盘4k|盘/磁|🔹盘|四盘|混合盘|找盘|爱盘|觅盘|趣盘|米盘|"
+    r"夸克|阿里云|阿里┃|阿里巴巴盘|迅雷|天翼|115|123盘|123┃|┃123|123\s*•|123🔹|type=123|光鸭|小雅|"
     r"蓝奏|城通|pikpak|onedrive|dropbox|gdrive|alist|webdav|cloud[\s_-]?drive|"
-    r"玩偶|米搜|csp_pan|csp_alist|csp_mydrive|csp_yunpan|csp_quark|csp_115|"
-    r"csp_tianyi|csp_xunlei|csp_dovx|csp_wo4k|csp_wogg|csp_wobg",
+    r"玩偶|玩歌|装歌|米搜|wanpan|netdisk|pan\.szfx\.top|"
+    r"csp_pan|csp_alist|csp_mydrive|csp_yunpan|csp_quark|csp_115|"
+    r"csp_tianyi|csp_xunlei|csp_dovx|csp_wo4k|csp_wogg|csp_wobg|"
+    r"csp_mogg|csp_duopan|csp_aipan|csp_mipan|csp_qupan|csp_hunhepan|"
+    r"csp_v2panguard|csp_s_zpsguard|csp_soai|csp_xpanpan|csp_xiongdipan|"
+    r"csp_tgyunpan|csp_time123|csp_my123|csp_pgdouban",
     re.I,
 )
 # 需要登录/账号/本地凭证文件的站点
