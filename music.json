@@ -1,17 +1,22 @@
 {
   "source": "pdone/lx-music-source",
-  "updated": "2026-12-31",
-  "count": 7,
+  "updated": "2027-01-01",
+  "count": 8,
   "sources": [
+    {
+      "name": "allinone",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js"
+    },
+    {
+      "name": "grass",
+      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js",
+      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
+    },
     {
       "name": "huanyin",
       "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
-    },
-    {
-      "name": "juhe",
-      "raw": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js",
-      "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
     },
     {
       "name": "qingliang",
