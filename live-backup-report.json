@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31 22:14:24",
+  "generated_at": "2027-01-01 14:07:31",
   "sources": {
     "streamtv_domestic": {
-      "total": 8316,
-      "candidate": 1368,
-      "probed_ok": 655,
-      "added": 280
+      "total": 8242,
+      "candidate": 1497,
+      "probed_ok": 852,
+      "added": 301
     },
     "xykt_unf": {
       "total": 71,
@@ -14,16 +14,16 @@
       "added": 0
     },
     "dailyiptv": {
-      "total": 130,
-      "candidate": 21,
-      "probed_ok": 20,
-      "added": 18
+      "total": 124,
+      "candidate": 24,
+      "probed_ok": 23,
+      "added": 21
     },
     "iptvorg_cn": {
       "total": 167,
       "candidate": 22,
-      "probed_ok": 3,
-      "added": 3
+      "probed_ok": 1,
+      "added": 1
     },
     "fanmingming": {
       "total": 82,
@@ -32,8 +32,8 @@
       "added": 1
     }
   },
-  "matched_channels": 170,
-  "backup_lines": 302,
+  "matched_channels": 174,
+  "backup_lines": 324,
   "per_channel_cap": 4,
   "top_channels": [
     {
@@ -41,27 +41,7 @@
       "lines": 3
     },
     {
-      "name": "CCTV-9",
-      "lines": 3
-    },
-    {
-      "name": "CCTV-15",
-      "lines": 3
-    },
-    {
-      "name": "CGTN法语",
-      "lines": 3
-    },
-    {
       "name": "浙江卫视",
-      "lines": 3
-    },
-    {
-      "name": "人间卫视",
-      "lines": 3
-    },
-    {
-      "name": "翡翠台",
       "lines": 3
     },
     {
@@ -70,6 +50,10 @@
     },
     {
       "name": "浙江少儿",
+      "lines": 3
+    },
+    {
+      "name": "广州新闻",
       "lines": 3
     },
     {
@@ -85,11 +69,19 @@
       "lines": 3
     },
     {
+      "name": "翡翠台",
+      "lines": 3
+    },
+    {
       "name": "广东珠江",
       "lines": 3
     },
     {
       "name": "广州综合",
+      "lines": 3
+    },
+    {
+      "name": "浙江国际",
       "lines": 3
     },
     {
@@ -114,6 +106,14 @@
     },
     {
       "name": "CCTV-4",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-5",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-5+",
       "lines": 2
     }
   ]
