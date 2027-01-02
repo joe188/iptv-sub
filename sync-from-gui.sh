@@ -151,6 +151,17 @@ EXTRA = [
     {"name": "mdxgh", "url": "https://jihulab.com/mdxgh/mdxgh/-/raw/main/md.json"},
     {"name": "jiusanzhou", "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json"},
     {"name": "小盒子多仓jihulab", "url": "https://jihulab.com/z-blog/xh2/-/raw/main/t3.json"},
+    # 2027-01-02 品牌源直连被反爬/超时时的 jovian 缓存镜像（实测 sites 非空）
+    {"name": "饭太硬(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/fantaiying.json"},
+    {"name": "肥猫(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/feimao.json"},
+    {"name": "王二小(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/wangerxiao.json"},
+    {"name": "老刘备(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/laoliubei.json"},
+    {"name": "小马(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/xiaoma.json"},
+    {"name": "刺桐娱乐(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/citong.json"},
+    {"name": "ttkx(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/ttkx.json"},
+    {"name": "jundie(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/jundie_yosakoi.json"},
+    {"name": "何诚茶锈(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/hccx.json"},
+    {"name": "noimank(镜像)", "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/noimank.json"},
 ]
 have = {x.get('url') for x in d['urls']}
 added = 0

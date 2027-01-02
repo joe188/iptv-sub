@@ -145,10 +145,16 @@ def fetch_json(url, timeout, retries=2):
     u = safe_url(url)
     if not u:
         return None, None, "invalid url"
+    # raw.githubusercontent.com 直连偶发超时，追加公共镜像回退（去重后按序尝试）
+    cands = [u]
+    if "raw.githubusercontent.com" in u and not u.startswith("https://gh-proxy"):
+        for pre in ("https://gh-proxy.org/", "https://gh-proxy.com/"):
+            cands.append(pre + u)
     last = ""
     for attempt in range(retries + 1):
+        cu = cands[min(attempt, len(cands) - 1)]
         try:
-            req = urllib.request.Request(u, headers=UA)
+            req = urllib.request.Request(cu, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
                 raw = r.read(4 * 1024 * 1024)
             text = None

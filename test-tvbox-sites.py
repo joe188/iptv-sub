@@ -204,9 +204,12 @@ def main():
     out_p = args.output if os.path.isabs(args.output) else os.path.join(d, args.output)
     prev = None
     results = []
+    prev_nondef_fail = set()
     if args.retest_fail and os.path.exists(out_p):
         prev = json.load(open(out_p, encoding="utf-8"))
         prev_by_key = {r["key"]: r for r in prev["results"]}
+        prev_nondef_fail = {r["key"] for r in prev["results"]
+                            if r.get("status") == "FAIL" and not r.get("definitive")}
         # 复测非确定性失败 + 上一轮没有记录的新站点；423/404/语法错等确定性失败维持 FAIL
         def _need(s):
             p = prev_by_key.get(s.get("key"))
@@ -260,7 +263,10 @@ def main():
           f"SKIP {by_status['SKIP']} · 可测通过率 {summary['pass_rate']}%")
 
     if args.apply:
-        bad = {r["key"] for r in results if r["status"] == "FAIL"}
+        # 确定性失败立即剔除；瞬态失败（502/超时等）首次保留，下一轮复测仍失败才剔除
+        bad = {r["key"] for r in results
+               if r["status"] == "FAIL"
+               and (r.get("definitive") or (args.retest_fail and r["key"] in prev_nondef_fail))}
         cfg["sites"] = [s for s in cfg["sites"] if s.get("key") not in bad]
         with open(inp, "w", encoding="utf-8") as f:
             json.dump(cfg, f, ensure_ascii=False, separators=(",", ":"))
@@ -268,7 +274,7 @@ def main():
         if os.path.abspath(inp) == os.path.abspath(os.path.join(d, "tvbox-sites.json")) and os.path.exists(pick):
             pc = dict(cfg)
             # 精选优先放实测通过的（OK/WARN），再补 SKIP（需客户端 jar 才能验证的 spider）
-            rank = {"OK": 0, "WARN": 1, "SKIP": 2}
+            rank = {"OK": 0, "WARN": 1, "SKIP": 2, "FAIL": 3}
             stat = {r["key"]: r.get("status") for r in results}
             order = sorted(range(len(cfg["sites"])),
                            key=lambda i: (rank.get(stat.get(cfg["sites"][i].get("key")), 3), i))
