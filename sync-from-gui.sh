@@ -262,6 +262,12 @@ if [ "${FORCE_RUN:-0}" = "1" ] || [ $(( $(date +%s) - SITES_LAST )) -ge "$SITES_
     else
       log "影视仓 sites 质量实测失败，保留上次结果"
     fi
+    # 页面实测过滤：逐站请求列表/详情页，剔除空页/网盘/登录付费/官方平台页
+    if [ -f "$REPO_DIR/page-filter.py" ] && python3 "$REPO_DIR/page-filter.py" --dir "$REPO_DIR" --apply --workers 32 --timeout 10 >> "$LOG_FILE" 2>&1; then
+      log "影视仓 sites 页面实测: 剩余 $(python3 -c "import json;print(len(json.load(open('$REPO_DIR/tvbox-sites.json'))['sites']))") 条"
+    else
+      log "影视仓 sites 页面实测失败，保留上次结果"
+    fi
   else
     log "影视仓 sites 抓取失败，保留上次结果，不影响主同步"
   fi
@@ -318,7 +324,7 @@ if [ -f "$FILTER_SPEED" ] && [ -f "$SPEED_LOG" ] && [ "${SKIP_SPEED_FILTER:-0}" 
 fi
 
 cd "$REPO_DIR"
-git add result.m3u result-lite.m3u result-vod.m3u result.txt epg.gz tvboxmuti.json live-backup.m3u live-backup-report.json tvbox-sites.json tvbox-sites-pick.json tvbox-sites-report.json tvbox-sites-quality.json 2>/dev/null || true
+git add result.m3u result-lite.m3u result-vod.m3u result.txt epg.gz tvboxmuti.json live-backup.m3u live-backup-report.json tvbox-sites.json tvbox-sites-pick.json tvbox-sites-report.json tvbox-sites-quality.json tvbox-sites-page-report.json 2>/dev/null || true
 if git diff --cached --quiet; then
   log "内容与线上一致，无需提交。"
   # 关键：内容没变 ≠ 已经推送成功。上次推送失败留下的提交必须补推
