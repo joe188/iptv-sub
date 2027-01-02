@@ -153,7 +153,62 @@ def page_test(site, timeout):
     hs = hosts_of(plays)
     if hs and all(OFFICIAL_HOST_RE.search(h) for h in hs):
         return "OFFICIAL", "JUNK", f"play hosts official: {','.join(sorted(hs))[:60]}"
-    return "OK", "OK", f"items={len(valid)} plays={len(plays)}"
+    # 只留能播放的：实测播放地址是否真能出流
+    ok, pu, why = play_probe(plays, timeout=min(timeout, 8))
+    if not ok:
+        return "NO_STREAM", "UNPLAYABLE", f"play probe failed: {why}"
+    return "OK", "OK", f"items={len(valid)} plays={len(plays)} play={why}"
+
+
+def _is_media(b, ctype):
+    head = b[:32]
+    return (b"#EXTM3U" in b or b"#EXTINF" in b or head[:1] == b"\x47" or b"ftyp" in head
+            or "mpegurl" in ctype or "video/" in ctype or "octet-stream" in ctype)
+
+
+def _extract_m3u8(text):
+    t = text.replace("\\/", "/")
+    urls = re.findall(r"https?://[^\s'\"<>]+?\.m3u8[^\s'\"<>]*", t)
+    return urls[:3]
+
+
+def play_probe(urls, timeout=8):
+    """实测播放地址：直链看是否返回 m3u8/TS/MP4；H5 播放页则从页面提取 m3u8 再测。"""
+    last = "no url"
+    cand = list(dict.fromkeys(urls))[:4]
+    for u in cand:
+        try:
+            req = urllib.request.Request(quote_safe(u), headers={
+                "User-Agent": UA["User-Agent"], "Range": "bytes=0-32768"})
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+                code = r.status
+                b = r.read(32768)
+                ctype = (r.headers.get("Content-Type") or "").lower()
+            if code not in (200, 206) or not b:
+                last = f"HTTP {code} empty"
+                continue
+            if _is_media(b, ctype):
+                return True, u, f"ctype={ctype[:24]} bytes={len(b)}"
+            # 可能是 H5 播放页：提取内嵌 m3u8 再测
+            if b"<html" in b[:2048].lower() or b"<script" in b.lower() or "text/html" in ctype:
+                for m in _extract_m3u8(b.decode("utf-8", "replace")):
+                    try:
+                        req2 = urllib.request.Request(quote_safe(m), headers={
+                            "User-Agent": UA["User-Agent"], "Range": "bytes=0-16384"})
+                        with urllib.request.urlopen(req2, timeout=timeout, context=CTX) as r2:
+                            b2 = r2.read(16384)
+                            ct2 = (r2.headers.get("Content-Type") or "").lower()
+                        if r2.status in (200, 206) and _is_media(b2, ct2):
+                            return True, m, f"h5->m3u8 ctype={ct2[:24]} bytes={len(b2)}"
+                    except Exception as e:
+                        last = f"h5 m3u8 {type(e).__name__}: {str(e)[:30]}"
+                last = last if "h5" in last else "play page no m3u8"
+            else:
+                last = f"not media ctype={ctype[:24]}"
+        except Exception as e:
+            last = f"{type(e).__name__}: {str(e)[:40]}"
+            continue
+    return False, "", last
 
 
 def script_test(site, timeout):
@@ -209,6 +264,8 @@ def main():
     ap.add_argument("--timeout", type=int, default=10)
     ap.add_argument("--pick-limit", type=int, default=300)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--only-playable", action="store_true",
+                    help="只保留页面实测且有播放地址出流验证通过的 HTTP 接口站点；JS/PY/csp/jar 等无法验证的一并移出")
     args = ap.parse_args()
     d = args.dir
     inp = os.path.join(d, args.input)
@@ -264,6 +321,13 @@ def main():
           " · ".join(f"{m}:{dict(c)}" for m, c in by_mode.items()))
     if args.apply:
         bad_keys = {r["key"] for r in bad}
+        if args.only_playable:
+            play_ok = {r["key"] for r in results if r["status"] == "OK" and r["mode"] == "page"}
+            # 未做页面实测或无法验证的类型（JS/PY/csp/jar/本地）一律不在"能播放"白名单
+            for s0 in sites:
+                k0 = classify(s0.get("api"))
+                if k0 != "HTTP_API" or s0.get("key") not in play_ok:
+                    bad_keys.add(s0.get("key"))
         kept = [s for s in sites if s.get("key") not in bad_keys]
         cfg["sites"] = kept
         json.dump(cfg, open(inp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
