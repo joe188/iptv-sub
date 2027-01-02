@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-01 14:07:31",
+  "generated_at": "2027-01-02 18:36:35",
   "sources": {
     "streamtv_domestic": {
-      "total": 8242,
-      "candidate": 1497,
-      "probed_ok": 852,
-      "added": 301
+      "total": 7215,
+      "candidate": 657,
+      "probed_ok": 350,
+      "added": 213
     },
     "xykt_unf": {
       "total": 71,
@@ -14,16 +14,16 @@
       "added": 0
     },
     "dailyiptv": {
-      "total": 124,
-      "candidate": 24,
-      "probed_ok": 23,
-      "added": 21
+      "total": 127,
+      "candidate": 25,
+      "probed_ok": 24,
+      "added": 22
     },
     "iptvorg_cn": {
       "total": 167,
       "candidate": 22,
-      "probed_ok": 1,
-      "added": 1
+      "probed_ok": 2,
+      "added": 2
     },
     "fanmingming": {
       "total": 82,
@@ -32,12 +32,16 @@
       "added": 1
     }
   },
-  "matched_channels": 174,
-  "backup_lines": 324,
+  "matched_channels": 158,
+  "backup_lines": 238,
   "per_channel_cap": 4,
   "top_channels": [
     {
       "name": "CCTV-8",
+      "lines": 3
+    },
+    {
+      "name": "CCTV-9",
       "lines": 3
     },
     {
@@ -49,23 +53,7 @@
       "lines": 3
     },
     {
-      "name": "浙江少儿",
-      "lines": 3
-    },
-    {
-      "name": "广州新闻",
-      "lines": 3
-    },
-    {
       "name": "凤凰中文",
-      "lines": 3
-    },
-    {
-      "name": "凤凰资讯",
-      "lines": 3
-    },
-    {
-      "name": "明珠台",
       "lines": 3
     },
     {
@@ -82,14 +70,6 @@
     },
     {
       "name": "浙江国际",
-      "lines": 3
-    },
-    {
-      "name": "之江纪录",
-      "lines": 3
-    },
-    {
-      "name": "浙江钱江",
       "lines": 3
     },
     {
@@ -114,6 +94,26 @@
     },
     {
       "name": "CCTV-5+",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-6",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-7",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-10",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-11",
+      "lines": 2
+    },
+    {
+      "name": "CCTV-12",
       "lines": 2
     }
   ]
