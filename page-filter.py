@@ -265,7 +265,7 @@ def main():
     ap.add_argument("--pick-limit", type=int, default=300)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only-playable", action="store_true",
-                    help="只保留页面实测且有播放地址出流验证通过的 HTTP 接口站点；JS/PY/csp/jar 等无法验证的一并移出")
+                    help="HTTP 接口站点只保留页面实测且播放地址出流验证通过的；csp_*/JS/PY 蜘蛛保留")
     args = ap.parse_args()
     d = args.dir
     inp = os.path.join(d, args.input)
@@ -323,10 +323,10 @@ def main():
         bad_keys = {r["key"] for r in bad}
         if args.only_playable:
             play_ok = {r["key"] for r in results if r["status"] == "OK" and r["mode"] == "page"}
-            # 未做页面实测或无法验证的类型（JS/PY/csp/jar/本地）一律不在"能播放"白名单
+            # HTTP 接口类只留出流实测通过的；蜘蛛/脚本类（csp_*/JS/PY）客户端可用但无法本地验证，保留
             for s0 in sites:
                 k0 = classify(s0.get("api"))
-                if k0 != "HTTP_API" or s0.get("key") not in play_ok:
+                if k0 == "HTTP_API" and s0.get("key") not in play_ok:
                     bad_keys.add(s0.get("key"))
         kept = [s for s in sites if s.get("key") not in bad_keys]
         cfg["sites"] = kept
