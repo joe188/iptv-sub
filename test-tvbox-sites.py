@@ -278,7 +278,8 @@ def main():
             stat = {r["key"]: r.get("status") for r in results}
             order = sorted(range(len(cfg["sites"])),
                            key=lambda i: (rank.get(stat.get(cfg["sites"][i].get("key")), 3), i))
-            pc["sites"] = [cfg["sites"][i] for i in order[:500]]
+            pick_limit = int(os.environ.get("TVBOX_PICK_LIMIT", "300"))
+            pc["sites"] = [cfg["sites"][i] for i in order[:pick_limit]]
             with open(pick, "w", encoding="utf-8") as f:
                 json.dump(pc, f, ensure_ascii=False, separators=(",", ":"))
         print(f"[tvbox-quality] 已剔除 FAIL {len(bad)} 条 → 剩余 {len(cfg['sites'])}")

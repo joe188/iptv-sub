@@ -32,6 +32,34 @@ UA = {
 CTX = ssl._create_unverified_context()
 
 # 明显导流/营销站点，不收录
+# 明确不可用/非点播类站点，按名称剔除（官方付费平台需 VIP/登录，直播/音频/磁力/工具类在影视仓站点模式不可用）
+UNUSABLE_RULES = [
+    # 官方平台源（保留同名采集站：爱奇艺资源/优酷资源/芒果资源/iQIYI采集 等）
+    (re.compile(r"腾讯", re.I), "official"),
+    (re.compile(r"爱奇艺(?!资源|采集)|爱奇异(?!资源|采集)|iQIYI(?!采集)", re.I), "official"),
+    (re.compile(r"优酷(?!资源|采集)", re.I), "official"),
+    (re.compile(r"芒果(?!资源|采集)", re.I), "official"),
+    (re.compile(r"搜狗(?!资源|采集)", re.I), "official"),
+    (re.compile(r"(360\s*[\(（]?\s*官)|官源\s*360", re.I), "official"),
+    (re.compile(r"网易公版|酷6|咪咕|央视频|B站|哔哩|bilibili", re.I), "official"),
+    # 直播 / 体育直播（影视仓的站点模式不能播这类直播流）
+    (re.compile(r"直播|看球|球迷|格斗|Jrs|JRKAN|抓饭|310|88看球|926tv", re.I), "live_sport"),
+    # 音频 / KTV / 广播 / 听书
+    (re.compile(r"听书|有声|音乐|MV|KTV|歌厅|广播|评书|FM|听歌|酷我|酷狗|蜻蜓|相声|戏曲|A8|清风听", re.I), "audio"),
+    # 磁力 / 搜索（无法在影视仓直接播放）
+    (re.compile(r"磁力|搜索|搜剧|搜片|盘搜|网盘", re.I), "magnet_search"),
+    # 工具 / 配置 / 测试
+    (re.compile(r"测试|配置|推送|订阅|设置|历史|收藏|节目单|接口|导航|百忙无果", re.I), "tool"),
+]
+
+
+def unusable_reason(name):
+    for rx, tag in UNUSABLE_RULES:
+        if rx.search(name or ""):
+            return tag
+    return None
+
+
 PROMO_RE = re.compile(
     r"公众号|加群|加Q|QQ群|赞助|捐赠|购买|付费|收费|广告|推广|联系作者|"
     r"请打赏|支持作者|请前往|自行购买|授权码|激活码",
@@ -321,6 +349,8 @@ def main():
     invalid_filtered = 0
     cloud_filtered = 0
     login_filtered = 0
+    unusable_filtered = 0
+    unusable_by = {}
     raw_sites = 0
     top_meta = {}
     lives = []
@@ -355,6 +385,11 @@ def main():
                 continue
             if PROMO_RE.search(name):
                 promo_filtered += 1
+                continue
+            ureason = unusable_reason(name)
+            if ureason:
+                unusable_filtered += 1
+                unusable_by[ureason] = unusable_by.get(ureason, 0) + 1
                 continue
             reason = needs_cloud_or_login(s)
             if reason == "cloud_drive":
@@ -464,6 +499,8 @@ def main():
         "invalid_filtered": invalid_filtered,
         "cloud_drive_filtered": cloud_filtered,
         "login_filtered": login_filtered,
+        "unusable_filtered": unusable_filtered,
+        "unusable_by": unusable_by,
         "lives": len(lives_out),
         "parses": len(parses_out),
         "kept_prev": kept_prev,
@@ -488,7 +525,7 @@ def main():
     print(f"[tvbox-sites] 配置 {len(fetched)} 成功 / {len(failures)} 失败 · "
           f"sites {raw_sites} → {len(ordered)}（去重 {report['removed_duplicates']} · "
           f"导流 {promo_filtered} · 无效 {invalid_filtered} · 网盘 {cloud_filtered} · "
-          f"登录 {login_filtered}）· 精选 {len(picked)}/{args.pick_limit or '∞'} · "
+          f"登录 {login_filtered} · 不可用 {unusable_filtered}）· 精选 {len(picked)}/{args.pick_limit or '∞'} · "
           f"lives {len(lives_out)} · parses {len(parses_out)}")
     return 0
 
