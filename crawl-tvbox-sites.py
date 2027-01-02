@@ -466,17 +466,27 @@ def main():
             prev_cfg = json.load(open(out_p, encoding="utf-8"))
             have = {s.get("key") for s in ordered}
             for s in prev_cfg.get("sites", []):
-                if isinstance(s, dict) and s.get("key") not in have:
-                    ordered.append(s)
-                    have.add(s.get("key"))
-                    kept_prev += 1
+                if not isinstance(s, dict) or s.get("key") in have:
+                    continue
+                # 旧结果同样按最新规则复核：网盘/登录/不可用一律不再补回
+                if needs_cloud_or_login(s) or unusable_reason(s.get("name") or "") \
+                        or PROMO_RE.search(s.get("name") or ""):
+                    continue
+                ordered.append(s)
+                have.add(s.get("key"))
+                kept_prev += 1
             if os.path.exists(pick_p):
                 prev_pick = json.load(open(pick_p, encoding="utf-8"))
                 pk_have = {s.get("key") for s in picked}
                 for s in prev_pick.get("sites", []):
                     if args.pick_limit > 0 and len(picked) >= args.pick_limit:
                         break
-                    if isinstance(s, dict) and s.get("key") not in pk_have:
+                    if not isinstance(s, dict) or s.get("key") in pk_have:
+                        continue
+                    if needs_cloud_or_login(s) or unusable_reason(s.get("name") or "") \
+                            or PROMO_RE.search(s.get("name") or ""):
+                        continue
+                    if True:
                         picked.append(s)
                         pk_have.add(s.get("key"))
         except Exception:
