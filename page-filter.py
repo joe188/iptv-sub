@@ -292,11 +292,11 @@ def main():
             json.dump(pick, open(os.path.join(d, "tvbox-sites-pick.json"), "w", encoding="utf-8"),
                       ensure_ascii=False, separators=(",", ":"))
         json.dump(report, open(os.path.join(d, args.report), "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
+                  ensure_ascii=False, separators=(",", ":"))
         print(f"[page-filter] 剔除 {len(bad)} 条 → 剩余 {len(kept)}；精选重建 {len(pick['sites'])} 条")
     else:
         json.dump(report, open(os.path.join(d, args.report), "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
+                  ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
